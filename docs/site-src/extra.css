@@ -69,3 +69,5 @@
 
 /* the gallery cards scale the live demos down so 26 of them can sit in a grid */
 .card-demo-scale > * { pointer-events: none; }
+
+/* build trigger: 2026-12-25 */
