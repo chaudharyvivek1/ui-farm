@@ -11,7 +11,11 @@ release that can break your layout.
 
 **26 components · 78 source files · 0 dependencies.**
 
-Live docs: run the site locally with `npm run dev` and open
+**Live site:** <https://chaudharyvivek1.github.io/ui-farm/> — the landing page, a live showcase of all
+26 components and the documentation, as one static site. It is built from this repository by `docs/`
+(see [The static site](#the-static-site)).
+
+The Next.js docs site runs locally with `npm run dev` and
 [http://localhost:3000](http://localhost:3000).
 
 ---
@@ -140,6 +144,9 @@ registry/
   theme.css                      the token file consumers copy
 scripts/
   build-snippets.mjs             TSX → JSX via esbuild
+docs/
+  index.html, assets/            the static site (GitHub Pages) — see "The static site"
+  site-src/, scripts/, package.json   its source and build
 ```
 
 ---
@@ -224,6 +231,53 @@ limitations.
 | `npm run sync` | Regenerate the JavaScript variants from the TypeScript source |
 | `npm run build` | `sync`, then a production build of the docs site |
 | `npm start` | Serve the production build |
+
+---
+
+## The static site
+
+`docs/` holds a second, static front door to the same library — what
+<https://chaudharyvivek1.github.io/ui-farm/> serves.
+
+| | |
+|---|---|
+| ![Landing](docs/screenshots/landing.png) | ![Components](docs/screenshots/components.png) |
+| ![Component page](docs/screenshots/component.png) | ![Docs](docs/screenshots/docs.png) |
+ It is not a copy of the components: the build reads
+`components/ui/*.tsx`, `lib/generated/js/*.jsx`, `registry/angular/*.ts`, `lib/registry.ts`,
+`components/site/demos.tsx` and the markdown in `docs/`, and bundles them into `docs/assets/app.js` +
+`docs/assets/app.css` (React 19 + esbuild + Tailwind v4 from `app/globals.css`).
+
+| Page | What it is |
+| --- | --- |
+| `#/` | landing: live previews, the numbers, why copy-paste, a live gallery, how it works |
+| `#/components` | all 26 components, each card a live preview of the real component, with search and category filters |
+| `#/component/<slug>` | live demo, the three code variants with copy buttons, props table, when-to-use, accessibility notes |
+| `#/docs/<slug>` | getting started, styling systems, design tokens (parsed from `globals.css`), EJS partials, and `THEMING.md` / `ARCHITECTURE.md` / `ADDING-A-COMPONENT.md` / `README.md` / `CHANGELOG.md` rendered as pages |
+
+Dark and light themes, hash routing (no server needed), no dependencies at runtime.
+
+```bash
+cd docs
+npm install
+npm run build     # reads ../components, ../lib, ../registry, ../app/globals.css → docs/assets/
+npm run serve     # http://localhost:4173
+```
+
+```
+docs/
+  index.html          the shell (theme bootstrap, #root, loads assets/)
+  assets/app.js       the bundle: React 19 + the components + the demos + the site pages
+  assets/app.css      Tailwind build of app/globals.css
+  site-src/           main.tsx (router, header, footer), pages.tsx, ui.tsx, extra.css
+  scripts/build.mjs   the build described above
+  scripts/serve.mjs   static preview server
+```
+
+`.github/workflows/pages.yml` rebuilds the site and deploys it on every push that touches `docs/`,
+`components/ui/`, `lib/registry.ts`, `lib/generated/js/`, `registry/angular/` or `app/globals.css`.
+GitHub Pages must be enabled once in **Settings → Pages → Source: GitHub Actions** — or use
+**Deploy from a branch → main / `docs`**, since `docs/index.html` and `docs/assets/` are committed.
 
 ---
 

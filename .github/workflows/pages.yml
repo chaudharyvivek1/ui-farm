@@ -1,0 +1,68 @@
+name: pages
+
+# Publishes docs/ as the UI Farm site (landing + live component showcase + docs):
+#   https://chaudharyvivek1.github.io/ui-farm/
+#
+# docs/index.html + docs/assets are committed, so "Deploy from a branch → main /docs"
+# also works without this workflow. This one rebuilds the site from the components
+# first, so the published showcase is never behind the source.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "components/ui/**"
+      - "lib/registry.ts"
+      - "lib/generated/js/**"
+      - "registry/angular/**"
+      - "app/globals.css"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - name: Install the site build
+        working-directory: docs
+        run: npm ci
+
+      - name: Build the site from the components
+        working-directory: docs
+        run: npm run build
+
+      - name: Collect the site
+        run: |
+          mkdir -p _site
+          cp docs/index.html _site/
+          cp -r docs/assets _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

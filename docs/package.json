@@ -1,0 +1,19 @@
+{
+  "name": "ui-farm-site",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The ui-farm website: landing page, live component showcase and documentation.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "esbuild": "0.28.2",
+    "marked": "^15.0.12",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
+  }
+}
