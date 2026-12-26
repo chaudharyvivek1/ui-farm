@@ -1,0 +1,107 @@
+{
+  "slug": "page-header",
+  "name": "Page Header",
+  "category": "Layout",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Title block with breadcrumbs, description, actions and an optional row for tabs or filters.",
+  "overview": "The top of every interior page: an optional breadcrumb trail, a title, a one-line description, a row of actions on the right and a children row underneath for a tab strip or filter bar. It is pure layout and takes slots, so it never guesses your domain. The title is the page's h1, and the breadcrumbs are handed straight to the Breadcrumbs component.",
+  "whenToUse": [
+    "Every page below the top level of an app.",
+    "Detail pages, settings pages and list pages with filters.",
+    "Not when it would repeat the page name the navbar already shows as current.",
+    "Not as a hero — marketing needs a Hero, not a page header."
+  ],
+  "client": false,
+  "angularFile": "page-header.component.ts",
+  "exports": [
+    "PageHeader"
+  ],
+  "childrenLabel": "Filter row under the title",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The page title, rendered as the page's h1. Required."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "One line under the title."
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "BreadcrumbItem[]",
+      "description": "Passed straight to the Breadcrumbs component; the trail renders only when the array is non-empty."
+    },
+    {
+      "name": "actions",
+      "type": "React.ReactNode",
+      "description": "Buttons on the right of the title row."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "description": "Row under the title: tabs, filters, a search field."
+    },
+    {
+      "name": "align",
+      "type": "'start' | 'center'",
+      "defaultValue": "'start'",
+      "description": "Alignment of the title block; 'center' centres the title, description and breadcrumbs."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Hairline under the header."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Pins the header under the navbar, offset by --nav-h with a 64 px fallback."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "Exactly one h1 per page: the title is it, so do not render a second one in the content.",
+    "The breadcrumbs bring their own <nav aria-label=\"Breadcrumb\"> landmark from the Breadcrumbs component.",
+    "The sticky variant offsets by --nav-h (64 px fallback) so the title does not hide under the navbar.",
+    "DOM order is breadcrumbs, title, description, actions, children, which is also the reading order."
+  ],
+  "notes": [
+    "Actions wrap under the title on mobile; keep them to two buttons and move the rest into a menu.",
+    "If sticky is on, keep the page header outside any overflow-hidden parent.",
+    "The title block is flex-wrap with justify-between, so a long description and wide actions stack instead of overlapping.",
+    "The file has no 'use client'; the stateful part of the trail lives inside Breadcrumbs."
+  ],
+  "dataShape": "export type BreadcrumbItem = { label: string; href?: string };",
+  "presets": {
+    "default": {
+      "align": "start",
+      "divider": false,
+      "sticky": false
+    },
+    "centered": {
+      "align": "center",
+      "divider": false,
+      "sticky": false
+    },
+    "sticky-divided": {
+      "align": "start",
+      "divider": true,
+      "sticky": true
+    }
+  }
+}

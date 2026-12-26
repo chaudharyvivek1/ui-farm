@@ -143,5 +143,137 @@
         "included": false
       }
     ]
+  },
+  "breadcrumbs": {
+    "items": [
+      {
+        "label": "Dashboard",
+        "href": "/dashboard"
+      },
+      {
+        "label": "Clients",
+        "href": "/clients"
+      },
+      {
+        "label": "Meridian Retail",
+        "href": "/clients/meridian-retail"
+      },
+      {
+        "label": "INV-2041"
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Product",
+        "href": "/product"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing",
+        "active": true
+      },
+      {
+        "label": "Solutions",
+        "href": "/solutions",
+        "children": [
+          {
+            "label": "Retail",
+            "href": "/solutions/retail"
+          },
+          {
+            "label": "Distributors",
+            "href": "/solutions/distributors"
+          }
+        ]
+      },
+      {
+        "label": "Docs",
+        "href": "/docs"
+      }
+    ]
+  },
+  "sidebar": {
+    "items": [
+      {
+        "id": "dashboard",
+        "label": "Dashboard",
+        "href": "/dashboard"
+      },
+      {
+        "id": "invoices",
+        "label": "Invoices",
+        "href": "/invoices",
+        "badge": 12
+      },
+      {
+        "id": "payments",
+        "label": "Payments",
+        "href": "/payments",
+        "badge": "3 new",
+        "badgeTone": "accent"
+      },
+      {
+        "id": "settings",
+        "label": "Settings",
+        "href": "/settings",
+        "children": [
+          {
+            "id": "gst",
+            "label": "GST profile",
+            "href": "/settings/gst"
+          },
+          {
+            "id": "team",
+            "label": "Team",
+            "href": "/settings/team"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "label": "Billing",
+        "items": [
+          {
+            "id": "invoices",
+            "label": "Invoices",
+            "href": "/invoices",
+            "badge": 12
+          },
+          {
+            "id": "payments",
+            "label": "Payments",
+            "href": "/payments",
+            "badge": "3 new",
+            "badgeTone": "accent"
+          },
+          {
+            "id": "gstr1",
+            "label": "GSTR-1 filing",
+            "href": "/gst/gstr-1",
+            "badge": "11/01/2027",
+            "badgeTone": "danger"
+          }
+        ]
+      },
+      {
+        "label": "Setup",
+        "items": [
+          {
+            "id": "gst",
+            "label": "GST profile",
+            "href": "/settings/gst"
+          },
+          {
+            "id": "team",
+            "label": "Team",
+            "href": "/settings/team",
+            "disabled": true
+          }
+        ]
+      }
+    ]
   }
 }

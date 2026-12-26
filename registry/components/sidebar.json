@@ -1,0 +1,175 @@
+{
+  "slug": "sidebar",
+  "name": "Sidebar",
+  "category": "Layout",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Vertical navigation rail with groups, badges, an active trail, nested items and a 64 px collapse mode.",
+  "overview": "The shell of every dashboard. The sidebar owns the navigation tree, the active state and the optional collapse, and nothing else: it does not fetch and it does not route — it calls `onNavigate(item)` and lets the page decide. Width, item height, radius, surface tone, padding and shadow are all props, bridged through `--sb-*` variables, so the same file serves a 280 px admin rail and a 64 px icon rail. Pass `items` for a flat tree or `groups` for labelled sections; `groups` wins when both are given.",
+  "whenToUse": [
+    "A product with six or more destinations that persist across pages.",
+    "Admin dashboards, settings areas and documentation sites.",
+    "When the navigation must stay visible while the content scrolls.",
+    "Not for three or four destinations — use a Navbar instead."
+  ],
+  "client": true,
+  "angularFile": "sidebar.component.ts",
+  "exports": [
+    "Sidebar",
+    "SidebarItem",
+    "SidebarGroup"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "SidebarItem[]",
+      "defaultValue": "[]",
+      "description": "The navigation tree. Shape below."
+    },
+    {
+      "name": "groups",
+      "type": "SidebarGroup[]",
+      "defaultValue": "[]",
+      "description": "Grouped navigation with optional section labels. Wins over `items` when both are given."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "defaultValue": "280",
+      "description": "Rail width. A number is pixels. Collapsed mode overrides it with 64 px."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Item height and text size: 32, 40, 48 px."
+    },
+    {
+      "name": "radius",
+      "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding of the rail: a token name or a number of pixels."
+    },
+    {
+      "name": "tone",
+      "type": "'surface' | 'surface-muted' | 'background'",
+      "defaultValue": "'surface'",
+      "description": "Rail background, from the token set."
+    },
+    {
+      "name": "elevation",
+      "type": "'none' | 'sm' | 'md' | 'lg'",
+      "defaultValue": "'sm'",
+      "description": "Shadow depth."
+    },
+    {
+      "name": "padding",
+      "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | number",
+      "defaultValue": "'sm'",
+      "description": "Inner spacing of the rail: a token name or a number of pixels."
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the collapse control and allows the 64 px icon rail."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "description": "Controlled collapse state. Leave undefined to let the component hold it."
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Collapse state on first render."
+    },
+    {
+      "name": "onCollapsedChange",
+      "type": "(collapsed: boolean) => void",
+      "description": "Called when the user collapses or expands."
+    },
+    {
+      "name": "activeHref",
+      "type": "string",
+      "description": "Marks the item whose href matches as current, with aria-current='page'."
+    },
+    {
+      "name": "onNavigate",
+      "type": "(item: SidebarItem) => void",
+      "description": "Called with the clicked item, before routing."
+    },
+    {
+      "name": "header",
+      "type": "React.ReactNode",
+      "description": "Slot above the list: logo or workspace switcher."
+    },
+    {
+      "name": "footer",
+      "type": "React.ReactNode",
+      "description": "Slot below the list: user card, version."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Sticks to the top of the viewport with max-h-dvh while the content scrolls."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <aside> — id, aria-label, data-*."
+    }
+  ],
+  "accessibility": [
+    "The root is an <aside aria-label=\"Sidebar\">, so the landmark is named without extra work; override the label when a page has more than one rail.",
+    "The current page is marked with aria-current='page', not colour alone.",
+    "A parent with children is a button with aria-expanded and aria-controls pointing at its sub-list.",
+    "In collapsed mode labels are hidden visually but stay in the accessibility tree via sr-only, and each item gets a title tooltip.",
+    "Disabled items use aria-disabled and still take focus, so a keyboard user learns they exist."
+  ],
+  "notes": [
+    "Groups win over items: when both are passed the flat `items` array is ignored.",
+    "One branch opens at a time — clicking a second parent closes the first, because the open id is a single state value.",
+    "Collapsed mode forces 64 px and swaps each badge for a dot on the item's corner.",
+    "An empty tree renders the line 'No navigation items' instead of a blank rail.",
+    "Below 768 px render the sidebar inside a Drawer rather than as a permanent rail.",
+    "sticky already adds max-h-dvh, so the footer slot stays on screen while the page scrolls."
+  ],
+  "dataShape": "export type SidebarItem = {\n  id: string;\n  label: string;\n  href?: string;\n  icon?: React.ReactNode;\n  badge?: string | number;\n  badgeTone?: 'primary' | 'accent' | 'danger';\n  active?: boolean;\n  disabled?: boolean;\n  children?: SidebarItem[];\n};\n\nexport type SidebarGroup = {\n  label?: string;\n  items: SidebarItem[];\n};",
+  "presets": {
+    "expanded": {
+      "width": 280,
+      "size": "md",
+      "radius": "lg",
+      "tone": "surface",
+      "elevation": "sm",
+      "padding": "sm",
+      "collapsible": false
+    },
+    "collapsed-rail": {
+      "width": 280,
+      "size": "md",
+      "radius": "lg",
+      "tone": "surface",
+      "elevation": "sm",
+      "collapsible": true,
+      "defaultCollapsed": true
+    },
+    "floating": {
+      "width": 280,
+      "size": "md",
+      "radius": "xl",
+      "tone": "surface-muted",
+      "elevation": "lg",
+      "padding": "md"
+    }
+  }
+}

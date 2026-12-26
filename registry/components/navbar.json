@@ -1,0 +1,161 @@
+{
+  "slug": "navbar",
+  "name": "Navbar",
+  "category": "Layout",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Top bar with brand, links, actions and a mobile menu; height, blur, border and alignment are props.",
+  "overview": "The horizontal counterpart to the Sidebar. One row: brand on the left, links in the middle, actions on the right, and under `mobileBreakpoint` the same links open as a panel below the bar. Height, blur, border, sticky behaviour and link alignment are props, so the same file gives a translucent marketing header and a solid application bar. A link may carry one level of sub-links, shown as a dropdown on desktop and indented in the mobile panel.",
+  "whenToUse": [
+    "Any page with a logo and up to seven top-level destinations.",
+    "Marketing sites where the header should sit over the hero.",
+    "Apps without a sidebar.",
+    "Not when you need a second level of navigation on every page — that is a Sidebar's job."
+  ],
+  "client": true,
+  "angularFile": "navbar.component.ts",
+  "exports": [
+    "Navbar",
+    "NavLink"
+  ],
+  "props": [
+    {
+      "name": "brand",
+      "type": "React.ReactNode",
+      "description": "Logo or wordmark, left side."
+    },
+    {
+      "name": "links",
+      "type": "NavLink[]",
+      "defaultValue": "[]",
+      "description": "Top-level links. Shape below."
+    },
+    {
+      "name": "actions",
+      "type": "React.ReactNode",
+      "description": "Right-side nodes: buttons, avatar, theme toggle."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "defaultValue": "64",
+      "description": "Bar height in pixels, bridged through --nav-h."
+    },
+    {
+      "name": "radius",
+      "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+      "defaultValue": "'none'",
+      "description": "Corner rounding: a token name. Useful for a floating bar."
+    },
+    {
+      "name": "tone",
+      "type": "'surface' | 'background' | 'transparent'",
+      "defaultValue": "'surface'",
+      "description": "Background source. 'transparent' leaves the bar unfilled."
+    },
+    {
+      "name": "blur",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Adds a backdrop blur and mixes the background to 80% opacity."
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Bottom hairline."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Sticks to the top while scrolling; false renders it relative."
+    },
+    {
+      "name": "elevation",
+      "type": "'none' | 'sm' | 'md'",
+      "defaultValue": "'none'",
+      "description": "Shadow depth."
+    },
+    {
+      "name": "align",
+      "type": "'start' | 'center' | 'end'",
+      "defaultValue": "'start'",
+      "description": "Where the links sit."
+    },
+    {
+      "name": "activeHref",
+      "type": "string",
+      "description": "Marks the matching link as current, with aria-current='page'. A link's own `active` flag works too."
+    },
+    {
+      "name": "mobileBreakpoint",
+      "type": "number",
+      "defaultValue": "768",
+      "description": "Below this width the links collapse into the menu; read with matchMedia."
+    },
+    {
+      "name": "onNavigate",
+      "type": "(link: NavLink) => void",
+      "description": "Called on any link activation, including a child link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <header> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "The desktop link list is a <nav aria-label=\"Main\">; the mobile panel is a second <nav aria-label=\"Mobile\">.",
+    "The menu button carries aria-expanded, aria-controls and an aria-label that flips between 'Open menu' and 'Close menu'.",
+    "Active links use aria-current='page'; a link with children also sets aria-haspopup.",
+    "Escape closes the mobile panel, and the menu button stays in the tab order so focus is never lost.",
+    "Every link has a 2px focus-visible ring in --ring."
+  ],
+  "notes": [
+    "A link with children opens a dropdown on hover or focus-within; the trigger is still an anchor pointing at its own href.",
+    "The mobile menu is a panel below the bar, not a Drawer: it closes on link click and on Escape, and scrolls past 70dvh.",
+    "The breakpoint is read with window.matchMedia in an effect, so the links render expanded on first paint and collapse after mount.",
+    "blur over a hero needs a solid fallback for browsers without backdrop-filter.",
+    "Do not set sticky on both the Navbar and a PageHeader — they stack and cover the content; the page header offsets by --nav-h."
+  ],
+  "dataShape": "export type NavLink = {\n  label: string;\n  href: string;\n  active?: boolean;\n  /** One level of sub-links, shown as a dropdown on desktop. */\n  children?: { label: string; href: string }[];\n};",
+  "presets": {
+    "solid": {
+      "height": 64,
+      "radius": "none",
+      "tone": "surface",
+      "blur": false,
+      "bordered": true,
+      "sticky": true,
+      "elevation": "none",
+      "align": "start"
+    },
+    "blur": {
+      "height": 72,
+      "radius": "none",
+      "tone": "surface",
+      "blur": true,
+      "bordered": false,
+      "sticky": true,
+      "elevation": "sm",
+      "align": "start"
+    },
+    "floating": {
+      "height": 64,
+      "radius": "lg",
+      "tone": "surface",
+      "blur": true,
+      "bordered": false,
+      "sticky": false,
+      "elevation": "md",
+      "align": "center"
+    }
+  }
+}

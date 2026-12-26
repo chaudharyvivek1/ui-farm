@@ -320,6 +320,461 @@ export const components: ComponentMeta[] = [
     ]
   },
   {
+    "slug": "sidebar",
+    "name": "Sidebar",
+    "category": "Layout",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Vertical navigation rail with groups, badges, an active trail, nested items and a 64 px collapse mode.",
+    "overview": "The shell of every dashboard. The sidebar owns the navigation tree, the active state and the optional collapse, and nothing else: it does not fetch and it does not route — it calls `onNavigate(item)` and lets the page decide. Width, item height, radius, surface tone, padding and shadow are all props, bridged through `--sb-*` variables, so the same file serves a 280 px admin rail and a 64 px icon rail. Pass `items` for a flat tree or `groups` for labelled sections; `groups` wins when both are given.",
+    "whenToUse": [
+      "A product with six or more destinations that persist across pages.",
+      "Admin dashboards, settings areas and documentation sites.",
+      "When the navigation must stay visible while the content scrolls.",
+      "Not for three or four destinations — use a Navbar instead."
+    ],
+    "client": true,
+    "angularFile": "sidebar.component.ts",
+    "exports": [
+      "Sidebar",
+      "SidebarItem",
+      "SidebarGroup"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "SidebarItem[]",
+        "defaultValue": "[]",
+        "description": "The navigation tree. Shape below."
+      },
+      {
+        "name": "groups",
+        "type": "SidebarGroup[]",
+        "defaultValue": "[]",
+        "description": "Grouped navigation with optional section labels. Wins over `items` when both are given."
+      },
+      {
+        "name": "width",
+        "type": "number | string",
+        "defaultValue": "280",
+        "description": "Rail width. A number is pixels. Collapsed mode overrides it with 64 px."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Item height and text size: 32, 40, 48 px."
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | number",
+        "defaultValue": "'lg'",
+        "description": "Corner rounding of the rail: a token name or a number of pixels."
+      },
+      {
+        "name": "tone",
+        "type": "'surface' | 'surface-muted' | 'background'",
+        "defaultValue": "'surface'",
+        "description": "Rail background, from the token set."
+      },
+      {
+        "name": "elevation",
+        "type": "'none' | 'sm' | 'md' | 'lg'",
+        "defaultValue": "'sm'",
+        "description": "Shadow depth."
+      },
+      {
+        "name": "padding",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl' | number",
+        "defaultValue": "'sm'",
+        "description": "Inner spacing of the rail: a token name or a number of pixels."
+      },
+      {
+        "name": "collapsible",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows the collapse control and allows the 64 px icon rail."
+      },
+      {
+        "name": "collapsed",
+        "type": "boolean",
+        "description": "Controlled collapse state. Leave undefined to let the component hold it."
+      },
+      {
+        "name": "defaultCollapsed",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Collapse state on first render."
+      },
+      {
+        "name": "onCollapsedChange",
+        "type": "(collapsed: boolean) => void",
+        "description": "Called when the user collapses or expands."
+      },
+      {
+        "name": "activeHref",
+        "type": "string",
+        "description": "Marks the item whose href matches as current, with aria-current='page'."
+      },
+      {
+        "name": "onNavigate",
+        "type": "(item: SidebarItem) => void",
+        "description": "Called with the clicked item, before routing."
+      },
+      {
+        "name": "header",
+        "type": "React.ReactNode",
+        "description": "Slot above the list: logo or workspace switcher."
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode",
+        "description": "Slot below the list: user card, version."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Sticks to the top of the viewport with max-h-dvh while the content scrolls."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <aside> — id, aria-label, data-*."
+      }
+    ],
+    "accessibility": [
+      "The root is an <aside aria-label=\"Sidebar\">, so the landmark is named without extra work; override the label when a page has more than one rail.",
+      "The current page is marked with aria-current='page', not colour alone.",
+      "A parent with children is a button with aria-expanded and aria-controls pointing at its sub-list.",
+      "In collapsed mode labels are hidden visually but stay in the accessibility tree via sr-only, and each item gets a title tooltip.",
+      "Disabled items use aria-disabled and still take focus, so a keyboard user learns they exist."
+    ],
+    "notes": [
+      "Groups win over items: when both are passed the flat `items` array is ignored.",
+      "One branch opens at a time — clicking a second parent closes the first, because the open id is a single state value.",
+      "Collapsed mode forces 64 px and swaps each badge for a dot on the item's corner.",
+      "An empty tree renders the line 'No navigation items' instead of a blank rail.",
+      "Below 768 px render the sidebar inside a Drawer rather than as a permanent rail.",
+      "sticky already adds max-h-dvh, so the footer slot stays on screen while the page scrolls."
+    ],
+    "dataShape": "export type SidebarItem = {\n  id: string;\n  label: string;\n  href?: string;\n  icon?: React.ReactNode;\n  badge?: string | number;\n  badgeTone?: 'primary' | 'accent' | 'danger';\n  active?: boolean;\n  disabled?: boolean;\n  children?: SidebarItem[];\n};\n\nexport type SidebarGroup = {\n  label?: string;\n  items: SidebarItem[];\n};",
+    "presets": {
+      "expanded": {
+        "width": 280,
+        "size": "md",
+        "radius": "lg",
+        "tone": "surface",
+        "elevation": "sm",
+        "padding": "sm",
+        "collapsible": false
+      },
+      "collapsed-rail": {
+        "width": 280,
+        "size": "md",
+        "radius": "lg",
+        "tone": "surface",
+        "elevation": "sm",
+        "collapsible": true,
+        "defaultCollapsed": true
+      },
+      "floating": {
+        "width": 280,
+        "size": "md",
+        "radius": "xl",
+        "tone": "surface-muted",
+        "elevation": "lg",
+        "padding": "md"
+      }
+    }
+  },
+  {
+    "slug": "navbar",
+    "name": "Navbar",
+    "category": "Layout",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Top bar with brand, links, actions and a mobile menu; height, blur, border and alignment are props.",
+    "overview": "The horizontal counterpart to the Sidebar. One row: brand on the left, links in the middle, actions on the right, and under `mobileBreakpoint` the same links open as a panel below the bar. Height, blur, border, sticky behaviour and link alignment are props, so the same file gives a translucent marketing header and a solid application bar. A link may carry one level of sub-links, shown as a dropdown on desktop and indented in the mobile panel.",
+    "whenToUse": [
+      "Any page with a logo and up to seven top-level destinations.",
+      "Marketing sites where the header should sit over the hero.",
+      "Apps without a sidebar.",
+      "Not when you need a second level of navigation on every page — that is a Sidebar's job."
+    ],
+    "client": true,
+    "angularFile": "navbar.component.ts",
+    "exports": [
+      "Navbar",
+      "NavLink"
+    ],
+    "props": [
+      {
+        "name": "brand",
+        "type": "React.ReactNode",
+        "description": "Logo or wordmark, left side."
+      },
+      {
+        "name": "links",
+        "type": "NavLink[]",
+        "defaultValue": "[]",
+        "description": "Top-level links. Shape below."
+      },
+      {
+        "name": "actions",
+        "type": "React.ReactNode",
+        "description": "Right-side nodes: buttons, avatar, theme toggle."
+      },
+      {
+        "name": "height",
+        "type": "number",
+        "defaultValue": "64",
+        "description": "Bar height in pixels, bridged through --nav-h."
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'",
+        "defaultValue": "'none'",
+        "description": "Corner rounding: a token name. Useful for a floating bar."
+      },
+      {
+        "name": "tone",
+        "type": "'surface' | 'background' | 'transparent'",
+        "defaultValue": "'surface'",
+        "description": "Background source. 'transparent' leaves the bar unfilled."
+      },
+      {
+        "name": "blur",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Adds a backdrop blur and mixes the background to 80% opacity."
+      },
+      {
+        "name": "bordered",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Bottom hairline."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Sticks to the top while scrolling; false renders it relative."
+      },
+      {
+        "name": "elevation",
+        "type": "'none' | 'sm' | 'md'",
+        "defaultValue": "'none'",
+        "description": "Shadow depth."
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end'",
+        "defaultValue": "'start'",
+        "description": "Where the links sit."
+      },
+      {
+        "name": "activeHref",
+        "type": "string",
+        "description": "Marks the matching link as current, with aria-current='page'. A link's own `active` flag works too."
+      },
+      {
+        "name": "mobileBreakpoint",
+        "type": "number",
+        "defaultValue": "768",
+        "description": "Below this width the links collapse into the menu; read with matchMedia."
+      },
+      {
+        "name": "onNavigate",
+        "type": "(link: NavLink) => void",
+        "description": "Called on any link activation, including a child link."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <header> — id, aria-*, data-*."
+      }
+    ],
+    "accessibility": [
+      "The desktop link list is a <nav aria-label=\"Main\">; the mobile panel is a second <nav aria-label=\"Mobile\">.",
+      "The menu button carries aria-expanded, aria-controls and an aria-label that flips between 'Open menu' and 'Close menu'.",
+      "Active links use aria-current='page'; a link with children also sets aria-haspopup.",
+      "Escape closes the mobile panel, and the menu button stays in the tab order so focus is never lost.",
+      "Every link has a 2px focus-visible ring in --ring."
+    ],
+    "notes": [
+      "A link with children opens a dropdown on hover or focus-within; the trigger is still an anchor pointing at its own href.",
+      "The mobile menu is a panel below the bar, not a Drawer: it closes on link click and on Escape, and scrolls past 70dvh.",
+      "The breakpoint is read with window.matchMedia in an effect, so the links render expanded on first paint and collapse after mount.",
+      "blur over a hero needs a solid fallback for browsers without backdrop-filter.",
+      "Do not set sticky on both the Navbar and a PageHeader — they stack and cover the content; the page header offsets by --nav-h."
+    ],
+    "dataShape": "export type NavLink = {\n  label: string;\n  href: string;\n  active?: boolean;\n  /** One level of sub-links, shown as a dropdown on desktop. */\n  children?: { label: string; href: string }[];\n};",
+    "presets": {
+      "solid": {
+        "height": 64,
+        "radius": "none",
+        "tone": "surface",
+        "blur": false,
+        "bordered": true,
+        "sticky": true,
+        "elevation": "none",
+        "align": "start"
+      },
+      "blur": {
+        "height": 72,
+        "radius": "none",
+        "tone": "surface",
+        "blur": true,
+        "bordered": false,
+        "sticky": true,
+        "elevation": "sm",
+        "align": "start"
+      },
+      "floating": {
+        "height": 64,
+        "radius": "lg",
+        "tone": "surface",
+        "blur": true,
+        "bordered": false,
+        "sticky": false,
+        "elevation": "md",
+        "align": "center"
+      }
+    }
+  },
+  {
+    "slug": "footer",
+    "name": "Footer",
+    "category": "Layout",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Column footer with a brand block, link groups, a bottom bar and a slot above the divider.",
+    "overview": "A grid of link columns plus a bottom bar. The component takes columns as data, a brand slot and a bottom line, and exposes the column count, gap, divider and tone as props. A children slot above the divider holds a newsletter form or a CTA. It has no state and no 'use client', so it renders on the server and costs no JavaScript.",
+    "whenToUse": [
+      "Marketing pages and documentation sites.",
+      "Anywhere legal links and a copyright line are needed.",
+      "Not inside an app shell where the sidebar already carries navigation.",
+      "Not when there is nothing to put in it — an empty footer reads as an unfinished page."
+    ],
+    "client": false,
+    "angularFile": "footer.component.ts",
+    "exports": [
+      "Footer",
+      "FooterColumn"
+    ],
+    "childrenLabel": "Subscribe to the monthly GST digest",
+    "props": [
+      {
+        "name": "brand",
+        "type": "React.ReactNode",
+        "description": "Logo and one-line description, in the first grid column."
+      },
+      {
+        "name": "columns",
+        "type": "FooterColumn[]",
+        "defaultValue": "[]",
+        "description": "Link groups. Shape below."
+      },
+      {
+        "name": "bottom",
+        "type": "React.ReactNode",
+        "description": "Copyright line, left side of the bottom bar."
+      },
+      {
+        "name": "legal",
+        "type": "{ label: string; href: string }[]",
+        "defaultValue": "[]",
+        "description": "Legal links, right side of the bottom bar."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "description": "Slot above the divider: a newsletter form or a CTA."
+      },
+      {
+        "name": "columnCount",
+        "type": "2 | 3 | 4 | 5",
+        "defaultValue": "4",
+        "description": "Columns on desktop; the grid is a single column on mobile."
+      },
+      {
+        "name": "gap",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'lg'",
+        "description": "Space between columns: 24, 40, 64 px."
+      },
+      {
+        "name": "divider",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Hairline above the bottom bar."
+      },
+      {
+        "name": "tone",
+        "type": "'surface' | 'background' | 'surface-muted'",
+        "defaultValue": "'surface'",
+        "description": "Background, from the token set."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <footer> — id, aria-*, data-*."
+      }
+    ],
+    "accessibility": [
+      "Column headings are real <h3> elements, so a screen-reader user can jump between groups.",
+      "Each link group is a <ul>, not a pile of anchors, so the link count is announced.",
+      "Body text uses --muted, which passes 4.5:1 on --surface in both themes.",
+      "A form in the children slot needs a <label> — it is the most common unlabelled input on a website."
+    ],
+    "notes": [
+      "The brand/columns grid is skipped when there is neither brand nor columns, and the bottom bar is skipped when there is neither `bottom` nor `legal`.",
+      "On mobile the grid collapses to one column; column order becomes the reading order.",
+      "The footer is always full width with its own px-6 py-12 and a top border — put it outside a Container.",
+      "The tone is written straight to --ft-bg, so a custom tone must be a token name, not a hex value."
+    ],
+    "dataShape": "export type FooterColumn = {\n  heading: string;\n  links: { label: string; href: string }[];\n};",
+    "presets": {
+      "columns": {
+        "columnCount": 4,
+        "gap": "lg",
+        "divider": true,
+        "tone": "surface"
+      },
+      "compact": {
+        "columnCount": 2,
+        "gap": "sm",
+        "divider": false,
+        "tone": "surface"
+      },
+      "muted": {
+        "columnCount": 4,
+        "gap": "md",
+        "divider": true,
+        "tone": "surface-muted"
+      }
+    }
+  },
+  {
     "slug": "container",
     "name": "Container",
     "category": "Layout",
@@ -412,6 +867,113 @@ export const components: ComponentMeta[] = [
         "gutter": "lg",
         "paddingY": "md",
         "center": true
+      }
+    }
+  },
+  {
+    "slug": "page-header",
+    "name": "Page Header",
+    "category": "Layout",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Title block with breadcrumbs, description, actions and an optional row for tabs or filters.",
+    "overview": "The top of every interior page: an optional breadcrumb trail, a title, a one-line description, a row of actions on the right and a children row underneath for a tab strip or filter bar. It is pure layout and takes slots, so it never guesses your domain. The title is the page's h1, and the breadcrumbs are handed straight to the Breadcrumbs component.",
+    "whenToUse": [
+      "Every page below the top level of an app.",
+      "Detail pages, settings pages and list pages with filters.",
+      "Not when it would repeat the page name the navbar already shows as current.",
+      "Not as a hero — marketing needs a Hero, not a page header."
+    ],
+    "client": false,
+    "angularFile": "page-header.component.ts",
+    "exports": [
+      "PageHeader"
+    ],
+    "childrenLabel": "Filter row under the title",
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The page title, rendered as the page's h1. Required."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "One line under the title."
+      },
+      {
+        "name": "breadcrumbs",
+        "type": "BreadcrumbItem[]",
+        "description": "Passed straight to the Breadcrumbs component; the trail renders only when the array is non-empty."
+      },
+      {
+        "name": "actions",
+        "type": "React.ReactNode",
+        "description": "Buttons on the right of the title row."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "description": "Row under the title: tabs, filters, a search field."
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center'",
+        "defaultValue": "'start'",
+        "description": "Alignment of the title block; 'center' centres the title, description and breadcrumbs."
+      },
+      {
+        "name": "divider",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Hairline under the header."
+      },
+      {
+        "name": "sticky",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Pins the header under the navbar, offset by --nav-h with a 64 px fallback."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+      }
+    ],
+    "accessibility": [
+      "Exactly one h1 per page: the title is it, so do not render a second one in the content.",
+      "The breadcrumbs bring their own <nav aria-label=\"Breadcrumb\"> landmark from the Breadcrumbs component.",
+      "The sticky variant offsets by --nav-h (64 px fallback) so the title does not hide under the navbar.",
+      "DOM order is breadcrumbs, title, description, actions, children, which is also the reading order."
+    ],
+    "notes": [
+      "Actions wrap under the title on mobile; keep them to two buttons and move the rest into a menu.",
+      "If sticky is on, keep the page header outside any overflow-hidden parent.",
+      "The title block is flex-wrap with justify-between, so a long description and wide actions stack instead of overlapping.",
+      "The file has no 'use client'; the stateful part of the trail lives inside Breadcrumbs."
+    ],
+    "dataShape": "export type BreadcrumbItem = { label: string; href?: string };",
+    "presets": {
+      "default": {
+        "align": "start",
+        "divider": false,
+        "sticky": false
+      },
+      "centered": {
+        "align": "center",
+        "divider": false,
+        "sticky": false
+      },
+      "sticky-divided": {
+        "align": "start",
+        "divider": true,
+        "sticky": true
       }
     }
   },

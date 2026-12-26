@@ -1,0 +1,119 @@
+{
+  "slug": "footer",
+  "name": "Footer",
+  "category": "Layout",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Column footer with a brand block, link groups, a bottom bar and a slot above the divider.",
+  "overview": "A grid of link columns plus a bottom bar. The component takes columns as data, a brand slot and a bottom line, and exposes the column count, gap, divider and tone as props. A children slot above the divider holds a newsletter form or a CTA. It has no state and no 'use client', so it renders on the server and costs no JavaScript.",
+  "whenToUse": [
+    "Marketing pages and documentation sites.",
+    "Anywhere legal links and a copyright line are needed.",
+    "Not inside an app shell where the sidebar already carries navigation.",
+    "Not when there is nothing to put in it — an empty footer reads as an unfinished page."
+  ],
+  "client": false,
+  "angularFile": "footer.component.ts",
+  "exports": [
+    "Footer",
+    "FooterColumn"
+  ],
+  "childrenLabel": "Subscribe to the monthly GST digest",
+  "props": [
+    {
+      "name": "brand",
+      "type": "React.ReactNode",
+      "description": "Logo and one-line description, in the first grid column."
+    },
+    {
+      "name": "columns",
+      "type": "FooterColumn[]",
+      "defaultValue": "[]",
+      "description": "Link groups. Shape below."
+    },
+    {
+      "name": "bottom",
+      "type": "React.ReactNode",
+      "description": "Copyright line, left side of the bottom bar."
+    },
+    {
+      "name": "legal",
+      "type": "{ label: string; href: string }[]",
+      "defaultValue": "[]",
+      "description": "Legal links, right side of the bottom bar."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "description": "Slot above the divider: a newsletter form or a CTA."
+    },
+    {
+      "name": "columnCount",
+      "type": "2 | 3 | 4 | 5",
+      "defaultValue": "4",
+      "description": "Columns on desktop; the grid is a single column on mobile."
+    },
+    {
+      "name": "gap",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'lg'",
+      "description": "Space between columns: 24, 40, 64 px."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Hairline above the bottom bar."
+    },
+    {
+      "name": "tone",
+      "type": "'surface' | 'background' | 'surface-muted'",
+      "defaultValue": "'surface'",
+      "description": "Background, from the token set."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <footer> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "Column headings are real <h3> elements, so a screen-reader user can jump between groups.",
+    "Each link group is a <ul>, not a pile of anchors, so the link count is announced.",
+    "Body text uses --muted, which passes 4.5:1 on --surface in both themes.",
+    "A form in the children slot needs a <label> — it is the most common unlabelled input on a website."
+  ],
+  "notes": [
+    "The brand/columns grid is skipped when there is neither brand nor columns, and the bottom bar is skipped when there is neither `bottom` nor `legal`.",
+    "On mobile the grid collapses to one column; column order becomes the reading order.",
+    "The footer is always full width with its own px-6 py-12 and a top border — put it outside a Container.",
+    "The tone is written straight to --ft-bg, so a custom tone must be a token name, not a hex value."
+  ],
+  "dataShape": "export type FooterColumn = {\n  heading: string;\n  links: { label: string; href: string }[];\n};",
+  "presets": {
+    "columns": {
+      "columnCount": 4,
+      "gap": "lg",
+      "divider": true,
+      "tone": "surface"
+    },
+    "compact": {
+      "columnCount": 2,
+      "gap": "sm",
+      "divider": false,
+      "tone": "surface"
+    },
+    "muted": {
+      "columnCount": 4,
+      "gap": "md",
+      "divider": true,
+      "tone": "surface-muted"
+    }
+  }
+}

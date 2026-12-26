@@ -708,7 +708,62 @@ import DemoPricingCard from './demos/pricing-card';
 import DemoSidebar from './demos/sidebar';
 import DemoTestimonial from './demos/testimonial';
 
+import DemoCarousel from './demos/carousel';
+import DemoChatBox from './demos/chat-box';
+import DemoChatWidget from './demos/chat-widget';
+import DemoCombobox from './demos/combobox';
+import DemoCommandPalette from './demos/command-palette';
+import DemoDatePicker from './demos/date-picker';
+import DemoDescriptionList from './demos/description-list';
+import DemoDrawer from './demos/drawer';
+import DemoEmptyState from './demos/empty-state';
+import DemoFileUpload from './demos/file-upload';
+import DemoLightbox from './demos/lightbox';
+import DemoList from './demos/list';
+import DemoMessageBubble from './demos/message-bubble';
+import DemoOtpInput from './demos/otp-input';
+import DemoPagination from './demos/pagination';
+import DemoPopover from './demos/popover';
+import DemoRadioGroup from './demos/radio-group';
+import DemoRangeSlider from './demos/range-slider';
+import DemoRating from './demos/rating';
+import DemoSlider from './demos/slider';
+import DemoSpinner from './demos/spinner';
+import DemoStatCard from './demos/stat-card';
+import DemoStepper from './demos/stepper';
+import DemoTagInput from './demos/tag-input';
+import DemoTimeline from './demos/timeline';
+import DemoToast from './demos/toast';
+import DemoTreeView from './demos/tree-view';
+
 const demos: Record<string, React.ComponentType> = {
+  'carousel': DemoCarousel,
+  'chat-box': DemoChatBox,
+  'chat-widget': DemoChatWidget,
+  'combobox': DemoCombobox,
+  'command-palette': DemoCommandPalette,
+  'date-picker': DemoDatePicker,
+  'description-list': DemoDescriptionList,
+  'drawer': DemoDrawer,
+  'empty-state': DemoEmptyState,
+  'file-upload': DemoFileUpload,
+  'lightbox': DemoLightbox,
+  'list': DemoList,
+  'message-bubble': DemoMessageBubble,
+  'otp-input': DemoOtpInput,
+  'pagination': DemoPagination,
+  'popover': DemoPopover,
+  'radio-group': DemoRadioGroup,
+  'range-slider': DemoRangeSlider,
+  'rating': DemoRating,
+  'slider': DemoSlider,
+  'spinner': DemoSpinner,
+  'stat-card': DemoStatCard,
+  'stepper': DemoStepper,
+  'tag-input': DemoTagInput,
+  'timeline': DemoTimeline,
+  'toast': DemoToast,
+  'tree-view': DemoTreeView,
   'breadcrumbs': DemoBreadcrumbs,
   'container': DemoContainer,
   'feature-grid': DemoFeatureGrid,

@@ -602,6 +602,66 @@ export const controls: Record<string, Control[]> = {
       "group": "Content"
     }
   ],
+  "footer": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "surface",
+        "surface-muted",
+        "background"
+      ],
+      "hint": "Background from the token set.",
+      "group": "Style"
+    },
+    {
+      "prop": "gap",
+      "label": "Gap",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Space between columns.",
+      "group": "Layout"
+    },
+    {
+      "prop": "columns",
+      "label": "Columns",
+      "kind": "json",
+      "hint": "Link groups.",
+      "group": "Content"
+    },
+    {
+      "prop": "legal",
+      "label": "Legal",
+      "kind": "json",
+      "hint": "Legal links, right side of the bottom bar.",
+      "group": "Content"
+    },
+    {
+      "prop": "columnCount",
+      "label": "Column Count",
+      "kind": "segmented",
+      "options": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "hint": "Columns on desktop.",
+      "group": "Content"
+    },
+    {
+      "prop": "divider",
+      "label": "Divider",
+      "kind": "switch",
+      "hint": "Hairline above the bottom bar.",
+      "group": "Content"
+    }
+  ],
   "hero": [
     {
       "prop": "tone",
@@ -723,6 +783,109 @@ export const controls: Record<string, Control[]> = {
       "kind": "switch",
       "hint": "Appends a red asterisk for required fields.",
       "group": "State"
+    }
+  ],
+  "navbar": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "surface",
+        "background",
+        "transparent"
+      ],
+      "hint": "Background source.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name. Useful for a floating bar.",
+      "group": "Shape"
+    },
+    {
+      "prop": "elevation",
+      "label": "Elevation",
+      "kind": "segmented",
+      "options": [
+        "none",
+        "sm",
+        "md"
+      ],
+      "hint": "Shadow depth.",
+      "group": "Shape"
+    },
+    {
+      "prop": "height",
+      "label": "Height",
+      "kind": "number",
+      "hint": "Bar height in pixels.",
+      "group": "Layout"
+    },
+    {
+      "prop": "sticky",
+      "label": "Sticky",
+      "kind": "switch",
+      "hint": "Sticks to the top while scrolling.",
+      "group": "Layout"
+    },
+    {
+      "prop": "align",
+      "label": "Align",
+      "kind": "segmented",
+      "options": [
+        "center",
+        "start",
+        "end"
+      ],
+      "hint": "Where the links sit.",
+      "group": "Layout"
+    },
+    {
+      "prop": "links",
+      "label": "Links",
+      "kind": "json",
+      "hint": "Top-level links.",
+      "group": "Content"
+    },
+    {
+      "prop": "blur",
+      "label": "Blur",
+      "kind": "switch",
+      "hint": "Adds a backdrop blur and 80% opacity.",
+      "group": "Content"
+    },
+    {
+      "prop": "bordered",
+      "label": "Bordered",
+      "kind": "switch",
+      "hint": "Bottom hairline.",
+      "group": "Content"
+    },
+    {
+      "prop": "activeHref",
+      "label": "Active Href",
+      "kind": "text",
+      "hint": "Marks the matching link as current.",
+      "group": "Content"
+    },
+    {
+      "prop": "mobileBreakpoint",
+      "label": "Mobile Breakpoint",
+      "kind": "number",
+      "hint": "Below this width the links collapse into the menu.",
+      "group": "Content"
     }
   ],
   "number-input": [
@@ -867,6 +1030,54 @@ export const controls: Record<string, Control[]> = {
       "label": "Required",
       "kind": "switch",
       "group": "State"
+    }
+  ],
+  "page-header": [
+    {
+      "prop": "align",
+      "label": "Align",
+      "kind": "segmented",
+      "options": [
+        "center",
+        "start"
+      ],
+      "hint": "Alignment of the title block.",
+      "group": "Layout"
+    },
+    {
+      "prop": "sticky",
+      "label": "Sticky",
+      "kind": "switch",
+      "hint": "Pins the header under the navbar.",
+      "group": "Layout"
+    },
+    {
+      "prop": "title",
+      "label": "Title",
+      "kind": "text",
+      "hint": "The page title, rendered as h1.",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "hint": "One line under the title.",
+      "group": "Content"
+    },
+    {
+      "prop": "breadcrumbs",
+      "label": "Breadcrumbs",
+      "kind": "json",
+      "hint": "Passed straight to the Breadcrumbs component.",
+      "group": "Content"
+    },
+    {
+      "prop": "divider",
+      "label": "Divider",
+      "kind": "switch",
+      "hint": "Hairline under the header.",
+      "group": "Content"
     }
   ],
   "password-input": [
@@ -1222,6 +1433,124 @@ export const controls: Record<string, Control[]> = {
       "kind": "text",
       "hint": "Optional centred label, e.g. \"or\".",
       "group": "Content"
+    }
+  ],
+  "sidebar": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "surface",
+        "surface-muted",
+        "background"
+      ],
+      "hint": "Rail background, from the token set.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the rail: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "elevation",
+      "label": "Elevation",
+      "kind": "segmented",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Shadow depth.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Item height and text size: 32, 40, 48 px.",
+      "group": "Layout"
+    },
+    {
+      "prop": "padding",
+      "label": "Padding",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "hint": "Inner spacing of the rail: a token name or a number of pixels.",
+      "group": "Layout"
+    },
+    {
+      "prop": "collapsible",
+      "label": "Collapsible",
+      "kind": "switch",
+      "hint": "Shows the collapse control and allows the 64 px icon rail.",
+      "group": "Layout"
+    },
+    {
+      "prop": "collapsed",
+      "label": "Collapsed",
+      "kind": "switch",
+      "hint": "Controlled collapse state.",
+      "group": "Layout"
+    },
+    {
+      "prop": "sticky",
+      "label": "Sticky",
+      "kind": "switch",
+      "hint": "Sticks to the top of the viewport while content scrolls.",
+      "group": "Layout"
+    },
+    {
+      "prop": "items",
+      "label": "Items",
+      "kind": "json",
+      "hint": "The navigation tree.",
+      "group": "Content"
+    },
+    {
+      "prop": "groups",
+      "label": "Groups",
+      "kind": "json",
+      "hint": "Grouped navigation; wins over `items` when both are given.",
+      "group": "Content"
+    },
+    {
+      "prop": "activeHref",
+      "label": "Active Href",
+      "kind": "text",
+      "hint": "Marks the item whose href matches as current.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultCollapsed",
+      "label": "Default Collapsed",
+      "kind": "switch",
+      "hint": "Collapse state on first render.",
+      "group": "State"
     }
   ],
   "skeleton": [
