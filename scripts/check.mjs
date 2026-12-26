@@ -107,6 +107,24 @@ function checkHex() {
 }
 
 /* ------------------------------------------------------------------ */
+/* 2b. Tailwind palette classes instead of tokens                       */
+/* ------------------------------------------------------------------ */
+const PALETTE =
+  /\b(?:bg|text|border|ring|from|via|to|shadow|accent|outline|fill|stroke)-(?:white|black|slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)(?:-\d{2,3})?\b/g;
+
+function checkPalette() {
+  const dir = path.join(root, 'components', 'ui');
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith('.tsx')) continue;
+    const source = fs.readFileSync(path.join(dir, file), 'utf8');
+    const matches = [...source.matchAll(PALETTE)].map((m) => m[0]);
+    if (matches.length) {
+      fail('tokens', `${file} uses Tailwind palette classes: ${[...new Set(matches)].join(', ')}`);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* 3 + 4. registry, demos, usage, controls, previews                   */
 /* ------------------------------------------------------------------ */
 function checkRegistry() {
@@ -155,6 +173,7 @@ function checkRegistry() {
 /* ------------------------------------------------------------------ */
 checkContrast();
 checkHex();
+checkPalette();
 const { slugs } = checkRegistry();
 
 if (failures.length) {
