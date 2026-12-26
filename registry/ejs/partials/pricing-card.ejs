@@ -1,0 +1,57 @@
+<%#
+  Pricing card — one plan
+  locals: name, price, period, originalPrice, description,
+          features [{ label, included, note }], cta (html), footnote,
+          featured, badge, current
+%>
+<%
+  var features = locals.features || [];
+%>
+<div class="uif-pricing<%= locals.featured ? ' uif-pricing--featured' : '' %>">
+  <% if (locals.featured) { %>
+    <span class="uif-pricing__badge"><%= locals.badge || 'Popular' %></span>
+  <% } %>
+
+  <div>
+    <div class="uif-pricing__head">
+      <h3 class="uif-pricing__name"><%= locals.name || 'Starter' %></h3>
+      <% if (locals.current) { %><span class="uif-pricing__current">Current plan</span><% } %>
+    </div>
+    <% if (locals.description) { %>
+      <p class="uif-pricing__desc"><%= locals.description %></p>
+    <% } %>
+  </div>
+
+  <div class="uif-pricing__price">
+    <span class="uif-pricing__amount"><%= locals.price !== undefined ? locals.price : '₹0' %></span>
+    <% if (locals.period !== false && locals.period !== '') { %>
+      <span class="uif-pricing__period"><%= locals.period || '/month' %></span>
+    <% } %>
+    <% if (locals.originalPrice) { %>
+      <span class="uif-pricing__original"><%= locals.originalPrice %></span>
+    <% } %>
+  </div>
+
+  <% if (features.length) { %>
+    <ul class="uif-pricing__features">
+      <% features.forEach(function (feature) { %>
+        <% var missing = feature.included === false; %>
+        <li class="uif-pricing__feature<%= missing ? ' uif-pricing__feature--missing' : '' %>">
+          <span class="uif-pricing__mark" aria-hidden="true"><%= missing ? '✕' : '✓' %></span>
+          <span>
+            <%= feature.label %>
+            <% if (missing) { %><span class="uif-visually-hidden"> (not included)</span><% } %>
+            <% if (feature.note) { %><span class="uif-pricing__note"><%= feature.note %></span><% } %>
+          </span>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <div class="uif-pricing__foot">
+    <%- locals.cta || '' %>
+    <% if (locals.footnote) { %>
+      <p class="uif-pricing__footnote"><%= locals.footnote %></p>
+    <% } %>
+  </div>
+</div>

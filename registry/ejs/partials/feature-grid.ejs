@@ -1,0 +1,54 @@
+<%#
+  Feature grid
+  locals: heading, subheading, features [{ icon (html), title, description, href }],
+          columns (2|3|4), variant (default|inline|bordered), gap (sm|md|lg), align (left|center)
+%>
+<%
+  var features = locals.features || [];
+  var columns = Number(locals.columns || 3);
+  var variant = locals.variant || 'default';
+  var gap = locals.gap || 'md';
+  var align = locals.align || 'left';
+%>
+<section class="uif-features uif-features--cols-<%= columns %> uif-features--<%= variant %> uif-features--gap-<%= gap %><%= align === 'center' ? ' uif-features--center' : '' %>">
+  <% if (locals.heading) { %>
+    <div class="uif-features__head">
+      <h2 class="uif-features__heading"><%= locals.heading %></h2>
+      <% if (locals.subheading) { %>
+        <p class="uif-features__sub"><%= locals.subheading %></p>
+      <% } %>
+    </div>
+  <% } %>
+
+  <% if (features.length) { %>
+    <ul class="uif-features__grid">
+      <% features.forEach(function (feature) { %>
+        <li class="uif-features__item">
+          <% if (feature.href) { %>
+            <a class="uif-features__block" href="<%= feature.href %>">
+              <% if (feature.icon) { %><span class="uif-features__icon" aria-hidden="true"><%- feature.icon %></span><% } %>
+              <span class="uif-features__body">
+                <span class="uif-features__title"><%= feature.title %></span>
+                <% if (feature.description) { %>
+                  <span class="uif-features__desc"><%= feature.description %></span>
+                <% } %>
+              </span>
+            </a>
+          <% } else { %>
+            <div class="uif-features__block">
+              <% if (feature.icon) { %><span class="uif-features__icon" aria-hidden="true"><%- feature.icon %></span><% } %>
+              <div class="uif-features__body">
+                <h3 class="uif-features__title"><%= feature.title %></h3>
+                <% if (feature.description) { %>
+                  <p class="uif-features__desc"><%= feature.description %></p>
+                <% } %>
+              </div>
+            </div>
+          <% } %>
+        </li>
+      <% }); %>
+    </ul>
+  <% } else { %>
+    <p class="uif-features__empty">No features yet — pass a features array to fill this grid.</p>
+  <% } %>
+</section>

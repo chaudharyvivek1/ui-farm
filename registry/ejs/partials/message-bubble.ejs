@@ -1,0 +1,28 @@
+<%#
+  Message bubble — one chat message
+  locals: text, author, time, datetime, mine, avatar (image url), showAvatar
+%>
+<%
+  var mine = Boolean(locals.mine);
+  var author = locals.author || '';
+  var words = author.trim() ? author.trim().split(/\s+/).slice(0, 2) : [];
+  var initials = words.map(function (part) { return part.charAt(0).toUpperCase(); }).join('');
+  var showAvatar = locals.showAvatar !== false && Boolean(locals.avatar || (author && !mine));
+%>
+<div class="uif-bubble<%= mine ? ' uif-bubble--mine' : '' %>">
+  <% if (showAvatar) { %>
+    <% if (locals.avatar) { %>
+      <span class="uif-avatar uif-avatar--sm" aria-hidden="true"><img class="uif-avatar__img" src="<%= locals.avatar %>" alt="" loading="lazy" /></span>
+    <% } else { %>
+      <span class="uif-avatar uif-avatar--sm uif-avatar--primary" aria-hidden="true"><%= initials %></span>
+    <% } %>
+  <% } %>
+
+  <div class="uif-bubble__body">
+    <% if (author && !mine) { %><span class="uif-bubble__name"><%= author %></span><% } %>
+    <p class="uif-bubble__text"><%= locals.text || '' %></p>
+    <% if (locals.time) { %>
+      <time class="uif-bubble__meta" datetime="<%= locals.datetime || locals.time %>"><%= locals.time %></time>
+    <% } %>
+  </div>
+</div>

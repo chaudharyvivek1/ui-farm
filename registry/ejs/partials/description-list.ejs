@@ -1,0 +1,16 @@
+<%#
+  Description list — label/value pairs
+  locals: items [{ label, value, hint }], stacked
+%>
+<%
+  var items = locals.items || [];
+%>
+<dl class="uif-dl<%= locals.stacked ? ' uif-dl--stacked' : '' %>">
+  <% items.forEach(function (item) { %>
+    <dt class="uif-dl__label"><%= item.label %></dt>
+    <dd class="uif-dl__value">
+      <%= item.value !== undefined && item.value !== null ? item.value : '—' %>
+      <% if (item.hint) { %><span class="uif-dl__hint"><%= item.hint %></span><% } %>
+    </dd>
+  <% }); %>
+</dl>

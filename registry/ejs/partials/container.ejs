@@ -1,0 +1,14 @@
+<%#
+  Container — max-width page wrapper
+  locals: size (prose|content|page|wide|full), gutter (none|sm|md|lg),
+          paddingY (none|sm|md|lg|xl), tag (div|main|section|article), body (html), class
+%>
+<%
+  var size = locals.size || 'page';
+  var gutter = locals.gutter || 'md';
+  var paddingY = locals.paddingY || 'none';
+  var tag = locals.tag || 'div';
+%>
+<<%= tag %> class="uif-container uif-container--<%= size %> uif-container--gutter-<%= gutter %> uif-container--py-<%= paddingY %><%= locals.class ? ' ' + locals.class : '' %>">
+  <%- locals.body || '' %>
+</<%= tag %>>

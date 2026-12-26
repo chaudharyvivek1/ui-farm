@@ -1,0 +1,38 @@
+<%#
+  Stepper — numbered steps with a status
+  locals: steps [{ label, description, href, status (complete|current|upcoming|error) }],
+          current (1-based; used when a step has no status),
+          orientation (horizontal|vertical), label (aria-label)
+%>
+<%
+  var steps = locals.steps || [];
+  var current = Number(locals.current || 0);
+  var orientation = locals.orientation || 'horizontal';
+  function statusOf(step, index) {
+    if (step.status) return step.status;
+    if (!current) return 'upcoming';
+    if (index + 1 < current) return 'complete';
+    if (index + 1 === current) return 'current';
+    return 'upcoming';
+  }
+%>
+<nav class="uif-steps uif-steps--<%= orientation %>" aria-label="<%= locals.label || 'Progress' %>">
+  <ol class="uif-steps__list">
+    <% steps.forEach(function (step, index) { %>
+      <% var status = statusOf(step, index); %>
+      <li class="uif-steps__item uif-steps__item--<%= status %>"<% if (status === 'current') { %> aria-current="step"<% } %>>
+        <span class="uif-steps__marker" aria-hidden="true"><%= status === 'complete' ? '✓' : (status === 'error' ? '!' : index + 1) %></span>
+        <span class="uif-steps__body">
+          <span class="uif-steps__label">
+            <% if (step.href) { %><a class="uif-steps__link" href="<%= step.href %>"><%= step.label %></a><% } else { %><%= step.label %><% } %>
+            <% if (status === 'complete') { %><span class="uif-visually-hidden"> (completed)</span><% } %>
+            <% if (status === 'error') { %><span class="uif-visually-hidden"> (needs attention)</span><% } %>
+          </span>
+          <% if (step.description) { %>
+            <span class="uif-steps__desc"><%= step.description %></span>
+          <% } %>
+        </span>
+      </li>
+    <% }); %>
+  </ol>
+</nav>

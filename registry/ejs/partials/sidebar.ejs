@@ -1,0 +1,76 @@
+<%#
+  Sidebar — grouped navigation rail
+  locals: label (aria-label), header (html), footer (html), sticky,
+          groups [{ label, items [{ label, href, icon (html), badge, badgeTone (primary|accent|danger), active, disabled, children[] }] }],
+          items (shorthand for one ungrouped list)
+%>
+<%
+  var sections = (locals.groups && locals.groups.length)
+    ? locals.groups
+    : (locals.items && locals.items.length ? [{ items: locals.items }] : []);
+%>
+<aside class="uif-sidebar<%= locals.sticky === false ? '' : ' uif-sidebar--sticky' %>">
+  <% if (locals.header) { %>
+    <div class="uif-sidebar__header"><%- locals.header %></div>
+  <% } %>
+
+  <nav class="uif-sidebar__nav" aria-label="<%= locals.label || 'Sidebar' %>">
+    <% if (!sections.length) { %>
+      <p class="uif-sidebar__empty">No navigation items</p>
+    <% } %>
+
+    <% sections.forEach(function (section) { %>
+      <div class="uif-sidebar__group">
+        <% if (section.label) { %>
+          <p class="uif-sidebar__group-label"><%= section.label %></p>
+        <% } %>
+
+        <ul class="uif-sidebar__list">
+          <% (section.items || []).forEach(function (item) { %>
+            <li>
+              <% if (item.children && item.children.length) { %>
+                <details class="uif-sidebar__branch"<%= item.active ? ' open' : '' %>>
+                  <summary class="uif-sidebar__link uif-sidebar__link--parent<%= item.active ? ' uif-sidebar__link--active' : '' %><%= item.disabled ? ' uif-sidebar__link--disabled' : '' %>">
+                    <% if (item.icon) { %><span class="uif-sidebar__icon" aria-hidden="true"><%- item.icon %></span><% } %>
+                    <span class="uif-sidebar__label"><%= item.label %></span>
+                    <% if (item.badge !== undefined && item.badge !== null && item.badge !== '') { %>
+                      <span class="uif-sidebar__badge uif-sidebar__badge--<%= item.badgeTone || 'primary' %>"><%= item.badge %></span>
+                    <% } %>
+                  </summary>
+
+                  <ul class="uif-sidebar__sublist">
+                    <% item.children.forEach(function (child) { %>
+                      <li>
+                        <a class="uif-sidebar__link<%= child.active ? ' uif-sidebar__link--active' : '' %><%= child.disabled ? ' uif-sidebar__link--disabled' : '' %>"
+                           href="<%= child.href || '#' %>"<% if (child.active) { %> aria-current="page"<% } %><% if (child.disabled) { %> aria-disabled="true"<% } %>>
+                          <% if (child.icon) { %><span class="uif-sidebar__icon" aria-hidden="true"><%- child.icon %></span><% } %>
+                          <span class="uif-sidebar__label"><%= child.label %></span>
+                          <% if (child.badge !== undefined && child.badge !== null && child.badge !== '') { %>
+                            <span class="uif-sidebar__badge uif-sidebar__badge--<%= child.badgeTone || 'primary' %>"><%= child.badge %></span>
+                          <% } %>
+                        </a>
+                      </li>
+                    <% }); %>
+                  </ul>
+                </details>
+              <% } else { %>
+                <a class="uif-sidebar__link<%= item.active ? ' uif-sidebar__link--active' : '' %><%= item.disabled ? ' uif-sidebar__link--disabled' : '' %>"
+                   href="<%= item.href || '#' %>"<% if (item.active) { %> aria-current="page"<% } %><% if (item.disabled) { %> aria-disabled="true"<% } %>>
+                  <% if (item.icon) { %><span class="uif-sidebar__icon" aria-hidden="true"><%- item.icon %></span><% } %>
+                  <span class="uif-sidebar__label"><%= item.label %></span>
+                  <% if (item.badge !== undefined && item.badge !== null && item.badge !== '') { %>
+                    <span class="uif-sidebar__badge uif-sidebar__badge--<%= item.badgeTone || 'primary' %>"><%= item.badge %></span>
+                  <% } %>
+                </a>
+              <% } %>
+            </li>
+          <% }); %>
+        </ul>
+      </div>
+    <% }); %>
+  </nav>
+
+  <% if (locals.footer) { %>
+    <div class="uif-sidebar__footer"><%- locals.footer %></div>
+  <% } %>
+</aside>

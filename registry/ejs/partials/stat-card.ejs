@@ -1,0 +1,25 @@
+<%#
+  Stat card — one metric with a delta
+  locals: label, value, delta, tone (positive|negative|neutral), hint
+%>
+<%
+  var tone = locals.tone || 'neutral';
+  var arrow = tone === 'positive' ? '↑' : (tone === 'negative' ? '↓' : '→');
+%>
+<div class="uif-stat-card uif-stat-card--<%= tone %>">
+  <p class="uif-stat-card__label"><%= locals.label || 'Metric' %></p>
+  <p class="uif-stat-card__value"><%= locals.value !== undefined ? locals.value : '—' %></p>
+
+  <% if (locals.delta || locals.hint) { %>
+    <div class="uif-stat-card__row">
+      <% if (locals.delta) { %>
+        <span class="uif-stat-card__delta uif-stat-card__delta--<%= tone %>">
+          <span aria-hidden="true"><%= arrow %></span><%= locals.delta %>
+        </span>
+      <% } %>
+      <% if (locals.hint) { %>
+        <span class="uif-stat-card__hint"><%= locals.hint %></span>
+      <% } %>
+    </div>
+  <% } %>
+</div>

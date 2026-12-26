@@ -1,0 +1,58 @@
+<%#
+  Chat box — a list of messages
+  locals: title, subtitle, label (aria-label),
+          messages [{ text, author, time, datetime, mine, avatar, showAvatar }],
+          empty, footer (html)
+%>
+<%
+  var messages = locals.messages || [];
+%>
+<section class="uif-chat" aria-label="<%= locals.label || locals.title || 'Chat' %>">
+  <% if (locals.title || locals.subtitle) { %>
+    <header class="uif-chat__header">
+      <div>
+        <% if (locals.title) { %><h3 class="uif-chat__title"><%= locals.title %></h3><% } %>
+        <% if (locals.subtitle) { %><p class="uif-chat__subtitle"><%= locals.subtitle %></p><% } %>
+      </div>
+    </header>
+  <% } %>
+
+  <% if (messages.length) { %>
+    <ol class="uif-chat__messages">
+      <% messages.forEach(function (message) { %>
+        <%
+          var mine = Boolean(message.mine);
+          var author = message.author || '';
+          var words = author.trim() ? author.trim().split(/\s+/).slice(0, 2) : [];
+          var initials = words.map(function (part) { return part.charAt(0).toUpperCase(); }).join('');
+          var showAvatar = message.showAvatar !== false && Boolean(message.avatar || (author && !mine));
+        %>
+        <li class="uif-chat__row">
+          <div class="uif-bubble<%= mine ? ' uif-bubble--mine' : '' %>">
+            <% if (showAvatar) { %>
+              <% if (message.avatar) { %>
+                <span class="uif-avatar uif-avatar--sm" aria-hidden="true"><img class="uif-avatar__img" src="<%= message.avatar %>" alt="" loading="lazy" /></span>
+              <% } else { %>
+                <span class="uif-avatar uif-avatar--sm uif-avatar--primary" aria-hidden="true"><%= initials %></span>
+              <% } %>
+            <% } %>
+
+            <div class="uif-bubble__body">
+              <% if (author && !mine) { %><span class="uif-bubble__name"><%= author %></span><% } %>
+              <p class="uif-bubble__text"><%= message.text || '' %></p>
+              <% if (message.time) { %>
+                <time class="uif-bubble__meta" datetime="<%= message.datetime || message.time %>"><%= message.time %></time>
+              <% } %>
+            </div>
+          </div>
+        </li>
+      <% }); %>
+    </ol>
+  <% } else { %>
+    <p class="uif-chat__empty"><%= locals.empty || 'No messages yet' %></p>
+  <% } %>
+
+  <% if (locals.footer) { %>
+    <div class="uif-chat__footer"><%- locals.footer %></div>
+  <% } %>
+</section>

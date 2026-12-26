@@ -1,0 +1,31 @@
+<%#
+  Timeline — dated events
+  locals: items [{ date, datetime, title, text, meta, href, tone (primary|success|warning|danger) }],
+          label (aria-label for the list)
+%>
+<%
+  var items = locals.items || [];
+%>
+<ol class="uif-timeline" aria-label="<%= locals.label || 'Timeline' %>">
+  <% items.forEach(function (item) { %>
+    <li class="uif-timeline__item">
+      <span class="uif-timeline__dot<%= item.tone ? ' uif-timeline__dot--' + item.tone : '' %>" aria-hidden="true"></span>
+
+      <% if (item.date) { %>
+        <time class="uif-timeline__date" datetime="<%= item.datetime || item.date %>"><%= item.date %></time>
+      <% } %>
+
+      <p class="uif-timeline__title">
+        <% if (item.href) { %><a class="uif-timeline__link" href="<%= item.href %>"><%= item.title %></a><% } else { %><%= item.title %><% } %>
+      </p>
+
+      <% if (item.text) { %>
+        <p class="uif-timeline__text"><%= item.text %></p>
+      <% } %>
+
+      <% if (item.meta) { %>
+        <p class="uif-timeline__meta"><%= item.meta %></p>
+      <% } %>
+    </li>
+  <% }); %>
+</ol>

@@ -1,0 +1,16 @@
+<%#
+  Toast — a static notification box (no JavaScript)
+  locals: tone (info|success|warning|danger), title, message, action (html)
+%>
+<%
+  var tone = locals.tone || 'info';
+  var glyph = tone === 'success' ? '✓' : (tone === 'info' ? 'i' : '!');
+%>
+<div class="uif-toast uif-toast--<%= tone %>" role="<%= tone === 'danger' ? 'alert' : 'status' %>">
+  <span class="uif-toast__icon" aria-hidden="true"><%= glyph %></span>
+  <div class="uif-toast__body">
+    <% if (locals.title) { %><strong class="uif-toast__title"><%= locals.title %></strong><% } %>
+    <% if (locals.message) { %><p class="uif-toast__message"><%= locals.message %></p><% } %>
+    <% if (locals.action) { %><div class="uif-toast__action"><%- locals.action %></div><% } %>
+  </div>
+</div>

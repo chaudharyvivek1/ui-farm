@@ -1,0 +1,77 @@
+<%#
+  Testimonial — a quote with attribution
+  locals: quote, author, role, company, avatar (image url), rating (0-5),
+          logo (html), href, variant (card|quote|compact)
+%>
+<%
+  var variant = locals.variant || 'card';
+  var author = locals.author || 'A happy customer';
+  var byline = [locals.role, locals.company].filter(Boolean).join(', ');
+  var words = author.trim().split(/\s+/).slice(0, 2);
+  var initials = words.map(function (part) { return part.charAt(0).toUpperCase(); }).join('');
+  var rating = locals.rating ? Math.max(0, Math.min(5, Math.round(Number(locals.rating)))) : 0;
+%>
+<% if (variant === 'compact') { %>
+  <figure class="uif-testimonial uif-testimonial--compact">
+    <% if (locals.avatar) { %>
+      <span class="uif-avatar uif-avatar--sm" aria-hidden="true"><img class="uif-avatar__img" src="<%= locals.avatar %>" alt="" loading="lazy" /></span>
+    <% } else { %>
+      <span class="uif-avatar uif-avatar--sm uif-avatar--primary" aria-hidden="true"><%= initials %></span>
+    <% } %>
+    <div class="uif-testimonial__compact-body">
+      <blockquote class="uif-testimonial__compact-quote"><% if (locals.href) { %><a href="<%= locals.href %>"><%= locals.quote || '' %></a><% } else { %><%= locals.quote || '' %><% } %></blockquote>
+      <figcaption class="uif-testimonial__compact-byline"><%= author %><%= byline ? ' — ' + byline : '' %></figcaption>
+    </div>
+    <% if (locals.logo) { %><span class="uif-testimonial__logo uif-testimonial__logo--sm"><%- locals.logo %></span><% } %>
+  </figure>
+<% } else if (variant === 'quote') { %>
+  <figure class="uif-testimonial uif-testimonial--quote">
+    <% if (rating) { %>
+      <span class="uif-testimonial__stars" role="img" aria-label="Rated <%= rating %> out of 5">
+        <% for (var i = 1; i <= 5; i++) { %><span class="uif-testimonial__star<%= i > rating ? ' uif-testimonial__star--off' : '' %>" aria-hidden="true"><%= i <= rating ? '★' : '☆' %></span><% } %>
+      </span>
+    <% } else { %>
+      <span class="uif-testimonial__mark" aria-hidden="true">“</span>
+    <% } %>
+
+    <blockquote class="uif-testimonial__quote"><% if (locals.href) { %><a href="<%= locals.href %>"><%= locals.quote || '' %></a><% } else { %><%= locals.quote || '' %><% } %></blockquote>
+
+    <figcaption class="uif-testimonial__byline">
+      <% if (locals.avatar) { %>
+        <span class="uif-avatar" aria-hidden="true"><img class="uif-avatar__img" src="<%= locals.avatar %>" alt="" loading="lazy" /></span>
+      <% } else { %>
+        <span class="uif-avatar uif-avatar--primary" aria-hidden="true"><%= initials %></span>
+      <% } %>
+      <span class="uif-testimonial__who">
+        <span class="uif-testimonial__name"><%= author %></span>
+        <% if (byline) { %><span class="uif-testimonial__role"><%= byline %></span><% } %>
+      </span>
+      <% if (locals.logo) { %><span class="uif-testimonial__logo"><%- locals.logo %></span><% } %>
+    </figcaption>
+  </figure>
+<% } else { %>
+  <figure class="uif-testimonial">
+    <% if (rating) { %>
+      <span class="uif-testimonial__stars" role="img" aria-label="Rated <%= rating %> out of 5">
+        <% for (var i = 1; i <= 5; i++) { %><span class="uif-testimonial__star<%= i > rating ? ' uif-testimonial__star--off' : '' %>" aria-hidden="true"><%= i <= rating ? '★' : '☆' %></span><% } %>
+      </span>
+    <% } else { %>
+      <span class="uif-testimonial__mark" aria-hidden="true">“</span>
+    <% } %>
+
+    <blockquote class="uif-testimonial__quote"><% if (locals.href) { %><a href="<%= locals.href %>"><%= locals.quote || '' %></a><% } else { %><%= locals.quote || '' %><% } %></blockquote>
+
+    <figcaption class="uif-testimonial__byline">
+      <% if (locals.avatar) { %>
+        <span class="uif-avatar" aria-hidden="true"><img class="uif-avatar__img" src="<%= locals.avatar %>" alt="" loading="lazy" /></span>
+      <% } else { %>
+        <span class="uif-avatar uif-avatar--primary" aria-hidden="true"><%= initials %></span>
+      <% } %>
+      <span class="uif-testimonial__who">
+        <span class="uif-testimonial__name"><%= author %></span>
+        <% if (byline) { %><span class="uif-testimonial__role"><%= byline %></span><% } %>
+      </span>
+      <% if (locals.logo) { %><span class="uif-testimonial__logo"><%- locals.logo %></span><% } %>
+    </figcaption>
+  </figure>
+<% } %>

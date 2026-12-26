@@ -65,6 +65,21 @@ separate partial and pass it in, or to use the layout as a wrapper with
 | `partials/modal.ejs` | `id`, `title`, `body` (html), `confirmLabel`, `cancelLabel` |
 | `partials/stats.ejs` | `items[{label,value}]` |
 | `partials/empty-state.ejs` | `title`, `text`, `actionLabel`, `actionHref` |
+| `partials/sidebar.ejs` | `label`, `header` (html), `footer` (html), `sticky`, `groups[{label,items[{label,href,icon,badge,badgeTone,active,disabled,children}]}]`, `items` |
+| `partials/container.ejs` | `size` (prose/content/page/wide/full), `gutter` (none/sm/md/lg), `paddingY` (none/sm/md/lg/xl), `tag`, `body` (html), `class` |
+| `partials/stepper.ejs` | `steps[{label,description,href,status}]`, `current` (1-based), `orientation` (horizontal/vertical), `label` |
+| `partials/timeline.ejs` | `items[{date,datetime,title,text,meta,href,tone}]`, `label` |
+| `partials/stat-card.ejs` | `label`, `value`, `delta`, `tone` (positive/negative/neutral), `hint` |
+| `partials/list.ejs` | `items[{label,text,meta,href}]`, `ordered`, `plain`, `empty`, `label` |
+| `partials/description-list.ejs` | `items[{label,value,hint}]`, `stacked` |
+| `partials/spinner.ejs` | `size` (sm/md/lg), `tone` (primary/accent), `label` |
+| `partials/toast.ejs` | `tone` (info/success/warning/danger), `title`, `message`, `action` (html) |
+| `partials/hero.ejs` | `eyebrow`, `title`, `description`, `primaryAction` (html), `secondaryAction` (html), `media` (html), `proof` (html), `align` (left/center), `mediaPosition` (right/bottom/none), `tone` (background/surface/gradient), `size` (sm/md/lg) |
+| `partials/pricing-card.ejs` | `name`, `price`, `period`, `originalPrice`, `description`, `features[{label,included,note}]`, `cta` (html), `footnote`, `featured`, `badge`, `current` |
+| `partials/feature-grid.ejs` | `heading`, `subheading`, `features[{icon,title,description,href}]`, `columns` (2/3/4), `variant` (default/inline/bordered), `gap` (sm/md/lg), `align` (left/center) |
+| `partials/testimonial.ejs` | `quote`, `author`, `role`, `company`, `avatar`, `rating` (0-5), `logo` (html), `href`, `variant` (card/quote/compact) |
+| `partials/message-bubble.ejs` | `text`, `author`, `time`, `datetime`, `mine`, `avatar`, `showAvatar` |
+| `partials/chat-box.ejs` | `title`, `subtitle`, `label`, `messages[{text,author,time,datetime,mine,avatar,showAvatar}]`, `empty`, `footer` (html) |
 
 ## Example: a table page
 
@@ -106,3 +121,7 @@ replaced with `row.id`.
   bundler, or copied into `public/js`).
 - Every partial escapes output with `<%= %>`; use `<%- %>` only for the locals
   documented as HTML.
+- The stepper partial renders `.uif-steps` markup; `.uif-stepper` in the stylesheet
+  belongs to the number input's spinner buttons and is a different component.
+- `partials/chat-box.ejs` renders the message bubble markup itself, so it does not
+  depend on `partials/message-bubble.ejs` being copied alongside it.

@@ -1,0 +1,45 @@
+<%#
+  Hero — marketing hero
+  locals: eyebrow, title, description, primaryAction (html), secondaryAction (html),
+          media (html), proof (html), align (left|center), mediaPosition (right|bottom|none),
+          tone (background|surface|gradient), size (sm|md|lg)
+%>
+<%
+  var align = locals.align || 'left';
+  var mediaPosition = locals.mediaPosition || 'right';
+  var tone = locals.tone || 'background';
+  var size = locals.size || 'md';
+  var showMedia = Boolean(locals.media) && mediaPosition !== 'none';
+  var split = showMedia && mediaPosition === 'right';
+  var centered = align === 'center';
+%>
+<section class="uif-hero uif-hero--<%= size %> uif-hero--<%= tone %><%= centered ? ' uif-hero--center' : '' %>">
+  <div class="uif-hero__inner<%= split ? ' uif-hero__inner--split' : '' %>">
+    <div class="uif-hero__copy">
+      <% if (locals.eyebrow) { %>
+        <p class="uif-hero__eyebrow"><%= locals.eyebrow %></p>
+      <% } %>
+
+      <h1 class="uif-hero__title"><%= locals.title || 'Build something people love' %></h1>
+
+      <% if (locals.description) { %>
+        <p class="uif-hero__desc"><%= locals.description %></p>
+      <% } %>
+
+      <% if (locals.primaryAction || locals.secondaryAction) { %>
+        <div class="uif-hero__actions">
+          <%- locals.primaryAction || '' %>
+          <%- locals.secondaryAction || '' %>
+        </div>
+      <% } %>
+
+      <% if (locals.proof) { %>
+        <div class="uif-hero__proof"><%- locals.proof %></div>
+      <% } %>
+    </div>
+
+    <% if (showMedia) { %>
+      <div class="uif-hero__media"><%- locals.media %></div>
+    <% } %>
+  </div>
+</section>

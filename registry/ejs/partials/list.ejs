@@ -1,0 +1,35 @@
+<%#
+  List — a simple data list
+  locals: items [{ label, text, meta, href }], ordered, plain, empty, label (aria-label)
+%>
+<%
+  var items = locals.items || [];
+  var listTag = locals.ordered ? 'ol' : 'ul';
+%>
+<<%= listTag %> class="uif-list<%= locals.plain ? ' uif-list--plain' : '' %>" aria-label="<%= locals.label || 'List' %>">
+  <% if (!items.length) { %>
+    <li class="uif-list__empty"><%= locals.empty || 'Nothing here yet' %></li>
+  <% } %>
+
+  <% items.forEach(function (item) { %>
+    <li class="uif-list__item">
+      <% if (item.href) { %>
+        <a class="uif-list__row uif-list__row--link" href="<%= item.href %>">
+          <span class="uif-list__body">
+            <span class="uif-list__label"><%= item.label %></span>
+            <% if (item.text) { %><span class="uif-list__text"><%= item.text %></span><% } %>
+          </span>
+          <% if (item.meta) { %><span class="uif-list__meta"><%= item.meta %></span><% } %>
+        </a>
+      <% } else { %>
+        <div class="uif-list__row">
+          <span class="uif-list__body">
+            <span class="uif-list__label"><%= item.label %></span>
+            <% if (item.text) { %><span class="uif-list__text"><%= item.text %></span><% } %>
+          </span>
+          <% if (item.meta) { %><span class="uif-list__meta"><%= item.meta %></span><% } %>
+        </div>
+      <% } %>
+    </li>
+  <% }); %>
+</<%= listTag %>>

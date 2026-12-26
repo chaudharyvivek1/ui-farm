@@ -1,0 +1,7 @@
+<%#
+  Spinner — loading indicator
+  locals: size (sm|md|lg), tone (primary|accent), label
+%>
+<span class="uif-spinner uif-spinner--<%= locals.size || 'md' %> uif-spinner--<%= locals.tone || 'primary' %>" role="status">
+  <span class="uif-visually-hidden"><%= locals.label || 'Loading…' %></span>
+</span>

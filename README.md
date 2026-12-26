@@ -51,9 +51,11 @@ class (or MUI component) for every element of that component, with a copy button
 
 ## Server-rendered templates (EJS)
 
-`registry/ejs/` holds sixteen partials for Express: layout, nav, footer, page header,
-breadcrumbs, button, badge, card, alert, field (text/number/currency/phone/password/
-select/textarea), table, pagination, menu, modal, stats and empty state. Each takes
+`registry/ejs/` holds thirty partials for Express: layout, nav, footer, page header,
+breadcrumbs, sidebar, container, button, badge, card, alert, field (text/number/currency/
+phone/password/select/textarea), table, pagination, menu, modal, stats, empty state,
+stepper, timeline, stat card, list, description list, spinner, toast, hero, pricing card,
+feature grid, testimonial, message bubble and chat box. Each takes
 locals with defaults, so you include one partial instead of rewriting markup. They use
 the plain-CSS build and need no client JavaScript — the menu is a `<details>` element
 and the modal is a native `<dialog>`. See `registry/ejs/README.md` for the locals
