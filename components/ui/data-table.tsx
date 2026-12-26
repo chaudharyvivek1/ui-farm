@@ -6,6 +6,13 @@ import { Badge, type BadgeVariant } from './badge';
 import { DropdownMenu, type DropdownItem } from './dropdown-menu';
 import { Skeleton } from './skeleton';
 import { formatCurrency, formatIndianNumber } from './input-utils';
+import {
+  tableAlign,
+  tableDensityVars,
+  tableHideBelow,
+  type TableDensity,
+} from './table';
+import { cx, vars, radiusOf, type Radius } from '@/lib/ui/props';
 
 export type ColumnType = 'text' | 'number' | 'currency' | 'date' | 'badge';
 
@@ -60,6 +67,19 @@ export interface DataTableProps<T> {
   hoverable?: boolean;
   stickyHeader?: boolean;
 
+  /** Row height and text size. Defaults to "sm" when `dense` is set. */
+  density?: TableDensity;
+  /** Corner rounding of the frame: a token name or a number of pixels. */
+  radius?: Radius | number;
+
+  /** Which columns are visible, keyed by `column.key`. Missing means visible. */
+  columnVisibility?: Record<string, boolean>;
+  /** Initial visibility when the table owns the state. */
+  defaultColumnVisibility?: Record<string, boolean>;
+  onColumnVisibilityChange?: (next: Record<string, boolean>) => void;
+  /** Shows the Columns button that toggles columns on and off. */
+  showColumnControl?: boolean;
+
   /** Enables click-to-sort on sortable columns. */
   sortable?: boolean;
   defaultSort?: { key: string; direction: 'asc' | 'desc' };
@@ -69,18 +89,6 @@ export interface DataTableProps<T> {
   footer?: React.ReactNode;
   className?: string;
 }
-
-const alignClass = {
-  left: 'text-left',
-  center: 'text-center',
-  right: 'text-right',
-} as const;
-
-const hideClass = {
-  sm: 'hidden sm:table-cell',
-  md: 'hidden md:table-cell',
-  lg: 'hidden lg:table-cell',
-} as const;
 
 function valueOf<T>(row: T, key: string): unknown {
   return (row as Record<string, unknown>)[key];
@@ -118,9 +126,9 @@ function cellText<T>(row: T, column: DataTableColumn<T>): React.ReactNode {
 
 /**
  * Data-driven table. Pass `columns` and `data`, and optionally `actions` for
- * the last column; sorting, pagination, loading rows, empty states and the
- * actions menu are handled for you. For fully custom markup, use the Table
- * primitives instead.
+ * the last column; sorting, pagination, loading rows, empty states, column
+ * visibility and the actions menu are handled for you. For fully custom
+ * markup, use the Table primitives instead.
  */
 export function DataTable<T extends Record<string, unknown>>({
   columns,
@@ -138,6 +146,12 @@ export function DataTable<T extends Record<string, unknown>>({
   dense = false,
   hoverable = true,
   stickyHeader = false,
+  density,
+  radius = 'lg',
+  columnVisibility,
+  defaultColumnVisibility,
+  onColumnVisibilityChange,
+  showColumnControl = false,
   sortable = false,
   defaultSort,
   pageSize,
@@ -147,6 +161,50 @@ export function DataTable<T extends Record<string, unknown>>({
 }: DataTableProps<T>) {
   const [sort, setSort] = React.useState(defaultSort ?? null);
   const [page, setPage] = React.useState(0);
+  const [panelOpen, setPanelOpen] = React.useState(false);
+  const controlRef = React.useRef<HTMLDivElement>(null);
+  const panelId = React.useId();
+
+  const [internalVisibility, setInternalVisibility] = React.useState<
+    Record<string, boolean>
+  >(defaultColumnVisibility ?? {});
+  const isVisibilityControlled = columnVisibility !== undefined;
+  const visibility = isVisibilityControlled ? columnVisibility : internalVisibility;
+
+  function setVisibility(next: Record<string, boolean>) {
+    if (!isVisibilityControlled) setInternalVisibility(next);
+    onColumnVisibilityChange?.(next);
+  }
+
+  const visibleColumns = columns.filter(
+    (column) => visibility[column.key as string] ?? true,
+  );
+
+  function toggleColumn(key: string) {
+    const next = !(visibility[key] ?? true);
+    // Keep at least one column on screen.
+    if (!next && visibleColumns.length <= 1) return;
+    setVisibility({ ...visibility, [key]: next });
+  }
+
+  // The column panel behaves like a menu: Escape or a click outside closes it.
+  React.useEffect(() => {
+    if (!panelOpen) return;
+
+    function onPointerDown(event: MouseEvent) {
+      if (!controlRef.current?.contains(event.target as Node)) setPanelOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setPanelOpen(false);
+    }
+
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [panelOpen]);
 
   const sorted = React.useMemo(() => {
     if (!sort) return data;
@@ -197,22 +255,89 @@ export function DataTable<T extends Record<string, unknown>>({
   const hasActions = Boolean(renderActions) || actions.length > 0;
   const showMenu = actionsVariant === 'menu' || (actionsVariant === 'auto' && actions.length > 2);
 
-  const rowPadding = dense ? 'px-4 py-2' : 'px-4 py-3.5';
-  const headPadding = dense ? 'px-4 py-2' : 'px-4 py-3';
+  const resolvedDensity: TableDensity = density ?? (dense ? 'sm' : 'md');
+
+  const rowPadding = 'px-[var(--tbl-pad-x)] py-[var(--tbl-pad-y)]';
+  const headPadding = 'px-[var(--tbl-pad-x)] py-[var(--tbl-head-pad-y)]';
 
   return (
-    <div className={['w-full', className].filter(Boolean).join(' ')}>
-      <div className="w-full overflow-x-auto rounded-2xl border border-[var(--border)]">
-        <table className="w-full border-collapse text-left text-sm">
+    <div
+      className={cx('w-full', className)}
+      style={vars({
+        ...tableDensityVars(resolvedDensity),
+        '--tbl-radius': radiusOf(radius),
+      })}
+    >
+      {showColumnControl ? (
+        <div ref={controlRef} className="relative mb-3 flex justify-end">
+          <button
+            type="button"
+            aria-expanded={panelOpen}
+            aria-controls={panelId}
+            onClick={() => setPanelOpen((state) => !state)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--primary)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          >
+            Columns
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-3.5 text-[var(--muted)]"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          {panelOpen ? (
+            <div
+              id={panelId}
+              role="group"
+              aria-label="Visible columns"
+              className="absolute right-0 top-full z-30 mt-2 w-56 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-lg"
+            >
+              {columns.map((column) => {
+                const key = column.key as string;
+                const visible = visibility[key] ?? true;
+                const locked = visible && visibleColumns.length <= 1;
+                return (
+                  <label
+                    key={key}
+                    className={cx(
+                      'flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-sm text-[var(--foreground)]',
+                      locked ? 'cursor-not-allowed opacity-50' : 'cursor-pointer hover:bg-[var(--surface-muted)]',
+                    )}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={visible}
+                      disabled={locked}
+                      onChange={() => toggleColumn(key)}
+                      className="size-4 cursor-pointer rounded border border-[var(--border)] accent-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                    />
+                    <span className="truncate">{column.header}</span>
+                  </label>
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="w-full overflow-x-auto rounded-[var(--tbl-radius)] border border-[var(--border)]">
+        <table className="w-full border-collapse text-left text-[length:var(--tbl-text)]">
           {caption ? (
-            <caption className="border-b border-[var(--border)] px-4 py-2.5 text-left text-xs text-[var(--muted)]">
+            <caption className="border-b border-[var(--border)] px-[var(--tbl-pad-x)] py-2.5 text-left text-xs text-[var(--muted)]">
               {caption}
             </caption>
           ) : null}
 
           <thead className={stickyHeader ? 'sticky top-0 z-10' : undefined}>
             <tr className="bg-[var(--surface-muted)]/60">
-              {columns.map((column) => {
+              {visibleColumns.map((column) => {
                 const isSorted = sort?.key === column.key;
                 const canSort = sortable && column.sortable;
 
@@ -224,20 +349,18 @@ export function DataTable<T extends Record<string, unknown>>({
                     aria-sort={
                       isSorted ? (sort?.direction === 'asc' ? 'ascending' : 'descending') : undefined
                     }
-                    className={[
+                    className={cx(
                       headPadding,
                       'whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-[var(--muted)]',
-                      alignClass[column.align ?? 'left'],
-                      column.hideBelow ? hideClass[column.hideBelow] : '',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
+                      tableAlign[column.align ?? 'left'],
+                      column.hideBelow ? tableHideBelow[column.hideBelow] : '',
+                    )}
                   >
                     {canSort ? (
                       <button
                         type="button"
                         onClick={() => toggleSort(column)}
-                        className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--foreground)]"
+                        className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                       >
                         {column.header}
                         <svg
@@ -246,11 +369,11 @@ export function DataTable<T extends Record<string, unknown>>({
                           stroke="currentColor"
                           strokeWidth={2.4}
                           strokeLinecap="round"
-                          className={[
+                          className={cx(
                             'size-3 transition-transform',
                             isSorted ? 'text-[var(--primary)]' : 'opacity-40',
                             isSorted && sort?.direction === 'desc' ? 'rotate-180' : '',
-                          ].join(' ')}
+                          )}
                           aria-hidden="true"
                         >
                           <path d="m6 15 6-6 6 6" />
@@ -266,10 +389,10 @@ export function DataTable<T extends Record<string, unknown>>({
               {hasActions ? (
                 <th
                   scope="col"
-                  className={[
+                  className={cx(
                     headPadding,
                     'whitespace-nowrap text-right text-xs font-semibold uppercase tracking-wider text-[var(--muted)]',
-                  ].join(' ')}
+                  )}
                 >
                   {actionsHeader}
                 </th>
@@ -281,12 +404,13 @@ export function DataTable<T extends Record<string, unknown>>({
             {loading
               ? Array.from({ length: loadingRows }).map((_, rowIndex) => (
                   <tr key={`skeleton-${rowIndex}`}>
-                    {columns.map((column) => (
+                    {visibleColumns.map((column) => (
                       <td
                         key={column.key as string}
-                        className={[rowPadding, column.hideBelow ? hideClass[column.hideBelow] : '']
-                          .filter(Boolean)
-                          .join(' ')}
+                        className={cx(
+                          rowPadding,
+                          column.hideBelow ? tableHideBelow[column.hideBelow] : '',
+                        )}
                       >
                         <Skeleton className="h-3.5 w-3/4" />
                       </td>
@@ -303,7 +427,7 @@ export function DataTable<T extends Record<string, unknown>>({
             {!loading && rows.length === 0 ? (
               <tr>
                 <td
-                  colSpan={columns.length + (hasActions ? 1 : 0)}
+                  colSpan={visibleColumns.length + (hasActions ? 1 : 0)}
                   className="px-4 py-12 text-center text-sm text-[var(--muted)]"
                 >
                   {empty}
@@ -340,34 +464,30 @@ export function DataTable<T extends Record<string, unknown>>({
                           : undefined
                       }
                       tabIndex={onRowClick ? 0 : undefined}
-                      className={[
+                      className={cx(
                         hoverable ? 'transition-colors hover:bg-[var(--surface-muted)]/50' : '',
                         striped && rowIndex % 2 === 1 ? 'bg-[var(--surface-muted)]/25' : '',
                         onRowClick
-                          ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary)]/50'
+                          ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]'
                           : '',
-                      ]
-                        .filter(Boolean)
-                        .join(' ')}
+                      )}
                     >
-                      {columns.map((column) => (
+                      {visibleColumns.map((column) => (
                         <td
                           key={column.key as string}
-                          className={[
+                          className={cx(
                             rowPadding,
                             'text-[var(--muted-foreground)]',
-                            alignClass[column.align ?? 'left'],
+                            tableAlign[column.align ?? 'left'],
                             column.type === 'number' || column.type === 'currency'
                               ? 'tabular-nums'
                               : '',
                             column.type === 'text' && column.align !== 'right'
                               ? 'text-[var(--foreground)]'
                               : '',
-                            column.hideBelow ? hideClass[column.hideBelow] : '',
+                            column.hideBelow ? tableHideBelow[column.hideBelow] : '',
                             column.className ?? '',
-                          ]
-                            .filter(Boolean)
-                            .join(' ')}
+                          )}
                         >
                           {column.render ? column.render(row, rowIndex) : cellText(row, column)}
                         </td>
@@ -375,7 +495,7 @@ export function DataTable<T extends Record<string, unknown>>({
 
                       {hasActions ? (
                         <td
-                          className={[rowPadding, 'text-right'].join(' ')}
+                          className={cx(rowPadding, 'text-right')}
                           // Row actions are their own targets: clicking one must
                           // not also fire onRowClick on the row.
                           onClick={(event) => event.stopPropagation()}
@@ -392,7 +512,7 @@ export function DataTable<T extends Record<string, unknown>>({
                                 <button
                                   type="button"
                                   aria-label="Row actions"
-                                  className="inline-flex size-8 items-center justify-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
+                                  className="inline-flex size-8 items-center justify-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                                 >
                                   <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
                                     <circle cx="12" cy="5" r="1.7" />
@@ -410,12 +530,12 @@ export function DataTable<T extends Record<string, unknown>>({
                                   type="button"
                                   disabled={action.disabled?.(row)}
                                   onClick={() => action.onClick(row)}
-                                  className={[
-                                    'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-40',
+                                  className={cx(
+                                    'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
                                     action.danger
                                       ? 'text-[var(--danger)] hover:bg-[var(--danger)]/10'
                                       : 'text-[var(--primary)] hover:bg-[var(--primary)]/10',
-                                  ].join(' ')}
+                                  )}
                                 >
                                   {action.icon}
                                   {action.label}
@@ -444,7 +564,7 @@ export function DataTable<T extends Record<string, unknown>>({
               type="button"
               onClick={() => setPage((value) => Math.max(0, value - 1))}
               disabled={currentPage === 0}
-              className="rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium transition-colors hover:border-[var(--primary)]/40 disabled:opacity-40"
+              className="rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium transition-colors hover:border-[var(--primary)]/40 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               Previous
             </button>
@@ -455,7 +575,7 @@ export function DataTable<T extends Record<string, unknown>>({
               type="button"
               onClick={() => setPage((value) => Math.min(pageCount - 1, value + 1))}
               disabled={currentPage >= pageCount - 1}
-              className="rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium transition-colors hover:border-[var(--primary)]/40 disabled:opacity-40"
+              className="rounded-lg border border-[var(--border)] px-3 py-1.5 font-medium transition-colors hover:border-[var(--primary)]/40 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               Next
             </button>

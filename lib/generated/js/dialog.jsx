@@ -4,6 +4,7 @@
  */
 "use client";
 import * as React from "react";
+import { cx, vars, radiusOf } from "@/lib/ui/props";
 const DialogContext = React.createContext(null);
 function Dialog({
   open,
@@ -55,82 +56,59 @@ function DialogTrigger({
 }
 function DialogContent({
   dismissOnBackdrop = true,
+  radius = "xl",
   className = "",
+  style,
   children,
+  onClick,
+  onCancel,
   ...props
 }) {
   const context = React.useContext(DialogContext);
-  const panelRef = React.useRef(null);
   const open = context?.open ?? false;
   const setOpen = context?.setOpen;
+  const dialogRef = React.useRef(null);
   React.useEffect(() => {
-    if (!open) return;
-    function onKeyDown(event) {
-      if (event.key === "Escape") {
-        setOpen?.(false);
-        return;
-      }
-      if (event.key !== "Tab") return;
-      const panel = panelRef.current;
-      if (!panel) return;
-      const focusable = Array.from(
-        panel.querySelectorAll(
-          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        )
-      ).filter((element) => element.offsetParent !== null || element === panel);
-      if (focusable.length === 0) {
-        event.preventDefault();
-        panel.focus();
-        return;
-      }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      const activeElement = document.activeElement;
-      if (event.shiftKey && (activeElement === first || activeElement === panel)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open, setOpen]);
+    const element = dialogRef.current;
+    if (!element) return;
+    if (open && !element.open) element.showModal();
+    if (!open && element.open) element.close();
+  }, [open]);
   React.useEffect(() => {
-    if (!open) return;
-    const previous = document.activeElement;
-    panelRef.current?.focus();
-    return () => {
-      if (previous && typeof previous.focus === "function") previous.focus();
-    };
+    if (open) dialogRef.current?.focus();
   }, [open]);
   if (!open) return null;
-  return <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-    aria-hidden="true"
-    onClick={() => dismissOnBackdrop && context?.setOpen(false)}
-    className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-  />
-      <div
-    ref={panelRef}
-    role="dialog"
-    aria-modal="true"
+  return <dialog
+    ref={dialogRef}
     aria-labelledby={context?.titleId}
     tabIndex={-1}
-    className={[
-      "relative z-10 w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-lg focus:outline-none",
+    onCancel={(event) => {
+      event.preventDefault();
+      setOpen?.(false);
+    }}
+    onClick={(event) => {
+      onClick?.(event);
+      if (event.target === event.currentTarget && dismissOnBackdrop) {
+        setOpen?.(false);
+      }
+    }}
+    className={cx(
+      "fixed inset-0 z-50 m-auto w-[calc(100%_-_2rem)] max-w-lg rounded-[var(--dialog-radius)] border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--foreground)] shadow-lg backdrop:bg-[var(--overlay)] backdrop:backdrop-blur-sm focus:outline-none",
       className
-    ].filter(Boolean).join(" ")}
+    )}
+    style={vars({
+      "--dialog-radius": radiusOf(radius),
+      ...style
+    })}
     {...props}
   >
-        <button
+      <button
     type="button"
     onClick={() => context?.setOpen(false)}
     aria-label="Close dialog"
-    className="absolute right-4 top-4 rounded-full p-1.5 text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/50"
+    className="absolute right-4 top-4 rounded-full p-1.5 text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
   >
-          <svg
+        <svg
     aria-hidden="true"
     viewBox="0 0 24 24"
     fill="none"
@@ -139,18 +117,17 @@ function DialogContent({
     strokeLinecap="round"
     className="size-4"
   >
-            <path d="M18 6 6 18M6 6l12 12" />
-          </svg>
-        </button>
-        {children}
-      </div>
-    </div>;
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      {children}
+    </dialog>;
 }
 function DialogHeader({
   className = "",
   ...props
 }) {
-  return <div className={["mb-4 space-y-1.5 pr-8", className].join(" ")} {...props} />;
+  return <div className={cx("mb-4 space-y-1.5 pr-8", className)} {...props} />;
 }
 function DialogTitle({
   className = "",
@@ -159,7 +136,7 @@ function DialogTitle({
   const context = React.useContext(DialogContext);
   return <h2
     id={context?.titleId}
-    className={["text-xl font-bold tracking-tight", className].filter(Boolean).join(" ")}
+    className={cx("text-xl font-bold tracking-tight", className)}
     {...props}
   />;
 }
@@ -168,7 +145,7 @@ function DialogDescription({
   ...props
 }) {
   return <p
-    className={["text-sm leading-relaxed text-[var(--muted)]", className].filter(Boolean).join(" ")}
+    className={cx("text-sm leading-relaxed text-[var(--muted)]", className)}
     {...props}
   />;
 }
@@ -177,7 +154,7 @@ function DialogFooter({
   ...props
 }) {
   return <div
-    className={["mt-6 flex flex-wrap justify-end gap-3", className].filter(Boolean).join(" ")}
+    className={cx("mt-6 flex flex-wrap justify-end gap-3", className)}
     {...props}
   />;
 }

@@ -1,34 +1,52 @@
 import * as React from 'react';
 
+import { cx, vars, toneVar, type Size, type Tone } from '@/lib/ui/props';
+
+const sizes: Record<Size, string> = {
+  sm: '0.75rem',
+  md: '0.875rem',
+  lg: '1rem',
+};
+
 export interface LabelProps
   extends React.LabelHTMLAttributes<HTMLLabelElement> {
-  /** Appends a red asterisk for required fields. */
+  /** Appends an asterisk for required fields. */
   required?: boolean;
   /** Muted hint shown to the right of the label. */
   hint?: string;
+  /** Label text size. */
+  size?: Size;
+  /** Colour of the required marker. */
+  tone?: Tone;
 }
 
 export function Label({
   required = false,
   hint,
+  size = 'md',
+  tone = 'danger',
   className = '',
+  style,
   children,
   ...props
 }: LabelProps) {
   return (
     <label
-      className={[
-        'flex items-center justify-between gap-3 text-sm font-medium text-[var(--foreground)]',
+      className={cx(
+        'flex items-center justify-between gap-3 text-[length:var(--label-text)] font-medium text-[var(--foreground)]',
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
+      style={vars({
+        '--label-text': sizes[size],
+        '--label-tone': toneVar(tone),
+        ...(style as Record<string, string>),
+      })}
       {...props}
     >
       <span>
         {children}
         {required ? (
-          <span aria-hidden="true" className="ml-1 text-[var(--danger)]">
+          <span aria-hidden="true" className="ml-1 text-[var(--label-tone)]">
             *
           </span>
         ) : null}

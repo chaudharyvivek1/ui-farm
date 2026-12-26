@@ -4,7 +4,14 @@
  */
 "use client";
 import * as React from "react";
-import { Field, fieldClasses } from "./field";
+import { Field } from "./field";
+import { cx, vars, radiusOf } from "@/lib/ui/props";
+const fieldSizes = {
+  sm: "px-3 py-1.5 text-[13px]",
+  md: "px-4 py-2.5 text-sm",
+  lg: "px-5 py-3 text-base"
+};
+const fieldBase = "w-full rounded-[var(--pi-radius)] border bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted)]/70 transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60";
 const levels = [
   { label: "Too short", tone: "bg-[var(--danger)]", width: "w-1/4" },
   { label: "Weak", tone: "bg-[var(--danger)]", width: "w-1/3" },
@@ -31,8 +38,11 @@ function PasswordInput({
   defaultValue = "",
   onValueChange,
   showStrength = false,
+  strengthSlot,
+  revealDelay = 0,
   placeholder = "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
   size = "md",
+  radius = "xl",
   disabled = false,
   id,
   className = "",
@@ -44,14 +54,30 @@ function PasswordInput({
   const inputId = id ?? generatedId;
   const [visible, setVisible] = React.useState(false);
   const [internal, setInternal] = React.useState(defaultValue);
+  const revealTimer = React.useRef(null);
   const isControlled = value !== void 0;
   const current = isControlled ? value : internal;
   const hasError = Boolean(error) || invalid;
   const strength = levels[score(current)];
+  React.useEffect(
+    () => () => {
+      if (revealTimer.current) clearTimeout(revealTimer.current);
+    },
+    []
+  );
   function handleChange(event) {
     if (!isControlled) setInternal(event.target.value);
     onValueChange?.(event.target.value);
   }
+  function toggleVisible() {
+    if (revealDelay <= 0) {
+      setVisible((state) => !state);
+      return;
+    }
+    if (revealTimer.current) clearTimeout(revealTimer.current);
+    revealTimer.current = setTimeout(() => setVisible((state) => !state), revealDelay);
+  }
+  const tone = hasError ? "border-[var(--danger)]/60 focus:border-[var(--danger)] focus:ring-[var(--danger)]/30" : "border-[var(--border-strong)] focus:border-[var(--ring)] focus:ring-[var(--ring)]/30";
   return <Field
     label={label}
     hint={hint}
@@ -73,15 +99,18 @@ function PasswordInput({
     placeholder={placeholder}
     aria-invalid={hasError || void 0}
     aria-describedby={error || !label && hint ? `${inputId}-message` : void 0}
-    className={fieldClasses(hasError, size, ["pr-11", className].join(" "))}
+    className={cx(fieldBase, fieldSizes[size], tone, "pr-11", className)}
+    style={vars({
+      "--pi-radius": radiusOf(radius)
+    })}
   />
         <button
     type="button"
-    onClick={() => setVisible((state) => !state)}
+    onClick={toggleVisible}
     aria-label={visible ? "Hide password" : "Show password"}
     aria-pressed={visible}
     disabled={disabled}
-    className="absolute right-3 flex size-6 items-center justify-center rounded-md text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
+    className="absolute right-3 flex size-6 items-center justify-center rounded-md text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
   >
           {visible ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
               <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
@@ -92,7 +121,7 @@ function PasswordInput({
         </button>
       </div>
 
-      {showStrength && current ? <div className="space-y-1.5">
+      {strengthSlot ? <div>{strengthSlot}</div> : showStrength && current ? <div className="space-y-1.5">
           <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
             <div className={`h-full rounded-full transition-all ${strength.tone} ${strength.width}`} />
           </div>

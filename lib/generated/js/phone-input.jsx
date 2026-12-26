@@ -4,8 +4,15 @@
  */
 "use client";
 import * as React from "react";
-import { Field, fieldClasses } from "./field";
+import { Field } from "./field";
 import { formatPhoneIN, onlyDigits } from "./input-utils";
+import { cx, vars, radiusOf } from "@/lib/ui/props";
+const fieldSizes = {
+  sm: { padX: "0.75rem", padY: "0.375rem", text: "0.75rem" },
+  md: { padX: "1rem", padY: "0.625rem", text: "0.875rem" },
+  lg: { padX: "1.25rem", padY: "0.75rem", text: "1rem" }
+};
+const fieldBase = "w-full border bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted)]/70 transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60";
 function PhoneInput({
   label,
   hint,
@@ -15,9 +22,12 @@ function PhoneInput({
   defaultValue = "",
   onValueChange,
   countryCode = "+91",
+  countries,
+  defaultCountry = "IN",
   length = 10,
   placeholder = "98765 43210",
   size = "md",
+  radius = "xl",
   disabled = false,
   id,
   className = "",
@@ -28,9 +38,19 @@ function PhoneInput({
   const inputId = id ?? generatedId;
   const inputRef = React.useRef(null);
   const caretDigits = React.useRef(null);
+  const [selected, setSelected] = React.useState(defaultCountry);
+  React.useEffect(() => {
+    setSelected(defaultCountry);
+  }, [defaultCountry]);
+  const active = countries?.find(
+    (country) => country.code === selected || country.dial === selected
+  ) ?? countries?.[0];
+  const dial = countries ? active?.dial ?? countryCode : countryCode;
+  const cap = countries ? active?.length ?? length : length;
+  const placeholderText = countries ? active?.placeholder ?? placeholder : placeholder;
   const [internal, setInternal] = React.useState(defaultValue);
   const isControlled = value !== void 0;
-  const digits = onlyDigits(isControlled ? value : internal).slice(0, length);
+  const digits = onlyDigits(isControlled ? value : internal).slice(0, cap);
   const hasError = Boolean(error) || invalid;
   const formatted = formatPhoneIN(digits);
   function commit(next, digitsBeforeCaret) {
@@ -41,7 +61,7 @@ function PhoneInput({
   function handleChange(event) {
     const { value: raw, selectionStart } = event.target;
     const caret = selectionStart ?? raw.length;
-    const next = onlyDigits(raw).slice(0, length);
+    const next = onlyDigits(raw).slice(0, cap);
     commit(next, onlyDigits(raw.slice(0, caret)).length);
   }
   function handleKeyDown(event) {
@@ -75,6 +95,8 @@ function PhoneInput({
     }
     element.setSelectionRange(position, position);
   }, [formatted, digits]);
+  const tone = hasError ? "border-[var(--danger)]/60 focus:border-[var(--danger)] focus:ring-[var(--danger)]/30" : "border-[var(--border-strong)] focus:border-[var(--ring)] focus:ring-[var(--ring)]/30";
+  const prefixSkin = "flex select-none items-center border border-r-0 border-[var(--border)] bg-[var(--surface-muted)] text-[var(--muted)]";
   return <Field
     label={label}
     hint={hint}
@@ -85,14 +107,40 @@ function PhoneInput({
   >
       {
     /* The visible field shows "98765 43210"; a native form submit should
-       still post the ten raw digits, so they travel in a hidden input. */
+       still post the raw digits, so they travel in a hidden input. */
   }
       {name ? <input type="hidden" name={name} value={digits} /> : null}
 
-      <div className="flex items-stretch">
-        <span className="flex select-none items-center rounded-l-xl border border-r-0 border-[var(--border)] bg-[var(--surface-muted)] px-3 text-sm text-[var(--muted)]">
-          {countryCode}
-        </span>
+      <div
+    className="flex items-stretch"
+    style={vars({
+      "--phone-radius": radiusOf(radius),
+      "--phone-pad-x": fieldSizes[size].padX,
+      "--phone-pad-y": fieldSizes[size].padY,
+      "--phone-text": fieldSizes[size].text
+    })}
+  >
+        {countries && countries.length > 0 ? <select
+    aria-label="Country code"
+    value={active?.code ?? ""}
+    onChange={(event) => setSelected(event.target.value)}
+    disabled={disabled}
+    className={cx(
+      prefixSkin,
+      "cursor-pointer rounded-l-[var(--phone-radius)] px-[var(--phone-pad-x)] text-[length:var(--phone-text)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]/30 disabled:cursor-not-allowed disabled:opacity-60"
+    )}
+  >
+            {countries.map((country) => <option key={country.code} value={country.code}>
+                {`${country.dial} ${country.label ?? country.code}`}
+              </option>)}
+          </select> : <span
+    className={cx(
+      prefixSkin,
+      "rounded-l-[var(--phone-radius)] px-[var(--phone-pad-x)] text-[length:var(--phone-text)]"
+    )}
+  >
+            {dial}
+          </span>}
         <input
     ref={inputRef}
     id={inputId}
@@ -104,10 +152,22 @@ function PhoneInput({
     onChange={handleChange}
     onKeyDown={handleKeyDown}
     disabled={disabled}
-    placeholder={placeholder}
+    placeholder={placeholderText}
     aria-invalid={hasError || void 0}
     aria-describedby={error || !label && hint ? `${inputId}-message` : void 0}
-    className={fieldClasses(hasError, size, ["rounded-l-none tabular-nums", className].join(" "))}
+    className={cx(
+      fieldBase,
+      "px-[var(--phone-pad-x)] py-[var(--phone-pad-y)] text-[length:var(--phone-text)]",
+      tone,
+      "rounded-l-none rounded-r-[var(--phone-radius)] tabular-nums",
+      className
+    )}
+    style={vars({
+      "--phone-pad-x": fieldSizes[size].padX,
+      "--phone-pad-y": fieldSizes[size].padY,
+      "--phone-text": fieldSizes[size].text,
+      "--phone-radius": radiusOf(radius)
+    })}
   />
       </div>
     </Field>;

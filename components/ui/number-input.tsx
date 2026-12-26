@@ -2,8 +2,20 @@
 
 import * as React from 'react';
 
-import { Field, fieldClasses, type FieldSize } from './field';
+import { Field, type FieldSize } from './field';
 import { clampNumber, formatIndianNumber, formatNumber, sanitizeNumber, toNumber } from './input-utils';
+import { cx, vars, radiusOf, type Radius } from '@/lib/ui/props';
+
+export type NumberGrouping = 'indian' | 'western';
+
+const fieldSizes: Record<FieldSize, string> = {
+  sm: 'px-3 py-1.5 text-[13px]',
+  md: 'px-4 py-2.5 text-sm',
+  lg: 'px-5 py-3 text-base',
+};
+
+const fieldBase =
+  'w-full rounded-[var(--ni-radius)] border bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted)]/70 transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60';
 
 export interface NumberInputProps {
   label?: string;
@@ -27,6 +39,8 @@ export interface NumberInputProps {
   thousandSeparator?: boolean;
   /** Indian grouping (1,24,000) instead of Western (124,000). */
   indianGrouping?: boolean;
+  /** Grouping rule; takes precedence over `indianGrouping`. */
+  grouping?: NumberGrouping;
   /** Shows − and + buttons. */
   stepper?: boolean;
 
@@ -34,6 +48,8 @@ export interface NumberInputProps {
   suffix?: string;
   placeholder?: string;
   size?: FieldSize;
+  /** Corner rounding: a token name or a number of pixels. */
+  radius?: Radius | number;
   disabled?: boolean;
   id?: string;
   className?: string;
@@ -63,11 +79,13 @@ export function NumberInput({
   allowNegative = false,
   thousandSeparator = false,
   indianGrouping = true,
+  grouping,
   stepper = false,
   prefix,
   suffix,
   placeholder,
   size = 'md',
+  radius = 'xl',
   disabled = false,
   id,
   className = '',
@@ -92,6 +110,7 @@ export function NumberInput({
 
   const numeric = toNumber(text, decimals);
   const hasError = Boolean(error) || invalid;
+  const indian = grouping ? grouping === 'indian' : indianGrouping;
 
   function commit(next: string) {
     setText(next);
@@ -142,8 +161,12 @@ export function NumberInput({
   const display = (() => {
     if (text === '') return '';
     if (focused || !thousandSeparator) return text;
-    return indianGrouping ? formatIndianNumber(text, decimals) : formatNumber(text, decimals);
+    return indian ? formatIndianNumber(text, decimals) : formatNumber(text, decimals);
   })();
+
+  const tone = hasError
+    ? 'border-[var(--danger)]/60 focus:border-[var(--danger)] focus:ring-[var(--danger)]/30'
+    : 'border-[var(--border-strong)] focus:border-[var(--ring)] focus:ring-[var(--ring)]/30';
 
   const stepperButton =
     'flex size-7 items-center justify-center rounded-md text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] disabled:pointer-events-none disabled:opacity-40';
@@ -184,12 +207,18 @@ export function NumberInput({
           placeholder={placeholder}
           aria-invalid={hasError || undefined}
           aria-describedby={error || (!label && hint) ? `${inputId}-message` : undefined}
-          className={fieldClasses(hasError, size, [
+          className={cx(
+            fieldBase,
+            fieldSizes[size],
+            tone,
             prefix ? 'pl-8' : '',
             suffix || stepper ? 'pr-20' : '',
             'tabular-nums',
             className,
-          ].join(' '))}
+          )}
+          style={vars({
+            '--ni-radius': radiusOf(radius),
+          })}
         />
 
         <div className="absolute right-2 flex items-center gap-1">

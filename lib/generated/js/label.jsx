@@ -2,23 +2,37 @@
  * label — JavaScript version.
  * Generated from the TypeScript source by scripts/build-snippets.mjs.
  */
+import { cx, vars, toneVar } from "@/lib/ui/props";
+const sizes = {
+  sm: "0.75rem",
+  md: "0.875rem",
+  lg: "1rem"
+};
 function Label({
   required = false,
   hint,
+  size = "md",
+  tone = "danger",
   className = "",
+  style,
   children,
   ...props
 }) {
   return <label
-    className={[
-      "flex items-center justify-between gap-3 text-sm font-medium text-[var(--foreground)]",
+    className={cx(
+      "flex items-center justify-between gap-3 text-[length:var(--label-text)] font-medium text-[var(--foreground)]",
       className
-    ].filter(Boolean).join(" ")}
+    )}
+    style={vars({
+      "--label-text": sizes[size],
+      "--label-tone": toneVar(tone),
+      ...style
+    })}
     {...props}
   >
       <span>
         {children}
-        {required ? <span aria-hidden="true" className="ml-1 text-[var(--danger)]">
+        {required ? <span aria-hidden="true" className="ml-1 text-[var(--label-tone)]">
             *
           </span> : null}
       </span>

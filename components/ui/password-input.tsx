@@ -2,7 +2,17 @@
 
 import * as React from 'react';
 
-import { Field, fieldClasses, type FieldSize } from './field';
+import { Field, type FieldSize } from './field';
+import { cx, vars, radiusOf, type Radius } from '@/lib/ui/props';
+
+const fieldSizes: Record<FieldSize, string> = {
+  sm: 'px-3 py-1.5 text-[13px]',
+  md: 'px-4 py-2.5 text-sm',
+  lg: 'px-5 py-3 text-base',
+};
+
+const fieldBase =
+  'w-full rounded-[var(--pi-radius)] border bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted)]/70 transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60';
 
 export interface PasswordInputProps {
   label?: string;
@@ -16,8 +26,14 @@ export interface PasswordInputProps {
 
   /** Shows the strength meter under the field. */
   showStrength?: boolean;
+  /** Replaces the built-in strength meter with your own node. */
+  strengthSlot?: React.ReactNode;
+  /** Milliseconds before the show/hide toggle takes effect. 0 is immediate. */
+  revealDelay?: number;
   placeholder?: string;
   size?: FieldSize;
+  /** Corner rounding: a token name or a number of pixels. */
+  radius?: Radius | number;
   disabled?: boolean;
   id?: string;
   className?: string;
@@ -58,8 +74,11 @@ export function PasswordInput({
   defaultValue = '',
   onValueChange,
   showStrength = false,
+  strengthSlot,
+  revealDelay = 0,
   placeholder = '••••••••',
   size = 'md',
+  radius = 'xl',
   disabled = false,
   id,
   className = '',
@@ -72,16 +91,37 @@ export function PasswordInput({
 
   const [visible, setVisible] = React.useState(false);
   const [internal, setInternal] = React.useState(defaultValue);
+  const revealTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const isControlled = value !== undefined;
   const current = isControlled ? value : internal;
   const hasError = Boolean(error) || invalid;
 
   const strength = levels[score(current)];
 
+  React.useEffect(
+    () => () => {
+      if (revealTimer.current) clearTimeout(revealTimer.current);
+    },
+    [],
+  );
+
   function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
     if (!isControlled) setInternal(event.target.value);
     onValueChange?.(event.target.value);
   }
+
+  function toggleVisible() {
+    if (revealDelay <= 0) {
+      setVisible((state) => !state);
+      return;
+    }
+    if (revealTimer.current) clearTimeout(revealTimer.current);
+    revealTimer.current = setTimeout(() => setVisible((state) => !state), revealDelay);
+  }
+
+  const tone = hasError
+    ? 'border-[var(--danger)]/60 focus:border-[var(--danger)] focus:ring-[var(--danger)]/30'
+    : 'border-[var(--border-strong)] focus:border-[var(--ring)] focus:ring-[var(--ring)]/30';
 
   return (
     <Field
@@ -105,15 +145,18 @@ export function PasswordInput({
           placeholder={placeholder}
           aria-invalid={hasError || undefined}
           aria-describedby={error || (!label && hint) ? `${inputId}-message` : undefined}
-          className={fieldClasses(hasError, size, ['pr-11', className].join(' '))}
+          className={cx(fieldBase, fieldSizes[size], tone, 'pr-11', className)}
+          style={vars({
+            '--pi-radius': radiusOf(radius),
+          })}
         />
         <button
           type="button"
-          onClick={() => setVisible((state) => !state)}
+          onClick={toggleVisible}
           aria-label={visible ? 'Hide password' : 'Show password'}
           aria-pressed={visible}
           disabled={disabled}
-          className="absolute right-3 flex size-6 items-center justify-center rounded-md text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)]"
+          className="absolute right-3 flex size-6 items-center justify-center rounded-md text-[var(--muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
         >
           {visible ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
@@ -128,7 +171,9 @@ export function PasswordInput({
         </button>
       </div>
 
-      {showStrength && current ? (
+      {strengthSlot ? (
+        <div>{strengthSlot}</div>
+      ) : showStrength && current ? (
         <div className="space-y-1.5">
           <div className="h-1 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]">
             <div className={`h-full rounded-full transition-all ${strength.tone} ${strength.width}`} />

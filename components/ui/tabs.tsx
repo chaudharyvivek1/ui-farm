@@ -2,25 +2,70 @@
 
 import * as React from 'react';
 
+import { cx, vars, radiusOf, type Radius, type Size } from '@/lib/ui/props';
+
+export type TabsVariant = 'underline' | 'pill' | 'enclosed';
+
 type TabsContextValue = {
   value: string;
   setValue: (value: string) => void;
   baseId: string;
+  variant: TabsVariant;
+  size: Size;
+  scrollable: boolean;
 };
 
 const TabsContext = React.createContext<TabsContextValue | null>(null);
+
+const listShell: Record<TabsVariant, string> = {
+  pill: 'rounded-full border border-[var(--border)] bg-[var(--surface)] p-1',
+  underline: 'border-b border-[var(--border)]',
+  enclosed: 'rounded-[var(--tabs-radius)] border border-[var(--border)] bg-[var(--surface-muted)]/40 p-1',
+};
+
+/* Underline tabs carry their own padding so the rule sits under the text. */
+const triggerPadding: Record<TabsVariant, Record<Size, string>> = {
+  pill: {
+    sm: 'px-3 py-1 text-xs',
+    md: 'px-4 py-1.5 text-sm',
+    lg: 'px-5 py-2 text-base',
+  },
+  underline: {
+    sm: 'px-1 py-1.5 text-xs',
+    md: 'px-1 py-2 text-sm',
+    lg: 'px-2 py-2.5 text-base',
+  },
+  enclosed: {
+    sm: 'px-3 py-1 text-xs',
+    md: 'px-4 py-1.5 text-sm',
+    lg: 'px-5 py-2 text-base',
+  },
+};
 
 export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
   defaultValue: string;
   value?: string;
   onValueChange?: (value: string) => void;
+  /** Tab shape. */
+  variant?: TabsVariant;
+  /** Tab height and text size. */
+  size?: Size;
+  /** Scrolls the tab list sideways instead of wrapping. */
+  scrollable?: boolean;
+  /** Corner rounding of the list and the enclosed tabs. */
+  radius?: Radius | number;
 }
 
 export function Tabs({
   defaultValue,
   value,
   onValueChange,
+  variant = 'pill',
+  size = 'md',
+  scrollable = false,
+  radius = 'full',
   className = '',
+  style,
   children,
   ...props
 }: TabsProps) {
@@ -34,9 +79,20 @@ export function Tabs({
     onValueChange?.(next);
   }
 
+  const resolvedRadius = radiusOf(radius);
+
   return (
-    <TabsContext.Provider value={{ value: active, setValue, baseId }}>
-      <div className={className} {...props}>
+    <TabsContext.Provider
+      value={{ value: active, setValue, baseId, variant, size, scrollable }}
+    >
+      <div
+        className={className}
+        style={vars({
+          '--tabs-radius': resolvedRadius,
+          ...(style as Record<string, string>),
+        })}
+        {...props}
+      >
         {children}
       </div>
     </TabsContext.Provider>
@@ -49,6 +105,9 @@ export function TabsList({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   const listRef = React.useRef<HTMLDivElement>(null);
+  const context = React.useContext(TabsContext);
+  const variant = context?.variant ?? 'pill';
+  const scrollable = context?.scrollable ?? false;
 
   // Triggers use a roving tabindex, so arrow keys are the only way to reach
   // the inactive tabs. Without this they were unreachable by keyboard.
@@ -84,12 +143,14 @@ export function TabsList({
       role="tablist"
       aria-orientation="horizontal"
       onKeyDown={handleKeyDown}
-      className={[
-        'inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1',
+      className={cx(
+        'inline-flex items-center gap-1',
+        listShell[variant],
+        scrollable
+          ? 'max-w-full flex-nowrap overflow-x-auto overflow-y-hidden whitespace-nowrap'
+          : 'flex-wrap',
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
       {...props}
     />
   );
@@ -108,6 +169,29 @@ export function TabsTrigger({
 }: TabsTriggerProps) {
   const context = React.useContext(TabsContext);
   const isActive = context?.value === value;
+  const variant = context?.variant ?? 'pill';
+  const size = context?.size ?? 'md';
+
+  const shape: Record<TabsVariant, string> = {
+    pill: cx(
+      'rounded-full transition-all',
+      isActive
+        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
+        : 'text-[var(--muted)] hover:text-[var(--foreground)]',
+    ),
+    underline: cx(
+      '-mb-px border-b-2 transition-colors',
+      isActive
+        ? 'border-[var(--primary)] text-[var(--foreground)]'
+        : 'border-transparent text-[var(--muted)] hover:text-[var(--foreground)]',
+    ),
+    enclosed: cx(
+      'rounded-[var(--tabs-radius)] border transition-colors',
+      isActive
+        ? 'border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] shadow-sm'
+        : 'border-transparent text-[var(--muted)] hover:text-[var(--foreground)]',
+    ),
+  };
 
   return (
     <button
@@ -118,15 +202,12 @@ export function TabsTrigger({
       aria-controls={`panel-${context?.baseId}-${value}`}
       tabIndex={isActive ? 0 : -1}
       onClick={() => context?.setValue(value)}
-      className={[
-        'rounded-full px-4 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/50',
-        isActive
-          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm'
-          : 'text-[var(--muted)] hover:text-[var(--foreground)]',
+      className={cx(
+        'shrink-0 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+        triggerPadding[variant][size],
+        shape[variant],
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
       {...props}
     >
       {children}
@@ -153,7 +234,7 @@ export function TabsContent({
       id={`panel-${context?.baseId}-${value}`}
       aria-labelledby={`tab-${context?.baseId}-${value}`}
       tabIndex={0}
-      className={['focus-visible:outline-none', className].filter(Boolean).join(' ')}
+      className={cx('focus-visible:outline-none', className)}
       {...props}
     >
       {children}

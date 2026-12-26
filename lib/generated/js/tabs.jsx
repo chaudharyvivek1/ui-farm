@@ -4,12 +4,40 @@
  */
 "use client";
 import * as React from "react";
+import { cx, vars, radiusOf } from "@/lib/ui/props";
 const TabsContext = React.createContext(null);
+const listShell = {
+  pill: "rounded-full border border-[var(--border)] bg-[var(--surface)] p-1",
+  underline: "border-b border-[var(--border)]",
+  enclosed: "rounded-[var(--tabs-radius)] border border-[var(--border)] bg-[var(--surface-muted)]/40 p-1"
+};
+const triggerPadding = {
+  pill: {
+    sm: "px-3 py-1 text-xs",
+    md: "px-4 py-1.5 text-sm",
+    lg: "px-5 py-2 text-base"
+  },
+  underline: {
+    sm: "px-1 py-1.5 text-xs",
+    md: "px-1 py-2 text-sm",
+    lg: "px-2 py-2.5 text-base"
+  },
+  enclosed: {
+    sm: "px-3 py-1 text-xs",
+    md: "px-4 py-1.5 text-sm",
+    lg: "px-5 py-2 text-base"
+  }
+};
 function Tabs({
   defaultValue,
   value,
   onValueChange,
+  variant = "pill",
+  size = "md",
+  scrollable = false,
+  radius = "full",
   className = "",
+  style,
   children,
   ...props
 }) {
@@ -21,8 +49,18 @@ function Tabs({
     if (!isControlled) setInternal(next);
     onValueChange?.(next);
   }
-  return <TabsContext.Provider value={{ value: active, setValue, baseId }}>
-      <div className={className} {...props}>
+  const resolvedRadius = radiusOf(radius);
+  return <TabsContext.Provider
+    value={{ value: active, setValue, baseId, variant, size, scrollable }}
+  >
+      <div
+    className={className}
+    style={vars({
+      "--tabs-radius": resolvedRadius,
+      ...style
+    })}
+    {...props}
+  >
         {children}
       </div>
     </TabsContext.Provider>;
@@ -33,6 +71,9 @@ function TabsList({
   ...props
 }) {
   const listRef = React.useRef(null);
+  const context = React.useContext(TabsContext);
+  const variant = context?.variant ?? "pill";
+  const scrollable = context?.scrollable ?? false;
   function handleKeyDown(event) {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
@@ -58,10 +99,12 @@ function TabsList({
     role="tablist"
     aria-orientation="horizontal"
     onKeyDown={handleKeyDown}
-    className={[
-      "inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1",
+    className={cx(
+      "inline-flex items-center gap-1",
+      listShell[variant],
+      scrollable ? "max-w-full flex-nowrap overflow-x-auto overflow-y-hidden whitespace-nowrap" : "flex-wrap",
       className
-    ].filter(Boolean).join(" ")}
+    )}
     {...props}
   />;
 }
@@ -73,6 +116,22 @@ function TabsTrigger({
 }) {
   const context = React.useContext(TabsContext);
   const isActive = context?.value === value;
+  const variant = context?.variant ?? "pill";
+  const size = context?.size ?? "md";
+  const shape = {
+    pill: cx(
+      "rounded-full transition-all",
+      isActive ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm" : "text-[var(--muted)] hover:text-[var(--foreground)]"
+    ),
+    underline: cx(
+      "-mb-px border-b-2 transition-colors",
+      isActive ? "border-[var(--primary)] text-[var(--foreground)]" : "border-transparent text-[var(--muted)] hover:text-[var(--foreground)]"
+    ),
+    enclosed: cx(
+      "rounded-[var(--tabs-radius)] border transition-colors",
+      isActive ? "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] shadow-sm" : "border-transparent text-[var(--muted)] hover:text-[var(--foreground)]"
+    )
+  };
   return <button
     type="button"
     role="tab"
@@ -81,11 +140,12 @@ function TabsTrigger({
     aria-controls={`panel-${context?.baseId}-${value}`}
     tabIndex={isActive ? 0 : -1}
     onClick={() => context?.setValue(value)}
-    className={[
-      "rounded-full px-4 py-1.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/50",
-      isActive ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm" : "text-[var(--muted)] hover:text-[var(--foreground)]",
+    className={cx(
+      "shrink-0 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
+      triggerPadding[variant][size],
+      shape[variant],
       className
-    ].filter(Boolean).join(" ")}
+    )}
     {...props}
   >
       {children}
@@ -104,7 +164,7 @@ function TabsContent({
     id={`panel-${context?.baseId}-${value}`}
     aria-labelledby={`tab-${context?.baseId}-${value}`}
     tabIndex={0}
-    className={["focus-visible:outline-none", className].filter(Boolean).join(" ")}
+    className={cx("focus-visible:outline-none", className)}
     {...props}
   >
       {children}

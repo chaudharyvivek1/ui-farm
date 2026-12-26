@@ -2,13 +2,50 @@
  * table — JavaScript version.
  * Generated from the TypeScript source by scripts/build-snippets.mjs.
  */
+import { cx, vars, radiusOf } from "@/lib/ui/props";
+const tableDensity = {
+  sm: { padX: "0.75rem", padY: "0.5rem", headPadY: "0.5rem", text: "0.75rem" },
+  md: { padX: "1rem", padY: "0.875rem", headPadY: "0.75rem", text: "0.875rem" },
+  lg: { padX: "1.25rem", padY: "1rem", headPadY: "0.875rem", text: "1rem" }
+};
+const tableDensityVars = (density = "md") => ({
+  "--tbl-pad-x": tableDensity[density].padX,
+  "--tbl-pad-y": tableDensity[density].padY,
+  "--tbl-head-pad-y": tableDensity[density].headPadY,
+  "--tbl-text": tableDensity[density].text
+});
+const tableAlign = {
+  left: "text-left",
+  center: "text-center",
+  right: "text-right"
+};
+const tableHideBelow = {
+  sm: "hidden sm:table-cell",
+  md: "hidden md:table-cell",
+  lg: "hidden lg:table-cell"
+};
 function Table({
+  density = "md",
+  radius = "lg",
+  stickyHeader = false,
   className = "",
+  style,
   ...props
 }) {
-  return <div className="w-full overflow-x-auto rounded-2xl border border-[var(--border)]">
+  return <div
+    className="w-full overflow-x-auto rounded-[var(--tbl-radius)] border border-[var(--border)]"
+    style={vars({
+      "--tbl-radius": radiusOf(radius),
+      ...tableDensityVars(density),
+      "--tbl-head-pos": stickyHeader ? "sticky" : "static",
+      ...style
+    })}
+  >
       <table
-    className={["w-full border-collapse text-left text-sm", className].filter(Boolean).join(" ")}
+    className={cx(
+      "w-full border-collapse text-left text-[length:var(--tbl-text)]",
+      className
+    )}
     {...props}
   />
     </div>;
@@ -18,7 +55,10 @@ function TableHeader({
   ...props
 }) {
   return <thead
-    className={["bg-[var(--surface-muted)]/60", className].filter(Boolean).join(" ")}
+    className={cx(
+      "bg-[var(--surface-muted)]/60 [position:var(--tbl-head-pos,static)] top-0 z-10",
+      className
+    )}
     {...props}
   />;
 }
@@ -27,7 +67,7 @@ function TableBody({
   ...props
 }) {
   return <tbody
-    className={["divide-y divide-[var(--border)]", className].filter(Boolean).join(" ")}
+    className={cx("divide-y divide-[var(--border)]", className)}
     {...props}
   />;
 }
@@ -36,7 +76,7 @@ function TableRow({
   ...props
 }) {
   return <tr
-    className={["transition-colors hover:bg-[var(--surface-muted)]/50", className].filter(Boolean).join(" ")}
+    className={cx("transition-colors hover:bg-[var(--surface-muted)]/50", className)}
     {...props}
   />;
 }
@@ -45,10 +85,10 @@ function TableHead({
   ...props
 }) {
   return <th
-    className={[
-      "whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]",
+    className={cx(
+      "whitespace-nowrap px-[var(--tbl-pad-x,1rem)] py-[var(--tbl-head-pad-y,0.75rem)] text-xs font-semibold uppercase tracking-wider text-[var(--muted)]",
       className
-    ].filter(Boolean).join(" ")}
+    )}
     {...props}
   />;
 }
@@ -57,7 +97,10 @@ function TableCell({
   ...props
 }) {
   return <td
-    className={["px-4 py-3.5 text-[var(--muted-foreground)]", className].filter(Boolean).join(" ")}
+    className={cx(
+      "px-[var(--tbl-pad-x,1rem)] py-[var(--tbl-pad-y,0.875rem)] text-[var(--muted-foreground)]",
+      className
+    )}
     {...props}
   />;
 }
@@ -66,7 +109,10 @@ function TableCaption({
   ...props
 }) {
   return <caption
-    className={["px-4 py-3 text-left text-xs text-[var(--muted)]", className].filter(Boolean).join(" ")}
+    className={cx(
+      "px-[var(--tbl-pad-x,1rem)] py-3 text-left text-xs text-[var(--muted)]",
+      className
+    )}
     {...props}
   />;
 }
@@ -79,5 +125,9 @@ export {
   TableHead,
   TableHeader,
   TableRow,
-  stdin_default as default
+  stdin_default as default,
+  tableAlign,
+  tableDensity,
+  tableDensityVars,
+  tableHideBelow
 };

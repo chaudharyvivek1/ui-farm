@@ -2,27 +2,42 @@
 
 import * as React from 'react';
 
-const sizes = {
-  sm: 'size-8 text-xs',
-  md: 'size-10 text-sm',
-  lg: 'size-14 text-base',
-} as const;
+import { cx, vars, toneVar, type Size, type Tone } from '@/lib/ui/props';
 
-const tones = {
-  primary: 'bg-[var(--primary)]/15 text-[var(--primary)]',
-  accent: 'bg-[var(--accent)]/15 text-[var(--accent)]',
-  muted: 'bg-[var(--surface-muted)] text-[var(--muted-foreground)]',
-} as const;
+/* One size scale, shared with every other component. */
+const sizes: Record<Size, { box: string; text: string; dot: string }> = {
+  sm: { box: '2rem', text: '0.75rem', dot: '0.5rem' },
+  md: { box: '2.5rem', text: '0.875rem', dot: '0.625rem' },
+  lg: { box: '3.5rem', text: '1rem', dot: '0.75rem' },
+};
+
+/* Tones that point at a surface token need a readable foreground; the rest
+   are colour tokens and can carry their own colour as text. */
+const surfaceTones: Tone[] = ['neutral', 'muted'];
+
+const statusTone = {
+  online: 'bg-[var(--success)]',
+  away: 'bg-[var(--warning)]',
+  offline: 'bg-[var(--muted)]',
+};
 
 export interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {
   src?: string;
   alt?: string;
   /** Used for the initials fallback when the image is missing or fails. */
   name?: string;
-  size?: keyof typeof sizes;
-  tone?: keyof typeof tones;
+  /** Control height and text size. */
+  size?: Size;
+  /** Colour of the initials fallback. */
+  tone?: Tone;
+  /** Explicit fallback colour; wins over `tone`. */
+  fallbackTone?: Tone;
   /** Shows a status ring around the avatar. */
   status?: 'online' | 'away' | 'offline';
+  /** Replaces the initials when the image is missing or fails. */
+  fallback?: React.ReactNode;
+  /** Called once when the image fails to load, before the fallback shows. */
+  onImageError?: () => void;
 }
 
 function initials(name = '') {
@@ -34,35 +49,51 @@ function initials(name = '') {
     .join('');
 }
 
-const statusTone = {
-  online: 'bg-[var(--success)]',
-  away: 'bg-[var(--warning)]',
-  offline: 'bg-[var(--muted)]',
-};
-
 export function Avatar({
   src,
   alt,
   name = '',
   size = 'md',
-  tone = 'primary',
+  tone,
+  fallbackTone,
   status,
+  fallback,
+  onImageError,
   className = '',
+  style,
   ...props
 }: AvatarProps) {
   const [failed, setFailed] = React.useState(false);
+
+  // A new src gets a fresh chance to load.
+  React.useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
   const showImage = Boolean(src) && !failed;
+  const resolvedTone = fallbackTone ?? tone ?? 'primary';
+  const foreground = surfaceTones.includes(resolvedTone)
+    ? 'var(--muted-foreground)'
+    : toneVar(resolvedTone);
 
   return (
     <span
-      className={[
+      className={cx(
         'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full border border-[var(--border)] font-semibold',
-        sizes[size],
-        showImage ? 'bg-[var(--surface-muted)]' : tones[tone],
+        'size-[var(--avatar-size)] text-[length:var(--avatar-text)]',
+        showImage
+          ? 'bg-[var(--surface-muted)]'
+          : 'bg-[var(--avatar-tone)]/15 text-[var(--avatar-fg)]',
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
+      style={vars({
+        '--avatar-size': sizes[size].box,
+        '--avatar-text': sizes[size].text,
+        '--avatar-dot': sizes[size].dot,
+        '--avatar-tone': toneVar(resolvedTone),
+        '--avatar-fg': foreground,
+        ...(style as Record<string, string>),
+      })}
       {...props}
     >
       {showImage ? (
@@ -71,8 +102,13 @@ export function Avatar({
           src={src}
           alt={alt ?? name}
           className="size-full object-cover"
-          onError={() => setFailed(true)}
+          onError={() => {
+            setFailed(true);
+            onImageError?.();
+          }}
         />
+      ) : fallback !== undefined ? (
+        fallback
       ) : (
         <span aria-hidden={name ? undefined : true}>{initials(name)}</span>
       )}
@@ -80,10 +116,10 @@ export function Avatar({
       {status ? (
         <span
           aria-label={`Status: ${status}`}
-          className={[
-            'absolute bottom-0 right-0 size-2.5 rounded-full ring-2 ring-[var(--surface)]',
+          className={cx(
+            'absolute bottom-0 right-0 size-[var(--avatar-dot)] rounded-full ring-2 ring-[var(--surface)]',
             statusTone[status],
-          ].join(' ')}
+          )}
         />
       ) : null}
     </span>

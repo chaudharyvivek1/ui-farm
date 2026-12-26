@@ -2,35 +2,50 @@
  * separator — JavaScript version.
  * Generated from the TypeScript source by scripts/build-snippets.mjs.
  */
+import { cx, vars, gapOf } from "@/lib/ui/props";
+const line = "h-px flex-1 bg-[var(--border)]";
 function Separator({
   orientation = "horizontal",
   label,
+  spacing = "none",
+  labelAlign = "center",
   className = "",
+  style,
   ...props
 }) {
+  const gap = vars({
+    "--sep-gap": gapOf(spacing),
+    ...style
+  });
   if (orientation === "vertical") {
     return <div
       role="separator"
       aria-orientation="vertical"
-      className={["h-full w-px shrink-0 bg-[var(--border)]", className].filter(Boolean).join(" ")}
+      className={cx("h-full w-px shrink-0 bg-[var(--border)] mx-[var(--sep-gap)]", className)}
+      style={gap}
       {...props}
     />;
   }
   if (label) {
     return <div
       role="separator"
-      className={["flex items-center gap-3 text-xs uppercase tracking-wider text-[var(--muted)]", className].filter(Boolean).join(" ")}
+      className={cx(
+        "flex items-center gap-3 my-[var(--sep-gap)] text-xs uppercase tracking-wider text-[var(--muted)]",
+        className
+      )}
+      style={gap}
       {...props}
     >
-        <span className="h-px flex-1 bg-[var(--border)]" />
-        {label}
-        <span className="h-px flex-1 bg-[var(--border)]" />
+        {labelAlign !== "start" ? <span className={line} /> : null}
+        <span className="shrink-0">{label}</span>
+        {labelAlign !== "end" ? <span className={line} /> : null}
       </div>;
   }
   return <div
     role="separator"
     aria-orientation="horizontal"
-    className={["h-px w-full bg-[var(--border)]", className].filter(Boolean).join(" ")}
+    className={cx("h-px w-full bg-[var(--border)] my-[var(--sep-gap)]", className)}
+    style={gap}
     {...props}
   />;
 }

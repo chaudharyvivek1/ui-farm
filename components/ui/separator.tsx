@@ -1,25 +1,42 @@
 import * as React from 'react';
 
+import { cx, vars, gapOf, type Gap } from '@/lib/ui/props';
+
+export type SeparatorLabelAlign = 'start' | 'center' | 'end';
+
 export interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
   orientation?: 'horizontal' | 'vertical';
-  /** Optional centred label, e.g. "or". */
+  /** Optional label, e.g. "or". */
   label?: string;
+  /** Space around the rule: a token name or a number of pixels. */
+  spacing?: Gap | number;
+  /** Where the label sits when the rule is horizontal. */
+  labelAlign?: SeparatorLabelAlign;
 }
+
+const line = 'h-px flex-1 bg-[var(--border)]';
 
 export function Separator({
   orientation = 'horizontal',
   label,
+  spacing = 'none',
+  labelAlign = 'center',
   className = '',
+  style,
   ...props
 }: SeparatorProps) {
+  const gap = vars({
+    '--sep-gap': gapOf(spacing),
+    ...(style as Record<string, string>),
+  });
+
   if (orientation === 'vertical') {
     return (
       <div
         role="separator"
         aria-orientation="vertical"
-        className={['h-full w-px shrink-0 bg-[var(--border)]', className]
-          .filter(Boolean)
-          .join(' ')}
+        className={cx('h-full w-px shrink-0 bg-[var(--border)] mx-[var(--sep-gap)]', className)}
+        style={gap}
         {...props}
       />
     );
@@ -29,14 +46,16 @@ export function Separator({
     return (
       <div
         role="separator"
-        className={['flex items-center gap-3 text-xs uppercase tracking-wider text-[var(--muted)]', className]
-          .filter(Boolean)
-          .join(' ')}
+        className={cx(
+          'flex items-center gap-3 my-[var(--sep-gap)] text-xs uppercase tracking-wider text-[var(--muted)]',
+          className,
+        )}
+        style={gap}
         {...props}
       >
-        <span className="h-px flex-1 bg-[var(--border)]" />
-        {label}
-        <span className="h-px flex-1 bg-[var(--border)]" />
+        {labelAlign !== 'start' ? <span className={line} /> : null}
+        <span className="shrink-0">{label}</span>
+        {labelAlign !== 'end' ? <span className={line} /> : null}
       </div>
     );
   }
@@ -45,9 +64,8 @@ export function Separator({
     <div
       role="separator"
       aria-orientation="horizontal"
-      className={['h-px w-full bg-[var(--border)]', className]
-        .filter(Boolean)
-        .join(' ')}
+      className={cx('h-px w-full bg-[var(--border)] my-[var(--sep-gap)]', className)}
+      style={gap}
       {...props}
     />
   );

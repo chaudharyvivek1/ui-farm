@@ -10,6 +10,45 @@ import type { Control } from './schema';
 export const controls: Record<string, Control[]> = {
   "accordion": [
     {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "bordered",
+        "ghost"
+      ],
+      "hint": "`bordered` draws the card shell; `ghost` is a bare stack of rules.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding for the bordered variant.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Trigger and panel padding and text size.",
+      "group": "Layout"
+    },
+    {
       "prop": "type",
       "label": "Type",
       "kind": "segmented",
@@ -35,23 +74,62 @@ export const controls: Record<string, Control[]> = {
       "group": "Style"
     },
     {
-      "prop": "icon",
-      "label": "Icon",
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "success",
+        "warning",
+        "danger",
+        "neutral",
+        "muted",
+        "primary",
+        "secondary",
+        "accent"
+      ],
+      "hint": "Colour family; overrides the one the variant implies.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "dismissible",
+      "label": "Dismissible",
       "kind": "switch",
-      "hint": "Set to false to hide the leading status icon.",
-      "group": "Content"
+      "hint": "Adds a close button that hides the alert and calls `onDismiss`.",
+      "group": "State"
     }
   ],
   "avatar": [
     {
       "prop": "tone",
       "label": "Tone",
-      "kind": "segmented",
+      "kind": "select",
       "options": [
+        "success",
+        "warning",
+        "danger",
+        "neutral",
+        "muted",
         "primary",
-        "accent",
-        "muted"
+        "secondary",
+        "accent"
       ],
+      "hint": "Colour of the initials fallback.",
       "group": "Style"
     },
     {
@@ -63,6 +141,7 @@ export const controls: Record<string, Control[]> = {
         "md",
         "lg"
       ],
+      "hint": "Control height and text size.",
       "group": "Layout"
     },
     {
@@ -82,6 +161,23 @@ export const controls: Record<string, Control[]> = {
       "label": "Name",
       "kind": "text",
       "hint": "Used for the initials fallback when the image is missing or fails.",
+      "group": "Content"
+    },
+    {
+      "prop": "fallbackTone",
+      "label": "Fallback Tone",
+      "kind": "select",
+      "options": [
+        "success",
+        "warning",
+        "danger",
+        "neutral",
+        "muted",
+        "primary",
+        "secondary",
+        "accent"
+      ],
+      "hint": "Explicit fallback colour; wins over `tone`.",
       "group": "Content"
     },
     {
@@ -112,6 +208,51 @@ export const controls: Record<string, Control[]> = {
         "outline"
       ],
       "group": "Style"
+    },
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "success",
+        "warning",
+        "danger",
+        "neutral",
+        "muted",
+        "primary",
+        "secondary",
+        "accent"
+      ],
+      "hint": "Colour family; overrides the one the variant implies.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Control height and text size.",
+      "group": "Layout"
     },
     {
       "prop": "dot",
@@ -166,12 +307,12 @@ export const controls: Record<string, Control[]> = {
       "label": "Variant",
       "kind": "select",
       "options": [
+        "ghost",
         "danger",
         "primary",
-        "accent",
-        "outline",
         "secondary",
-        "ghost"
+        "accent",
+        "outline"
       ],
       "group": "Style"
     },
@@ -293,6 +434,33 @@ export const controls: Record<string, Control[]> = {
   ],
   "checkbox": [
     {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "primary",
+        "secondary",
+        "accent",
+        "danger",
+        "success",
+        "warning"
+      ],
+      "hint": "Colour when checked or indeterminate.",
+      "group": "Style"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Box size.",
+      "group": "Layout"
+    },
+    {
       "prop": "label",
       "label": "Label",
       "kind": "text",
@@ -367,7 +535,21 @@ export const controls: Record<string, Control[]> = {
       "prop": "symbol",
       "label": "Symbol",
       "kind": "text",
-      "hint": "Symbol shown inside the field.",
+      "hint": "Symbol shown inside the field. Defaults to the one `currency` implies.",
+      "group": "Content"
+    },
+    {
+      "prop": "currency",
+      "label": "Currency",
+      "kind": "text",
+      "hint": "ISO 4217 code, e.g. \"INR\", \"USD\".",
+      "group": "Content"
+    },
+    {
+      "prop": "locale",
+      "label": "Locale",
+      "kind": "text",
+      "hint": "BCP 47 locale; decides the symbol and the grouping rule.",
       "group": "Content"
     },
     {
@@ -387,6 +569,22 @@ export const controls: Record<string, Control[]> = {
   ],
   "data-table": [
     {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the frame: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
       "prop": "dense",
       "label": "Dense",
       "kind": "switch",
@@ -396,6 +594,18 @@ export const controls: Record<string, Control[]> = {
       "prop": "stickyHeader",
       "label": "Sticky Header",
       "kind": "switch",
+      "group": "Layout"
+    },
+    {
+      "prop": "density",
+      "label": "Density",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Row height and text size. Defaults to \"sm\" when `dense` is set.",
       "group": "Layout"
     },
     {
@@ -460,6 +670,27 @@ export const controls: Record<string, Control[]> = {
       "group": "Content"
     },
     {
+      "prop": "columnVisibility",
+      "label": "Column Visibility",
+      "kind": "json",
+      "hint": "Which columns are visible, keyed by `column.key`. Missing means visible.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultColumnVisibility",
+      "label": "Default Column Visibility",
+      "kind": "json",
+      "hint": "Initial visibility when the table owns the state.",
+      "group": "Content"
+    },
+    {
+      "prop": "showColumnControl",
+      "label": "Show Column Control",
+      "kind": "switch",
+      "hint": "Shows the Columns button that toggles columns on and off.",
+      "group": "Content"
+    },
+    {
       "prop": "sortable",
       "label": "Sortable",
       "kind": "switch",
@@ -519,6 +750,18 @@ export const controls: Record<string, Control[]> = {
       "group": "Layout"
     },
     {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Item height and text size.",
+      "group": "Layout"
+    },
+    {
       "prop": "items",
       "label": "Items",
       "kind": "json",
@@ -530,6 +773,13 @@ export const controls: Record<string, Control[]> = {
       "label": "Sections",
       "kind": "json",
       "group": "Content"
+    },
+    {
+      "prop": "maxDepth",
+      "label": "Max Depth",
+      "kind": "number",
+      "hint": "How many levels of menu may render. 1 flattens submenus, 2 allows one.",
+      "group": "Content"
     }
   ],
   "feature-grid": [
@@ -538,9 +788,9 @@ export const controls: Record<string, Control[]> = {
       "label": "Variant",
       "kind": "segmented",
       "options": [
+        "bordered",
         "default",
-        "inline",
-        "bordered"
+        "inline"
       ],
       "hint": "Block layout.",
       "group": "Style"
@@ -771,6 +1021,35 @@ export const controls: Record<string, Control[]> = {
   ],
   "label": [
     {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "success",
+        "warning",
+        "danger",
+        "neutral",
+        "muted",
+        "primary",
+        "secondary",
+        "accent"
+      ],
+      "hint": "Colour of the required marker.",
+      "group": "Style"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Label text size.",
+      "group": "Layout"
+    },
+    {
       "prop": "hint",
       "label": "Hint",
       "kind": "text",
@@ -781,7 +1060,7 @@ export const controls: Record<string, Control[]> = {
       "prop": "required",
       "label": "Required",
       "kind": "switch",
-      "hint": "Appends a red asterisk for required fields.",
+      "hint": "Appends an asterisk for required fields.",
       "group": "State"
     }
   ],
@@ -890,6 +1169,22 @@ export const controls: Record<string, Control[]> = {
   ],
   "number-input": [
     {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
       "prop": "size",
       "label": "Size",
       "kind": "segmented",
@@ -962,6 +1257,17 @@ export const controls: Record<string, Control[]> = {
       "label": "Indian Grouping",
       "kind": "switch",
       "hint": "Indian grouping (1,24,000) instead of Western (124,000).",
+      "group": "Content"
+    },
+    {
+      "prop": "grouping",
+      "label": "Grouping",
+      "kind": "segmented",
+      "options": [
+        "indian",
+        "western"
+      ],
+      "hint": "Grouping rule; takes precedence over `indianGrouping`.",
       "group": "Content"
     },
     {
@@ -1082,6 +1388,22 @@ export const controls: Record<string, Control[]> = {
   ],
   "password-input": [
     {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
       "prop": "size",
       "label": "Size",
       "kind": "segmented",
@@ -1115,6 +1437,13 @@ export const controls: Record<string, Control[]> = {
       "label": "Show Strength",
       "kind": "switch",
       "hint": "Shows the strength meter under the field.",
+      "group": "Content"
+    },
+    {
+      "prop": "revealDelay",
+      "label": "Reveal Delay",
+      "kind": "number",
+      "hint": "Milliseconds before the show/hide toggle takes effect. 0 is immediate.",
       "group": "Content"
     },
     {
@@ -1174,6 +1503,22 @@ export const controls: Record<string, Control[]> = {
   ],
   "phone-input": [
     {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
       "prop": "size",
       "label": "Size",
       "kind": "segmented",
@@ -1207,6 +1552,20 @@ export const controls: Record<string, Control[]> = {
       "label": "Country Code",
       "kind": "text",
       "hint": "Country code shown as a fixed prefix.",
+      "group": "Content"
+    },
+    {
+      "prop": "countries",
+      "label": "Countries",
+      "kind": "json",
+      "hint": "Countries offered in the prefix picker. Without it the prefix is fixed.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultCountry",
+      "label": "Default Country",
+      "kind": "text",
+      "hint": "Country selected first: an ISO code or a dialling prefix.",
       "group": "Content"
     },
     {
@@ -1358,6 +1717,22 @@ export const controls: Record<string, Control[]> = {
       "group": "Style"
     },
     {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
       "prop": "size",
       "label": "Size",
       "kind": "segmented",
@@ -1371,7 +1746,7 @@ export const controls: Record<string, Control[]> = {
       "prop": "value",
       "label": "Value",
       "kind": "number",
-      "hint": "Current value, clamped between 0 and max.",
+      "hint": "Current value, clamped between 0 and max. Ignored when indeterminate.",
       "group": "Content"
     },
     {
@@ -1393,9 +1768,44 @@ export const controls: Record<string, Control[]> = {
       "kind": "text",
       "hint": "Accessible label; falls back to the value.",
       "group": "Content"
+    },
+    {
+      "prop": "indeterminate",
+      "label": "Indeterminate",
+      "kind": "switch",
+      "hint": "The total is unknown: a moving bar with no aria-valuenow.",
+      "group": "State"
     }
   ],
   "select": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Control padding and text size.",
+      "group": "Layout"
+    },
     {
       "prop": "options",
       "label": "Options",
@@ -1407,6 +1817,13 @@ export const controls: Record<string, Control[]> = {
       "label": "Placeholder",
       "kind": "text",
       "hint": "Text shown for an empty value, e.g. \"Choose a plan\".",
+      "group": "Content"
+    },
+    {
+      "prop": "placeholderDisabled",
+      "label": "Placeholder Disabled",
+      "kind": "switch",
+      "hint": "Disables the placeholder row, so a value must be chosen.",
       "group": "Content"
     },
     {
@@ -1428,10 +1845,36 @@ export const controls: Record<string, Control[]> = {
       "group": "Layout"
     },
     {
+      "prop": "spacing",
+      "label": "Spacing",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Space around the rule: a token name or a number of pixels.",
+      "group": "Layout"
+    },
+    {
       "prop": "label",
       "label": "Label",
       "kind": "text",
-      "hint": "Optional centred label, e.g. \"or\".",
+      "hint": "Optional label, e.g. \"or\".",
+      "group": "Content"
+    },
+    {
+      "prop": "labelAlign",
+      "label": "Label Align",
+      "kind": "segmented",
+      "options": [
+        "center",
+        "start",
+        "end"
+      ],
+      "hint": "Where the label sits when the rule is horizontal.",
       "group": "Content"
     }
   ],
@@ -1566,17 +2009,57 @@ export const controls: Record<string, Control[]> = {
       ],
       "hint": "Prebuilt shapes for common layouts.",
       "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "count",
+      "label": "Count",
+      "kind": "number",
+      "hint": "Renders this many repeated lines. 1 is a single shape.",
+      "group": "Content"
     }
   ],
   "switch": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "primary",
+        "secondary",
+        "accent",
+        "danger",
+        "success",
+        "warning"
+      ],
+      "hint": "Colour family of the track when it is on.",
+      "group": "Style"
+    },
     {
       "prop": "size",
       "label": "Size",
       "kind": "segmented",
       "options": [
         "sm",
-        "md"
+        "md",
+        "lg"
       ],
+      "hint": "Track size.",
       "group": "Layout"
     },
     {
@@ -1603,14 +2086,104 @@ export const controls: Record<string, Control[]> = {
       "label": "Default Checked",
       "kind": "switch",
       "group": "State"
+    },
+    {
+      "prop": "loading",
+      "label": "Loading",
+      "kind": "switch",
+      "hint": "Shows a spinner in the knob and blocks the toggle.",
+      "group": "State"
     }
   ],
-  "table": [],
+  "table": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the frame: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "density",
+      "label": "Density",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Row height and text size.",
+      "group": "Layout"
+    },
+    {
+      "prop": "stickyHeader",
+      "label": "Sticky Header",
+      "kind": "switch",
+      "hint": "Keeps the header row pinned while the body scrolls.",
+      "group": "Layout"
+    }
+  ],
   "tabs": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "underline",
+        "pill",
+        "enclosed"
+      ],
+      "hint": "Tab shape.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the list and the enclosed tabs.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Tab height and text size.",
+      "group": "Layout"
+    },
     {
       "prop": "value",
       "label": "Value",
       "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "scrollable",
+      "label": "Scrollable",
+      "kind": "switch",
+      "hint": "Scrolls the tab list sideways instead of wrapping.",
       "group": "Content"
     },
     {
