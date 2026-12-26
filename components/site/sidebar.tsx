@@ -12,6 +12,7 @@ const guides = [
   { label: 'Templates (EJS)', href: '/docs/guides/ejs' },
   { label: 'Styling options', href: '/docs/guides/styling' },
   { label: 'Studio', href: '/studio' },
+  { label: 'Studio guide', href: '/docs/guides/studio' },
 ];
 
 export function Sidebar() {

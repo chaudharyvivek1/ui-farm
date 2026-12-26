@@ -92,10 +92,11 @@ function CommandPalette({
       move(-1);
     } else if (event.key === "Home") {
       event.preventDefault();
-      setActive(0);
+      setActive(rows.findIndex((row) => !row.disabled) === -1 ? 0 : rows.findIndex((row) => !row.disabled));
     } else if (event.key === "End") {
       event.preventDefault();
-      setActive(Math.max(0, rows.length - 1));
+      const last = [...rows].reverse().findIndex((row) => !row.disabled);
+      setActive(last === -1 ? Math.max(0, rows.length - 1) : rows.length - 1 - last);
     } else if (event.key === "Enter") {
       event.preventDefault();
       run(rows[active]);

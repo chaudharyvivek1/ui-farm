@@ -64,6 +64,11 @@ function DescriptionList({
       setCopied(null);
     }
   };
+  if (items.length === 0) {
+    return <div className={cx("w-full py-4 text-sm text-[var(--muted)]", className)}>
+        {empty ?? "No details yet."}
+      </div>;
+  }
   return <dl
     className={cx(
       "w-full",
@@ -74,10 +79,6 @@ function DescriptionList({
     style={vars({ "--dl-label": labelWidth, ...style })}
     {...props}
   >
-      {items.length === 0 ? <div className="col-span-full py-4 text-sm text-[var(--muted)]">
-          {empty ?? "No details yet."}
-        </div> : null}
-
       {items.map((item, index) => {
     const key = `${item.term}-${index}`;
     const copyText = item.copyValue;
