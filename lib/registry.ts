@@ -320,6 +320,188 @@ export const components: ComponentMeta[] = [
     ]
   },
   {
+    "slug": "container",
+    "name": "Container",
+    "category": "Layout",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Width-constrained page column with gutter, max-width and vertical rhythm props.",
+    "overview": "Every page needs one column that stops growing. `Container` is that column: a max width from a named scale, a responsive gutter, optional vertical padding and an optional centred or left-aligned position. It is fifteen lines of code and it removes a hundred hand-typed `max-w-6xl mx-auto px-4` strings.",
+    "whenToUse": [
+      "Every page shell, at the top of the content column.",
+      "Wrapping a section that must not exceed the reading width.",
+      "As 'main' or 'article' through the `as` prop, once per page."
+    ],
+    "client": false,
+    "angularFile": "container.component.ts",
+    "exports": [
+      "Container"
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "'prose' | 'content' | 'page' | 'wide' | 'full'",
+        "defaultValue": "'page'",
+        "description": "Max width from the scale: max-w-2xl, 4xl, 6xl, screen-2xl, none."
+      },
+      {
+        "name": "maxWidth",
+        "type": "number | string",
+        "description": "Escape hatch: an exact max width. A number is pixels. Wins over size."
+      },
+      {
+        "name": "gutter",
+        "type": "'none' | 'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Horizontal padding: 0, 16, 24, 40 px."
+      },
+      {
+        "name": "paddingY",
+        "type": "'none' | 'sm' | 'md' | 'lg' | 'xl'",
+        "defaultValue": "'none'",
+        "description": "Vertical padding: 0, 16, 32, 48, 80 px."
+      },
+      {
+        "name": "center",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Centres the column with mx-auto."
+      },
+      {
+        "name": "as",
+        "type": "React.ElementType",
+        "defaultValue": "'div'",
+        "description": "Render as main, section, article, …"
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the rendered element — id, aria-*, tabIndex."
+      }
+    ],
+    "accessibility": [
+      "No ARIA needed. The only decision is the element: use as='main' once per page.",
+      "If the container is main, give it tabIndex={-1} so a skip link can move focus into it."
+    ],
+    "notes": [
+      "A max-w- class and an inline maxWidth can disagree; the escape prop wins, by design.",
+      "Gutters on a full-bleed hero must be applied inside the hero, not on the container that wraps it.",
+      "Never nest two containers — the inner one wins and the outer does nothing."
+    ],
+    "presets": {
+      "page": {
+        "size": "page",
+        "gutter": "md",
+        "paddingY": "none",
+        "center": true
+      },
+      "prose": {
+        "size": "prose",
+        "gutter": "sm",
+        "paddingY": "lg",
+        "center": true
+      },
+      "dashboard": {
+        "size": "wide",
+        "gutter": "lg",
+        "paddingY": "md",
+        "center": true
+      }
+    }
+  },
+  {
+    "slug": "breadcrumbs",
+    "name": "Breadcrumbs",
+    "category": "Layout",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Hierarchy trail with a collapse for long paths and a proper nav landmark.",
+    "overview": "A small component with one subtle job: show where you are, and let the user go back up. The last item is the current page and is not a link. When the trail is longer than `maxItems`, the middle collapses to an ellipsis button that reveals the hidden steps on click.",
+    "whenToUse": [
+      "Any page three or more levels deep.",
+      "Detail pages reached from a list.",
+      "Inside a PageHeader, which passes its breadcrumbs straight through."
+    ],
+    "client": true,
+    "angularFile": "breadcrumbs.component.ts",
+    "exports": [
+      "Breadcrumbs",
+      "BreadcrumbItem"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "BreadcrumbItem[]",
+        "defaultValue": "[]",
+        "description": "Trail, root first: label plus an optional href. Omit href on the last item."
+      },
+      {
+        "name": "maxItems",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Beyond this the middle collapses to an ellipsis button."
+      },
+      {
+        "name": "separator",
+        "type": "'chevron' | 'slash' | 'dot'",
+        "defaultValue": "'chevron'",
+        "description": "Glyph between items; decorative and aria-hidden."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "defaultValue": "'sm'",
+        "description": "Text size: 12 or 14 px."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <nav>."
+      }
+    ],
+    "accessibility": [
+      "Root is a <nav aria-label=\"Breadcrumb\"> with an ordered list, so the hierarchy and the step count are announced.",
+      "The last item is plain text with aria-current='page' and is not a link.",
+      "Separators are aria-hidden; the ellipsis is a real button with a label such as 'Show 3 hidden breadcrumbs'.",
+      "Every link has a 2px focus-visible ring in --ring."
+    ],
+    "notes": [
+      "The spec header calls this a server component, but collapsing a long trail needs state, so the file is 'use client' (as the spec's own code listing shows).",
+      "With no items the component renders nothing — a trail of one item is noise.",
+      "Labels are truncated at 16rem so a long path never forces a horizontal scroll at 360 px."
+    ],
+    "dataShape": "export type BreadcrumbItem = { label: string; href?: string };",
+    "presets": {
+      "default": {
+        "maxItems": 4,
+        "separator": "chevron",
+        "size": "sm"
+      },
+      "slash": {
+        "maxItems": 4,
+        "separator": "slash",
+        "size": "md"
+      },
+      "long": {
+        "maxItems": 2,
+        "separator": "chevron",
+        "size": "sm"
+      }
+    }
+  },
+  {
     "slug": "input",
     "name": "Input",
     "category": "Forms",
@@ -1383,6 +1565,459 @@ export const components: ComponentMeta[] = [
     "notes": [
       "Paging and sorting are client-side — correct for a few thousand rows. For larger datasets, sort and page on the server and pass the page of rows in."
     ]
+  },
+  {
+    "slug": "hero",
+    "name": "Hero",
+    "category": "Marketing",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Above-the-fold block: eyebrow, headline, subline, two actions, media and social proof.",
+    "overview": "The top of a landing page in one component with slots: an eyebrow, an h1, a subline, a primary and a secondary action, a media slot and a row of logos or avatars as proof. Alignment, media position, background treatment and size are props, so the same block covers a split launch page and a centred announcement. `mediaPosition=\"none\"` hides the media slot even when `media` is passed.",
+    "whenToUse": [
+      "The top of a marketing page, a product launch or a feature landing page.",
+      "One hero per page — it owns the page's only h1.",
+      "Not inside an app; that is a Page Header."
+    ],
+    "client": false,
+    "angularFile": "hero.component.ts",
+    "exports": [
+      "Hero"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "description": "Small label above the headline. Rendered as a paragraph, not a heading."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "The headline. Rendered as the page's only h1. Required."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "Subline under the headline, two lines maximum."
+      },
+      {
+        "name": "primaryAction",
+        "type": "React.ReactNode",
+        "description": "Main call to action, usually a Button."
+      },
+      {
+        "name": "secondaryAction",
+        "type": "React.ReactNode",
+        "description": "Quiet second action."
+      },
+      {
+        "name": "media",
+        "type": "React.ReactNode",
+        "description": "Screenshot, video or illustration."
+      },
+      {
+        "name": "proof",
+        "type": "React.ReactNode",
+        "description": "Logos, avatars or a rating line."
+      },
+      {
+        "name": "align",
+        "type": "'left' | 'center'",
+        "defaultValue": "'left'",
+        "description": "Text alignment."
+      },
+      {
+        "name": "mediaPosition",
+        "type": "'right' | 'bottom' | 'none'",
+        "defaultValue": "'right'",
+        "description": "Where the media sits. 'none' hides the slot."
+      },
+      {
+        "name": "tone",
+        "type": "'background' | 'surface' | 'gradient'",
+        "defaultValue": "'background'",
+        "description": "Background treatment."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Vertical padding and headline scale, bridged through --hero-pad and --hero-title."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <section> — id, aria-*, data-*."
+      }
+    ],
+    "accessibility": [
+      "One h1 per page and this is it; the eyebrow is a paragraph, not a heading.",
+      "Text stays left-aligned by default — centred paragraphs over three lines are hard to read.",
+      "The media slot needs real alt text, or aria-hidden when it is decorative.",
+      "Buttons in the action row are in reading order: primary first."
+    ],
+    "notes": [
+      "A gradient built from a token with an alpha modifier needs the token to be a plain colour; the gradient uses color-mix over var(--primary), so do not override --primary with an rgba string.",
+      "Do not stack two heroes on one page; the second one has no h1 to give.",
+      "Large display type must not overflow: text-balance plus a max width keeps headlines to three lines."
+    ],
+    "presets": {
+      "split": {
+        "align": "left",
+        "mediaPosition": "right",
+        "tone": "background",
+        "size": "md"
+      },
+      "centered": {
+        "align": "center",
+        "mediaPosition": "bottom",
+        "tone": "gradient",
+        "size": "lg"
+      },
+      "stacked": {
+        "align": "left",
+        "mediaPosition": "none",
+        "tone": "surface",
+        "size": "sm"
+      }
+    }
+  },
+  {
+    "slug": "pricing-card",
+    "name": "Pricing Card",
+    "category": "Marketing",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Plan card with price, period, a feature list that marks included and missing rows, and a CTA.",
+    "overview": "One plan: name, price, period, a short pitch, a feature list that distinguishes included from missing, and a call to action. The featured plan gets a ring and a badge from one prop, so three cards on a page stay in sync. `current` marks the plan the user is already on, in words as well as colour.",
+    "whenToUse": [
+      "Pricing pages with two to four plans.",
+      "Upgrade screens inside an app.",
+      "More than four plans — group them or use a comparison table instead."
+    ],
+    "client": false,
+    "angularFile": "pricing-card.component.ts",
+    "exports": [
+      "PricingCard",
+      "PricingFeature"
+    ],
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Plan name. Rendered as an h3. Required."
+      },
+      {
+        "name": "price",
+        "type": "string | number",
+        "description": "Amount, pre-formatted or numeric. Required."
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "defaultValue": "'/month'",
+        "description": "Billing period suffix. Pass an empty string to hide it."
+      },
+      {
+        "name": "originalPrice",
+        "type": "string",
+        "description": "Strike-through price for a discount."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "One line under the name."
+      },
+      {
+        "name": "features",
+        "type": "PricingFeature[]",
+        "defaultValue": "[]",
+        "description": "Feature rows. A row with included: false renders a muted cross."
+      },
+      {
+        "name": "cta",
+        "type": "React.ReactNode",
+        "description": "The action, usually a Button."
+      },
+      {
+        "name": "footnote",
+        "type": "string",
+        "description": "Small line under the CTA."
+      },
+      {
+        "name": "featured",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Ring, badge and a raised shadow."
+      },
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "'Popular'",
+        "description": "Text of the featured badge."
+      },
+      {
+        "name": "current",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Marks the plan the user is on."
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'md' | 'lg' | 'xl' | number",
+        "defaultValue": "'xl'",
+        "description": "Corner rounding, bridged through --pc-radius."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root div."
+      }
+    ],
+    "accessibility": [
+      "The feature list marks inclusion with a glyph and a muted colour, never colour alone.",
+      "The badge is positioned outside the flow, so the card's reading order is unchanged.",
+      "'Current plan' is stated in words; its CTA should read 'Manage' or be disabled.",
+      "The price sits in its own element, so a screen reader reads it as one value."
+    ],
+    "notes": [
+      "A strike-through price without the discounted one in the same row reads as a mistake.",
+      "Keep the feature order identical across cards so they can be compared.",
+      "The featured ring is a ring, not a wider border, so the card does not shift by a pixel."
+    ],
+    "dataShape": "export type PricingFeature = {\n  label: string;\n  included?: boolean; // false renders a muted cross\n  note?: string;      // e.g. 'up to 5 seats'\n}",
+    "presets": {
+      "standard": {
+        "featured": false,
+        "current": false,
+        "radius": "xl"
+      },
+      "highlight": {
+        "featured": true,
+        "current": false,
+        "radius": "xl"
+      },
+      "current-plan": {
+        "featured": false,
+        "current": true,
+        "radius": "xl"
+      }
+    }
+  },
+  {
+    "slug": "feature-grid",
+    "name": "Feature Grid",
+    "category": "Marketing",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Two to four column grid of icon, title and description blocks with an optional heading.",
+    "overview": "The 'why us' section: a heading, an optional subline and a grid of small blocks, each with an icon tile, a title and two lines. Column count, gap, alignment and block layout are props; the blocks are an array, so the same component powers a three-up and a six-up layout. With an empty array it renders a designed empty state instead of a hole.",
+    "whenToUse": [
+      "Marketing pages that explain three to nine benefits.",
+      "A settings or onboarding page listing capabilities.",
+      "More than nine blocks — group them into themes; when each item needs a screenshot, use a card grid."
+    ],
+    "client": false,
+    "angularFile": "feature-grid.component.ts",
+    "exports": [
+      "FeatureGrid"
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "description": "Section title. Rendered as an h2."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "description": "Line under the heading."
+      },
+      {
+        "name": "features",
+        "type": "FeatureBlock[]",
+        "defaultValue": "[]",
+        "description": "The blocks. An empty array renders an empty state."
+      },
+      {
+        "name": "columns",
+        "type": "2 | 3 | 4",
+        "defaultValue": "3",
+        "description": "Columns on desktop; always one column on mobile."
+      },
+      {
+        "name": "variant",
+        "type": "'default' | 'inline' | 'bordered'",
+        "defaultValue": "'default'",
+        "description": "Block layout: icon above the text, icon left, or each block in a card."
+      },
+      {
+        "name": "gap",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Space between blocks, bridged through --fg-gap."
+      },
+      {
+        "name": "align",
+        "type": "'left' | 'center'",
+        "defaultValue": "'left'",
+        "description": "Text alignment inside a block."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <section>."
+      }
+    ],
+    "accessibility": [
+      "The section heading is h2 and each block title is h3, so the outline is navigable.",
+      "Icons are aria-hidden; the title carries the meaning.",
+      "A linked block is a single anchor, so it is one tab stop, not one per child.",
+      "Centred text is meant for short descriptions; longer copy stays left-aligned."
+    ],
+    "notes": [
+      "Descriptions are clamped to two lines so a three-column grid stays even.",
+      "Column classes are written out, never built from a template string — Tailwind cannot see those.",
+      "An icon tile without a token background disappears in light mode; the tile always uses the primary tint."
+    ],
+    "dataShape": "export type FeatureBlock = {\n  icon?: React.ReactNode;\n  title: string;\n  description?: string;\n  href?: string;\n}",
+    "presets": {
+      "three-up": {
+        "columns": 3,
+        "variant": "default",
+        "gap": "md",
+        "align": "left"
+      },
+      "bordered-four": {
+        "columns": 4,
+        "variant": "bordered",
+        "gap": "lg",
+        "align": "center"
+      },
+      "inline-two": {
+        "columns": 2,
+        "variant": "inline",
+        "gap": "sm",
+        "align": "left"
+      }
+    }
+  },
+  {
+    "slug": "testimonial",
+    "name": "Testimonial",
+    "category": "Marketing",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Quote card with author, role, company, avatar and an optional rating and logo.",
+    "overview": "Social proof in the smallest honest form: a quote, who said it, where they work and a link if there is one. Card, large-quote and compact variants, a rating slot and a company logo slot. No invented testimonials — the component only renders what you pass.",
+    "whenToUse": [
+      "Landing pages and pricing pages.",
+      "Case study sidebars and logo strips (compact).",
+      "Not for quotes longer than about 60 words — use a case study block. An anonymous quote is worth nothing."
+    ],
+    "client": false,
+    "angularFile": "testimonial.component.ts",
+    "exports": [
+      "Testimonial"
+    ],
+    "props": [
+      {
+        "name": "quote",
+        "type": "string",
+        "description": "The quote text. Required."
+      },
+      {
+        "name": "author",
+        "type": "string",
+        "description": "Person's name. Required."
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "description": "Job title."
+      },
+      {
+        "name": "company",
+        "type": "string",
+        "description": "Company name."
+      },
+      {
+        "name": "avatar",
+        "type": "string",
+        "description": "Avatar image URL. Initials are shown when it is missing."
+      },
+      {
+        "name": "rating",
+        "type": "number",
+        "description": "0 to 5; renders a star row with an accessible name."
+      },
+      {
+        "name": "logo",
+        "type": "React.ReactNode",
+        "description": "Company logo slot, aligned to the end of the author row."
+      },
+      {
+        "name": "href",
+        "type": "string",
+        "description": "Link to the full case study. The quote becomes the link."
+      },
+      {
+        "name": "variant",
+        "type": "'card' | 'quote' | 'compact'",
+        "defaultValue": "'card'",
+        "description": "Layout."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <figure>."
+      }
+    ],
+    "accessibility": [
+      "Markup is figure / blockquote / figcaption, so the attribution belongs to the quote.",
+      "The star row is role=\"img\" with an aria-label of 'Rated N out of 5'; the stars themselves are aria-hidden.",
+      "The avatar is decorative (alt=\"\") because the name is in the figcaption beside it.",
+      "A linked quote is a single anchor with a visible focus ring, so it is one tab stop."
+    ],
+    "notes": [
+      "The quote is rendered verbatim; do not add quotation marks around it.",
+      "Use the compact variant only for a one-line quote in a logo strip."
+    ],
+    "presets": {
+      "card": {
+        "variant": "card"
+      },
+      "quote": {
+        "variant": "quote"
+      },
+      "compact": {
+        "variant": "compact"
+      }
+    }
   }
 ];
 

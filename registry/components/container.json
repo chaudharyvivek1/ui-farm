@@ -1,0 +1,96 @@
+{
+  "slug": "container",
+  "name": "Container",
+  "category": "Layout",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Width-constrained page column with gutter, max-width and vertical rhythm props.",
+  "overview": "Every page needs one column that stops growing. `Container` is that column: a max width from a named scale, a responsive gutter, optional vertical padding and an optional centred or left-aligned position. It is fifteen lines of code and it removes a hundred hand-typed `max-w-6xl mx-auto px-4` strings.",
+  "whenToUse": [
+    "Every page shell, at the top of the content column.",
+    "Wrapping a section that must not exceed the reading width.",
+    "As 'main' or 'article' through the `as` prop, once per page."
+  ],
+  "client": false,
+  "angularFile": "container.component.ts",
+  "exports": [
+    "Container"
+  ],
+  "props": [
+    {
+      "name": "size",
+      "type": "'prose' | 'content' | 'page' | 'wide' | 'full'",
+      "defaultValue": "'page'",
+      "description": "Max width from the scale: max-w-2xl, 4xl, 6xl, screen-2xl, none."
+    },
+    {
+      "name": "maxWidth",
+      "type": "number | string",
+      "description": "Escape hatch: an exact max width. A number is pixels. Wins over size."
+    },
+    {
+      "name": "gutter",
+      "type": "'none' | 'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Horizontal padding: 0, 16, 24, 40 px."
+    },
+    {
+      "name": "paddingY",
+      "type": "'none' | 'sm' | 'md' | 'lg' | 'xl'",
+      "defaultValue": "'none'",
+      "description": "Vertical padding: 0, 16, 32, 48, 80 px."
+    },
+    {
+      "name": "center",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Centres the column with mx-auto."
+    },
+    {
+      "name": "as",
+      "type": "React.ElementType",
+      "defaultValue": "'div'",
+      "description": "Render as main, section, article, …"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the rendered element — id, aria-*, tabIndex."
+    }
+  ],
+  "accessibility": [
+    "No ARIA needed. The only decision is the element: use as='main' once per page.",
+    "If the container is main, give it tabIndex={-1} so a skip link can move focus into it."
+  ],
+  "notes": [
+    "A max-w- class and an inline maxWidth can disagree; the escape prop wins, by design.",
+    "Gutters on a full-bleed hero must be applied inside the hero, not on the container that wraps it.",
+    "Never nest two containers — the inner one wins and the outer does nothing."
+  ],
+  "presets": {
+    "page": {
+      "size": "page",
+      "gutter": "md",
+      "paddingY": "none",
+      "center": true
+    },
+    "prose": {
+      "size": "prose",
+      "gutter": "sm",
+      "paddingY": "lg",
+      "center": true
+    },
+    "dashboard": {
+      "size": "wide",
+      "gutter": "lg",
+      "paddingY": "md",
+      "center": true
+    }
+  }
+}

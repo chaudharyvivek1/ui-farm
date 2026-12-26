@@ -1,0 +1,128 @@
+{
+  "slug": "pricing-card",
+  "name": "Pricing Card",
+  "category": "Marketing",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Plan card with price, period, a feature list that marks included and missing rows, and a CTA.",
+  "overview": "One plan: name, price, period, a short pitch, a feature list that distinguishes included from missing, and a call to action. The featured plan gets a ring and a badge from one prop, so three cards on a page stay in sync. `current` marks the plan the user is already on, in words as well as colour.",
+  "whenToUse": [
+    "Pricing pages with two to four plans.",
+    "Upgrade screens inside an app.",
+    "More than four plans — group them or use a comparison table instead."
+  ],
+  "client": false,
+  "angularFile": "pricing-card.component.ts",
+  "exports": [
+    "PricingCard",
+    "PricingFeature"
+  ],
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Plan name. Rendered as an h3. Required."
+    },
+    {
+      "name": "price",
+      "type": "string | number",
+      "description": "Amount, pre-formatted or numeric. Required."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "defaultValue": "'/month'",
+      "description": "Billing period suffix. Pass an empty string to hide it."
+    },
+    {
+      "name": "originalPrice",
+      "type": "string",
+      "description": "Strike-through price for a discount."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "One line under the name."
+    },
+    {
+      "name": "features",
+      "type": "PricingFeature[]",
+      "defaultValue": "[]",
+      "description": "Feature rows. A row with included: false renders a muted cross."
+    },
+    {
+      "name": "cta",
+      "type": "React.ReactNode",
+      "description": "The action, usually a Button."
+    },
+    {
+      "name": "footnote",
+      "type": "string",
+      "description": "Small line under the CTA."
+    },
+    {
+      "name": "featured",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Ring, badge and a raised shadow."
+    },
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "'Popular'",
+      "description": "Text of the featured badge."
+    },
+    {
+      "name": "current",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Marks the plan the user is on."
+    },
+    {
+      "name": "radius",
+      "type": "'none' | 'md' | 'lg' | 'xl' | number",
+      "defaultValue": "'xl'",
+      "description": "Corner rounding, bridged through --pc-radius."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root div."
+    }
+  ],
+  "accessibility": [
+    "The feature list marks inclusion with a glyph and a muted colour, never colour alone.",
+    "The badge is positioned outside the flow, so the card's reading order is unchanged.",
+    "'Current plan' is stated in words; its CTA should read 'Manage' or be disabled.",
+    "The price sits in its own element, so a screen reader reads it as one value."
+  ],
+  "notes": [
+    "A strike-through price without the discounted one in the same row reads as a mistake.",
+    "Keep the feature order identical across cards so they can be compared.",
+    "The featured ring is a ring, not a wider border, so the card does not shift by a pixel."
+  ],
+  "dataShape": "export type PricingFeature = {\n  label: string;\n  included?: boolean; // false renders a muted cross\n  note?: string;      // e.g. 'up to 5 seats'\n}",
+  "presets": {
+    "standard": {
+      "featured": false,
+      "current": false,
+      "radius": "xl"
+    },
+    "highlight": {
+      "featured": true,
+      "current": false,
+      "radius": "xl"
+    },
+    "current-plan": {
+      "featured": false,
+      "current": true,
+      "radius": "xl"
+    }
+  }
+}

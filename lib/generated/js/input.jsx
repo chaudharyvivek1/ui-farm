@@ -2,24 +2,35 @@
  * input — JavaScript version.
  * Generated from the TypeScript source by scripts/build-snippets.mjs.
  */
-const field = "w-full rounded-xl border bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)]/70 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-60";
+import { cx, vars, radiusOf } from "@/lib/ui/props";
+const field = "w-full rounded-[var(--input-radius)] border bg-[var(--surface)] text-[var(--foreground)] placeholder:text-[var(--muted)]/70 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-60";
+const sizes = {
+  sm: "h-8 px-3 text-xs",
+  md: "h-10 px-4 text-sm",
+  lg: "h-12 px-5 text-base"
+};
 function Input({
   invalid = false,
+  size = "md",
+  radius = "md",
   startIcon,
   endIcon,
   className = "",
+  style,
   ...props
 }) {
-  const tone = invalid ? "border-[var(--danger)]/60 focus:border-[var(--danger)] focus:ring-[var(--danger)]/30" : "border-[var(--border)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/30";
+  const tone = invalid ? "border-[var(--danger)]/60 focus:border-[var(--danger)] focus:ring-[var(--danger)]/30" : "border-[var(--border-strong)] focus:border-[var(--ring)] focus:ring-[var(--ring)]/30";
   const input = <input
     aria-invalid={invalid || void 0}
-    className={[
+    className={cx(
       field,
+      sizes[size],
       tone,
       startIcon ? "pl-10" : "",
       endIcon ? "pr-10" : "",
       className
-    ].filter(Boolean).join(" ")}
+    )}
+    style={vars({ "--input-radius": radiusOf(radius), ...style })}
     {...props}
   />;
   if (!startIcon && !endIcon) return input;

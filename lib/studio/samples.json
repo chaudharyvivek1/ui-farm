@@ -91,5 +91,57 @@
         "status": "Overdue"
       }
     ]
+  },
+  "feature-grid": {
+    "features": [
+      {
+        "title": "GST invoices in seconds",
+        "description": "Pull a saved item, pick a rate and print. The return-ready summary is already waiting.",
+        "href": "#"
+      },
+      {
+        "title": "UPI and card payments",
+        "description": "Send a payment link on WhatsApp and watch the invoice settle itself."
+      },
+      {
+        "title": "Reports for your CA",
+        "description": "GSTR-1, TDS and stock movement exported as one workbook at month end.",
+        "href": "#"
+      },
+      {
+        "title": "Roles for every counter",
+        "description": "Cashiers see today's bills. Owners see margins. Nothing in between."
+      },
+      {
+        "title": "Tally and API sync",
+        "description": "Two-way sync with Tally Prime, or push to your own warehouse with the API."
+      },
+      {
+        "title": "Data stays in India",
+        "description": "Hosted in Mumbai, encrypted at rest, with a daily export you own."
+      }
+    ]
+  },
+  "pricing-card": {
+    "features": [
+      {
+        "label": "5 stores, 12 users",
+        "note": "add more at \u20b9299 each"
+      },
+      {
+        "label": "GST invoices",
+        "note": "unlimited"
+      },
+      {
+        "label": "UPI, cards and net banking"
+      },
+      {
+        "label": "E-way bills and TDS reports"
+      },
+      {
+        "label": "Dedicated account manager",
+        "included": false
+      }
+    ]
   }
 }

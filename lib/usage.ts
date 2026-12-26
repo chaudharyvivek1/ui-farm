@@ -284,6 +284,8 @@ const columns: DataTableColumn<Invoice>[] = [
     { label: 'Delete', onClick: (row) => remove(row.id), danger: true },
   ]}
 />`,
+  "feature-grid": "import { FeatureGrid } from '@/components/ui/feature-grid';\n\n<FeatureGrid\n  heading=\"Built for how Indian shops actually bill\"\n  subheading=\"Everything here is there because a retailer asked for it.\"\n  columns={3}\n  variant=\"default\"\n  gap=\"md\"\n  align=\"left\"\n  features={[\n    {\n      icon: <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" />,\n      title: 'GST invoices in seconds',\n      description: 'Pick a saved item, choose a rate and print.',\n      href: '/features/invoicing',\n    },\n    { title: 'UPI and card payments', description: 'Send a payment link on WhatsApp.' },\n    { title: 'Reports for your CA', description: 'GSTR-1 and TDS as one workbook.' },\n  ]}\n/>",
+  "hero": "import { Hero } from '@/components/ui/hero';\nimport { Button } from '@/components/ui/button';\n\n<Hero\n  eyebrow=\"New \u00b7 GST-ready invoicing\"\n  title=\"Bill, collect and reconcile in one place\"\n  description=\"Send invoices on WhatsApp, take UPI payments, and close the month early.\"\n  primaryAction={<Button>Start a free trial</Button>}\n  secondaryAction={<Button variant=\"outline\">See how it works</Button>}\n  media={<img src=\"/hero-orbit.png\" alt=\"The Orbit Books dashboard\" />}\n  proof={<p className=\"text-sm text-[var(--muted)]\">Trusted by 4,200+ Indian retailers</p>}\n  align=\"left\"\n  mediaPosition=\"right\"\n  tone=\"gradient\"\n  size=\"md\"\n/>\n\n{/* Centred, text only */}\n<Hero title=\"One workspace for every client filing\" align=\"center\" mediaPosition=\"none\" size=\"lg\" />",
 };
 
 export function getUsage(slug: string) {

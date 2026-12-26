@@ -121,6 +121,45 @@ export const controls: Record<string, Control[]> = {
       "group": "Content"
     }
   ],
+  "breadcrumbs": [
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md"
+      ],
+      "hint": "Text size.",
+      "group": "Layout"
+    },
+    {
+      "prop": "items",
+      "label": "Items",
+      "kind": "json",
+      "hint": "Trail, root first.",
+      "group": "Content"
+    },
+    {
+      "prop": "maxItems",
+      "label": "Max Items",
+      "kind": "number",
+      "hint": "Beyond this the middle collapses to an ellipsis.",
+      "group": "Content"
+    },
+    {
+      "prop": "separator",
+      "label": "Separator",
+      "kind": "segmented",
+      "options": [
+        "chevron",
+        "slash",
+        "dot"
+      ],
+      "hint": "Glyph between items.",
+      "group": "Content"
+    }
+  ],
   "button": [
     {
       "prop": "variant",
@@ -273,6 +312,56 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "container": [
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "select",
+      "options": [
+        "full",
+        "content",
+        "prose",
+        "page",
+        "wide"
+      ],
+      "hint": "Max width from the scale.",
+      "group": "Layout"
+    },
+    {
+      "prop": "gutter",
+      "label": "Gutter",
+      "kind": "segmented",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Horizontal padding: 0, 16, 24, 40 px.",
+      "group": "Content"
+    },
+    {
+      "prop": "paddingY",
+      "label": "Padding Y",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "hint": "Vertical padding.",
+      "group": "Content"
+    },
+    {
+      "prop": "center",
+      "label": "Center",
+      "kind": "switch",
+      "hint": "Centres the column with mx-auto.",
+      "group": "Content"
+    }
+  ],
   "currency-input": [
     {
       "prop": "symbol",
@@ -339,9 +428,9 @@ export const controls: Record<string, Control[]> = {
       "label": "Actions Variant",
       "kind": "segmented",
       "options": [
+        "menu",
         "auto",
-        "inline",
-        "menu"
+        "inline"
       ],
       "hint": "\"auto\" shows buttons for 1–2 actions and a menu beyond that.",
       "group": "Content"
@@ -440,6 +529,146 @@ export const controls: Record<string, Control[]> = {
       "prop": "sections",
       "label": "Sections",
       "kind": "json",
+      "group": "Content"
+    }
+  ],
+  "feature-grid": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "default",
+        "inline",
+        "bordered"
+      ],
+      "hint": "Block layout.",
+      "group": "Style"
+    },
+    {
+      "prop": "gap",
+      "label": "Gap",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Space between blocks.",
+      "group": "Layout"
+    },
+    {
+      "prop": "align",
+      "label": "Align",
+      "kind": "segmented",
+      "options": [
+        "center",
+        "left"
+      ],
+      "hint": "Text alignment inside a block.",
+      "group": "Layout"
+    },
+    {
+      "prop": "heading",
+      "label": "Heading",
+      "kind": "text",
+      "hint": "Section title.",
+      "group": "Content"
+    },
+    {
+      "prop": "subheading",
+      "label": "Subheading",
+      "kind": "text",
+      "hint": "Line under the heading.",
+      "group": "Content"
+    },
+    {
+      "prop": "features",
+      "label": "Features",
+      "kind": "json",
+      "hint": "The blocks.",
+      "group": "Content"
+    },
+    {
+      "prop": "columns",
+      "label": "Columns",
+      "kind": "segmented",
+      "options": [
+        2,
+        3,
+        4
+      ],
+      "hint": "Columns on desktop.",
+      "group": "Content"
+    }
+  ],
+  "hero": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "surface",
+        "background",
+        "gradient"
+      ],
+      "hint": "Background treatment.",
+      "group": "Style"
+    },
+    {
+      "prop": "align",
+      "label": "Align",
+      "kind": "segmented",
+      "options": [
+        "center",
+        "left"
+      ],
+      "hint": "Text alignment.",
+      "group": "Layout"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Vertical padding and headline scale.",
+      "group": "Layout"
+    },
+    {
+      "prop": "title",
+      "label": "Title",
+      "kind": "text",
+      "hint": "The headline. Rendered as the page's only h1.",
+      "group": "Content"
+    },
+    {
+      "prop": "eyebrow",
+      "label": "Eyebrow",
+      "kind": "text",
+      "hint": "Small label above the headline.",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "hint": "Subline under the headline, two lines maximum.",
+      "group": "Content"
+    },
+    {
+      "prop": "mediaPosition",
+      "label": "Media Position",
+      "kind": "segmented",
+      "options": [
+        "none",
+        "right",
+        "bottom"
+      ],
+      "hint": "Where the media sits. 'none' hides the slot even when media is passed.",
       "group": "Content"
     }
   ],
@@ -825,6 +1054,84 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "pricing-card": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "segmented",
+      "options": [
+        "none",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Plan name.",
+      "group": "Content"
+    },
+    {
+      "prop": "period",
+      "label": "Period",
+      "kind": "text",
+      "hint": "Billing period suffix.",
+      "group": "Content"
+    },
+    {
+      "prop": "originalPrice",
+      "label": "Original Price",
+      "kind": "text",
+      "hint": "Strike-through price for a discount.",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "hint": "One line under the name.",
+      "group": "Content"
+    },
+    {
+      "prop": "features",
+      "label": "Features",
+      "kind": "json",
+      "hint": "Feature rows.",
+      "group": "Content"
+    },
+    {
+      "prop": "footnote",
+      "label": "Footnote",
+      "kind": "text",
+      "hint": "Small line under the CTA.",
+      "group": "Content"
+    },
+    {
+      "prop": "featured",
+      "label": "Featured",
+      "kind": "switch",
+      "hint": "Ring, badge and a raised shadow.",
+      "group": "Content"
+    },
+    {
+      "prop": "badge",
+      "label": "Badge",
+      "kind": "text",
+      "hint": "Text of the featured badge.",
+      "group": "Content"
+    },
+    {
+      "prop": "current",
+      "label": "Current",
+      "kind": "switch",
+      "hint": "Marks the plan the user is on.",
+      "group": "Content"
+    }
+  ],
   "progress": [
     {
       "prop": "tone",
@@ -923,9 +1230,9 @@ export const controls: Record<string, Control[]> = {
       "label": "Variant",
       "kind": "segmented",
       "options": [
-        "block",
-        "text",
         "circle",
+        "text",
+        "block",
         "card"
       ],
       "hint": "Prebuilt shapes for common layouts.",
@@ -982,6 +1289,69 @@ export const controls: Record<string, Control[]> = {
       "label": "Default Value",
       "kind": "text",
       "group": "State"
+    }
+  ],
+  "testimonial": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "card",
+        "quote",
+        "compact"
+      ],
+      "hint": "Layout.",
+      "group": "Style"
+    },
+    {
+      "prop": "role",
+      "label": "Role",
+      "kind": "text",
+      "hint": "Job title.",
+      "group": "Content"
+    },
+    {
+      "prop": "quote",
+      "label": "Quote",
+      "kind": "text",
+      "hint": "The quote text.",
+      "group": "Content"
+    },
+    {
+      "prop": "author",
+      "label": "Author",
+      "kind": "text",
+      "hint": "Person's name.",
+      "group": "Content"
+    },
+    {
+      "prop": "company",
+      "label": "Company",
+      "kind": "text",
+      "hint": "Company name.",
+      "group": "Content"
+    },
+    {
+      "prop": "avatar",
+      "label": "Avatar",
+      "kind": "text",
+      "hint": "Avatar image URL. Initials are shown when it is missing.",
+      "group": "Content"
+    },
+    {
+      "prop": "rating",
+      "label": "Rating",
+      "kind": "number",
+      "hint": "0 to 5; renders a star row.",
+      "group": "Content"
+    },
+    {
+      "prop": "href",
+      "label": "Href",
+      "kind": "text",
+      "hint": "Link to the full case study.",
+      "group": "Content"
     }
   ],
   "text-input": [
@@ -1102,10 +1472,10 @@ export const controls: Record<string, Control[]> = {
       "label": "Side",
       "kind": "segmented",
       "options": [
-        "top",
-        "bottom",
         "left",
-        "right"
+        "right",
+        "bottom",
+        "top"
       ],
       "group": "Layout"
     },

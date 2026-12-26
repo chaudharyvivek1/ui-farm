@@ -1,0 +1,86 @@
+{
+  "slug": "breadcrumbs",
+  "name": "Breadcrumbs",
+  "category": "Layout",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Hierarchy trail with a collapse for long paths and a proper nav landmark.",
+  "overview": "A small component with one subtle job: show where you are, and let the user go back up. The last item is the current page and is not a link. When the trail is longer than `maxItems`, the middle collapses to an ellipsis button that reveals the hidden steps on click.",
+  "whenToUse": [
+    "Any page three or more levels deep.",
+    "Detail pages reached from a list.",
+    "Inside a PageHeader, which passes its breadcrumbs straight through."
+  ],
+  "client": true,
+  "angularFile": "breadcrumbs.component.ts",
+  "exports": [
+    "Breadcrumbs",
+    "BreadcrumbItem"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "BreadcrumbItem[]",
+      "defaultValue": "[]",
+      "description": "Trail, root first: label plus an optional href. Omit href on the last item."
+    },
+    {
+      "name": "maxItems",
+      "type": "number",
+      "defaultValue": "4",
+      "description": "Beyond this the middle collapses to an ellipsis button."
+    },
+    {
+      "name": "separator",
+      "type": "'chevron' | 'slash' | 'dot'",
+      "defaultValue": "'chevron'",
+      "description": "Glyph between items; decorative and aria-hidden."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "defaultValue": "'sm'",
+      "description": "Text size: 12 or 14 px."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <nav>."
+    }
+  ],
+  "accessibility": [
+    "Root is a <nav aria-label=\"Breadcrumb\"> with an ordered list, so the hierarchy and the step count are announced.",
+    "The last item is plain text with aria-current='page' and is not a link.",
+    "Separators are aria-hidden; the ellipsis is a real button with a label such as 'Show 3 hidden breadcrumbs'.",
+    "Every link has a 2px focus-visible ring in --ring."
+  ],
+  "notes": [
+    "The spec header calls this a server component, but collapsing a long trail needs state, so the file is 'use client' (as the spec's own code listing shows).",
+    "With no items the component renders nothing — a trail of one item is noise.",
+    "Labels are truncated at 16rem so a long path never forces a horizontal scroll at 360 px."
+  ],
+  "dataShape": "export type BreadcrumbItem = { label: string; href?: string };",
+  "presets": {
+    "default": {
+      "maxItems": 4,
+      "separator": "chevron",
+      "size": "sm"
+    },
+    "slash": {
+      "maxItems": 4,
+      "separator": "slash",
+      "size": "md"
+    },
+    "long": {
+      "maxItems": 2,
+      "separator": "chevron",
+      "size": "sm"
+    }
+  }
+}

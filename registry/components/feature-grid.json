@@ -1,0 +1,104 @@
+{
+  "slug": "feature-grid",
+  "name": "Feature Grid",
+  "category": "Marketing",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Two to four column grid of icon, title and description blocks with an optional heading.",
+  "overview": "The 'why us' section: a heading, an optional subline and a grid of small blocks, each with an icon tile, a title and two lines. Column count, gap, alignment and block layout are props; the blocks are an array, so the same component powers a three-up and a six-up layout. With an empty array it renders a designed empty state instead of a hole.",
+  "whenToUse": [
+    "Marketing pages that explain three to nine benefits.",
+    "A settings or onboarding page listing capabilities.",
+    "More than nine blocks — group them into themes; when each item needs a screenshot, use a card grid."
+  ],
+  "client": false,
+  "angularFile": "feature-grid.component.ts",
+  "exports": [
+    "FeatureGrid"
+  ],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "description": "Section title. Rendered as an h2."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "description": "Line under the heading."
+    },
+    {
+      "name": "features",
+      "type": "FeatureBlock[]",
+      "defaultValue": "[]",
+      "description": "The blocks. An empty array renders an empty state."
+    },
+    {
+      "name": "columns",
+      "type": "2 | 3 | 4",
+      "defaultValue": "3",
+      "description": "Columns on desktop; always one column on mobile."
+    },
+    {
+      "name": "variant",
+      "type": "'default' | 'inline' | 'bordered'",
+      "defaultValue": "'default'",
+      "description": "Block layout: icon above the text, icon left, or each block in a card."
+    },
+    {
+      "name": "gap",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Space between blocks, bridged through --fg-gap."
+    },
+    {
+      "name": "align",
+      "type": "'left' | 'center'",
+      "defaultValue": "'left'",
+      "description": "Text alignment inside a block."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <section>."
+    }
+  ],
+  "accessibility": [
+    "The section heading is h2 and each block title is h3, so the outline is navigable.",
+    "Icons are aria-hidden; the title carries the meaning.",
+    "A linked block is a single anchor, so it is one tab stop, not one per child.",
+    "Centred text is meant for short descriptions; longer copy stays left-aligned."
+  ],
+  "notes": [
+    "Descriptions are clamped to two lines so a three-column grid stays even.",
+    "Column classes are written out, never built from a template string — Tailwind cannot see those.",
+    "An icon tile without a token background disappears in light mode; the tile always uses the primary tint."
+  ],
+  "dataShape": "export type FeatureBlock = {\n  icon?: React.ReactNode;\n  title: string;\n  description?: string;\n  href?: string;\n}",
+  "presets": {
+    "three-up": {
+      "columns": 3,
+      "variant": "default",
+      "gap": "md",
+      "align": "left"
+    },
+    "bordered-four": {
+      "columns": 4,
+      "variant": "bordered",
+      "gap": "lg",
+      "align": "center"
+    },
+    "inline-two": {
+      "columns": 2,
+      "variant": "inline",
+      "gap": "sm",
+      "align": "left"
+    }
+  }
+}

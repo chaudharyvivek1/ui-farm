@@ -697,7 +697,28 @@ function DemoDataTable() {
   );
 }
 
+import DemoBreadcrumbs from './demos/breadcrumbs';
+import DemoContainer from './demos/container';
+import DemoFeatureGrid from './demos/feature-grid';
+import DemoFooter from './demos/footer';
+import DemoHero from './demos/hero';
+import DemoNavbar from './demos/navbar';
+import DemoPageHeader from './demos/page-header';
+import DemoPricingCard from './demos/pricing-card';
+import DemoSidebar from './demos/sidebar';
+import DemoTestimonial from './demos/testimonial';
+
 const demos: Record<string, React.ComponentType> = {
+  'breadcrumbs': DemoBreadcrumbs,
+  'container': DemoContainer,
+  'feature-grid': DemoFeatureGrid,
+  'footer': DemoFooter,
+  'hero': DemoHero,
+  'navbar': DemoNavbar,
+  'page-header': DemoPageHeader,
+  'pricing-card': DemoPricingCard,
+  'sidebar': DemoSidebar,
+  'testimonial': DemoTestimonial,
   button: DemoButton,
   badge: DemoBadge,
   card: DemoCard,

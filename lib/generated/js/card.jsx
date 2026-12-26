@@ -2,14 +2,37 @@
  * card — JavaScript version.
  * Generated from the TypeScript source by scripts/build-snippets.mjs.
  */
-const surface = "rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm";
-function Card({ interactive = false, className = "", ...props }) {
+import {
+  cx,
+  vars,
+  radiusOf,
+  padOf,
+  elevationOf
+} from "@/lib/ui/props";
+const surface = "rounded-[var(--card-radius)] border border-[var(--border)] bg-[var(--card-bg)] p-[var(--card-pad)] shadow-[var(--card-shadow)]";
+function Card({
+  interactive = false,
+  radius = "lg",
+  padding = "lg",
+  elevation = "sm",
+  tone = "surface",
+  className = "",
+  style,
+  ...props
+}) {
   return <div
-    className={[
+    className={cx(
       surface,
-      interactive ? "transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:shadow-md" : "",
+      interactive ? "transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:shadow-[var(--shadow-md)]" : "",
       className
-    ].filter(Boolean).join(" ")}
+    )}
+    style={vars({
+      "--card-radius": radiusOf(radius),
+      "--card-pad": padOf(padding),
+      "--card-bg": `var(--${tone})`,
+      "--card-shadow": elevationOf(elevation),
+      ...style
+    })}
     {...props}
   />;
 }

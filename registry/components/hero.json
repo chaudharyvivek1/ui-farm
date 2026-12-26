@@ -1,0 +1,122 @@
+{
+  "slug": "hero",
+  "name": "Hero",
+  "category": "Marketing",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Above-the-fold block: eyebrow, headline, subline, two actions, media and social proof.",
+  "overview": "The top of a landing page in one component with slots: an eyebrow, an h1, a subline, a primary and a secondary action, a media slot and a row of logos or avatars as proof. Alignment, media position, background treatment and size are props, so the same block covers a split launch page and a centred announcement. `mediaPosition=\"none\"` hides the media slot even when `media` is passed.",
+  "whenToUse": [
+    "The top of a marketing page, a product launch or a feature landing page.",
+    "One hero per page — it owns the page's only h1.",
+    "Not inside an app; that is a Page Header."
+  ],
+  "client": false,
+  "angularFile": "hero.component.ts",
+  "exports": [
+    "Hero"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "description": "Small label above the headline. Rendered as a paragraph, not a heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The headline. Rendered as the page's only h1. Required."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Subline under the headline, two lines maximum."
+    },
+    {
+      "name": "primaryAction",
+      "type": "React.ReactNode",
+      "description": "Main call to action, usually a Button."
+    },
+    {
+      "name": "secondaryAction",
+      "type": "React.ReactNode",
+      "description": "Quiet second action."
+    },
+    {
+      "name": "media",
+      "type": "React.ReactNode",
+      "description": "Screenshot, video or illustration."
+    },
+    {
+      "name": "proof",
+      "type": "React.ReactNode",
+      "description": "Logos, avatars or a rating line."
+    },
+    {
+      "name": "align",
+      "type": "'left' | 'center'",
+      "defaultValue": "'left'",
+      "description": "Text alignment."
+    },
+    {
+      "name": "mediaPosition",
+      "type": "'right' | 'bottom' | 'none'",
+      "defaultValue": "'right'",
+      "description": "Where the media sits. 'none' hides the slot."
+    },
+    {
+      "name": "tone",
+      "type": "'background' | 'surface' | 'gradient'",
+      "defaultValue": "'background'",
+      "description": "Background treatment."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Vertical padding and headline scale, bridged through --hero-pad and --hero-title."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <section> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "One h1 per page and this is it; the eyebrow is a paragraph, not a heading.",
+    "Text stays left-aligned by default — centred paragraphs over three lines are hard to read.",
+    "The media slot needs real alt text, or aria-hidden when it is decorative.",
+    "Buttons in the action row are in reading order: primary first."
+  ],
+  "notes": [
+    "A gradient built from a token with an alpha modifier needs the token to be a plain colour; the gradient uses color-mix over var(--primary), so do not override --primary with an rgba string.",
+    "Do not stack two heroes on one page; the second one has no h1 to give.",
+    "Large display type must not overflow: text-balance plus a max width keeps headlines to three lines."
+  ],
+  "presets": {
+    "split": {
+      "align": "left",
+      "mediaPosition": "right",
+      "tone": "background",
+      "size": "md"
+    },
+    "centered": {
+      "align": "center",
+      "mediaPosition": "bottom",
+      "tone": "gradient",
+      "size": "lg"
+    },
+    "stacked": {
+      "align": "left",
+      "mediaPosition": "none",
+      "tone": "surface",
+      "size": "sm"
+    }
+  }
+}
