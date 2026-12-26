@@ -18,6 +18,10 @@ const principles = [
     body: 'React + TypeScript, React + JavaScript (generated from the TS source, so they cannot drift) and Angular as a standalone component.',
   },
   {
+    title: 'A Studio for every component',
+    body: 'Each component has a Studio page: its props as controls beside a live preview, with the usage snippet and the source file with your values baked into the defaults.',
+  },
+  {
     title: 'Accessible defaults',
     body: 'Real buttons, real inputs, aria-expanded, role="switch", visible focus rings, and reduced-motion respected. Fixing accessibility later is far more expensive.',
   },
@@ -112,6 +116,13 @@ export default function DocsIntroduction() {
         >
           <p className="font-semibold">Start with Button</p>
           <p className="mt-1 text-sm text-[var(--muted)]">The smallest file, and the most used.</p>
+        </Link>
+        <Link
+          href="/studio"
+          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:border-[var(--primary)]/40"
+        >
+          <p className="font-semibold">Open the Studio</p>
+          <p className="mt-1 text-sm text-[var(--muted)]">Configure any component from its props and copy the code.</p>
         </Link>
       </div>
     </article>

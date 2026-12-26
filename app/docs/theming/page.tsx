@@ -9,15 +9,42 @@ const tokens = [
   { name: '--foreground', dark: '#f8fafc', light: '#0f172a', role: 'Primary text' },
   { name: '--surface', dark: '#0f172a', light: '#f8fafc', role: 'Cards, panels, fields' },
   { name: '--surface-muted', dark: '#1e293b', light: '#f1f5f9', role: 'Hover, chips, table header' },
+  { name: '--surface-raised', dark: '#1e293b', light: '#ffffff', role: 'Popovers, menus, dropdowns' },
   { name: '--border', dark: 'rgba(148,163,184,.15)', light: 'rgba(15,23,42,.1)', role: 'All hairlines' },
+  { name: '--border-strong', dark: 'rgba(148,163,184,.3)', light: 'rgba(15,23,42,.2)', role: 'Input borders at rest' },
   { name: '--primary', dark: '#3b82f6', light: '#2563eb', role: 'Primary actions, links' },
-  { name: '--secondary', dark: '#0ea5e9', light: '#0284c7', role: 'Secondary actions' },
-  { name: '--accent', dark: '#14b8a6', light: '#0d9488', role: 'Highlights, success-adjacent' },
+  { name: '--primary-foreground', dark: '#020817', light: '#ffffff', role: 'Text on primary' },
+  { name: '--secondary', dark: '#0ea5e9', light: '#0369a1', role: 'Secondary actions' },
+  { name: '--secondary-foreground', dark: '#020817', light: '#ffffff', role: 'Text on secondary' },
+  { name: '--accent', dark: '#14b8a6', light: '#0f766e', role: 'Highlights, success-adjacent' },
+  { name: '--accent-foreground', dark: '#020817', light: '#ffffff', role: 'Text on accent' },
   { name: '--muted', dark: '#94a3b8', light: '#64748b', role: 'Secondary text' },
   { name: '--muted-foreground', dark: '#cbd5e1', light: '#475569', role: 'Body copy on surface' },
   { name: '--danger', dark: '#ef4444', light: '#dc2626', role: 'Errors, destructive actions' },
-  { name: '--success', dark: '#22c55e', light: '#16a34a', role: 'Confirmations' },
-  { name: '--warning', dark: '#f59e0b', light: '#d97706', role: 'Cautions' },
+  { name: '--success', dark: '#22c55e', light: '#15803d', role: 'Confirmations' },
+  { name: '--warning', dark: '#f59e0b', light: '#b45309', role: 'Cautions' },
+  { name: '--ring', dark: '#3b82f6', light: '#2563eb', role: 'Focus rings — separate from --primary' },
+  { name: '--overlay', dark: 'rgba(2,8,23,.7)', light: 'rgba(15,23,42,.4)', role: 'Modal and drawer scrim' },
+  { name: '--chart-1', dark: '#3b82f6', light: '#2563eb', role: 'Data series 1' },
+  { name: '--chart-2', dark: '#14b8a6', light: '#0d9488', role: 'Data series 2' },
+  { name: '--chart-3', dark: '#f59e0b', light: '#d97706', role: 'Data series 3' },
+  { name: '--chart-4', dark: '#a855f7', light: '#9333ea', role: 'Data series 4' },
+  { name: '--chart-5', dark: '#f43f5e', light: '#e11d48', role: 'Data series 5' },
+];
+
+const scaleTokens = [
+  { name: '--radius-xs', value: '0.375rem', role: 'Badges, chips, tags' },
+  { name: '--radius-sm', value: '0.5rem', role: 'Small corners' },
+  { name: '--radius-md', value: '0.75rem', role: 'Default corner' },
+  { name: '--radius-lg', value: '1rem', role: 'Cards, panels' },
+  { name: '--radius-xl', value: '1.5rem', role: 'Large surfaces' },
+  { name: '--shadow-sm', value: '0 1px 2px 0 rgb(0 0 0 / 0.05)', role: 'Resting' },
+  { name: '--shadow-md', value: '0 4px 6px -1px rgb(0 0 0 / 0.1)', role: 'Raised' },
+  { name: '--shadow-lg', value: '0 10px 15px -3px rgb(0 0 0 / 0.1)', role: 'Overlay' },
+  { name: '--shadow-glow', value: '0 4px 14px 0 rgb(59 130 246 / 0.39)', role: 'Accent glow' },
+  { name: '--density', value: '1', role: 'Multiplies padding and row height; 0.875 for a compact table' },
+  { name: '--motion-fast', value: '120ms', role: 'Hover and focus transitions' },
+  { name: '--motion-base', value: '200ms', role: 'Panels and drawers' },
 ];
 
 const themeScript = `// app/layout.tsx — set the theme before first paint, no flash
@@ -98,6 +125,28 @@ export default async function ThemingPage() {
                     {token.light}
                   </span>
                 </td>
+                <td className="px-4 py-2.5 text-[var(--muted-foreground)]">{token.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 className="mt-10 text-xl font-bold tracking-tight">Scale tokens</h2>
+      <div className="mt-4 overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="bg-[var(--surface-muted)]/60">
+              <th className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Token</th>
+              <th className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Value</th>
+              <th className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Used for</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--border)]">
+            {scaleTokens.map((token) => (
+              <tr key={token.name}>
+                <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-[var(--foreground)]">{token.name}</td>
+                <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-[var(--muted)]">{token.value}</td>
                 <td className="px-4 py-2.5 text-[var(--muted-foreground)]">{token.role}</td>
               </tr>
             ))}

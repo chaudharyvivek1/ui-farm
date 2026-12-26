@@ -94,7 +94,7 @@ export default async function EjsGuide() {
       <Badge variant="accent">Templates</Badge>
       <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">EJS templates</h1>
       <p className="mt-3 text-[var(--muted-foreground)]">
-        Sixteen partials for Express + EJS, each taking locals instead of being copied and
+        Thirty partials for Express + EJS, each taking locals instead of being copied and
         rewritten. They use the plain-CSS build, so they need no Tailwind and no client
         JavaScript — the menu is a {'<details>'} element and the modal is a native {'<dialog>'}.
       </p>

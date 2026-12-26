@@ -62,7 +62,7 @@ function SiteHeader({ route }: { route: Route }) {
           </span>
           <span className="text-base font-bold tracking-tight">UI Farm</span>
           <span className="hidden rounded-full border border-[var(--border)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted)] sm:inline">
-            v0.1
+            v0.3
           </span>
         </a>
 

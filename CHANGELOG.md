@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-12-26
+
 ### Added
 
 - **63 components** (26 existing + 37 new): Layout (Sidebar, Navbar, Footer, Container,
@@ -105,3 +107,4 @@ All notable changes to this project are documented here. The format follows
   esbuild, so the two can never drift.
 
 [0.1.0]: https://github.com/chaudharyvivek1/ui-farm/releases/tag/v0.1.0
+[0.3.0]: https://github.com/chaudharyvivek1/ui-farm/releases/tag/v0.3.0

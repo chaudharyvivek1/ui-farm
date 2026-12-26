@@ -36,7 +36,12 @@ npm run dev
 Make your change, then:
 
 ```bash
-npm run build   # must pass: type check + static generation
+npm run registry        # registry/components/*.json → lib/registry.ts
+npm run studio:controls # props types → the Studio control schema
+npm run sync            # TypeScript → JavaScript snippets
+npm run check           # contrast, raw hex, registry completeness
+npm test                # Studio codegen + preset unit tests
+npm run build           # type check + static generation
 ```
 
 ## Commit messages
@@ -51,8 +56,9 @@ docs(theming): correct token table
 
 ## Pull request checklist
 
-- [ ] `npm run build` passes
-- [ ] Component page renders in dark and light
-- [ ] Props table updated in `lib/registry.ts` if the API changed
+- [ ] `npm run check`, `npm test` and `npm run build` pass
+- [ ] Component page and `/studio/<slug>` render in dark and light
+- [ ] Props table updated in `registry/components/<slug>.json` if the API changed
 - [ ] Angular variant updated if behaviour changed
+- [ ] Demo in `components/site/demos/<slug>.tsx` updated (default `Demo` + named `Preview`)
 - [ ] Accessibility notes are still accurate

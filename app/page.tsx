@@ -56,7 +56,7 @@ export default async function HomePage() {
         <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
           <div>
             <Badge variant="primary" dot>
-              v0.1 · {stats.components} components
+              v0.3 · {stats.components} components
             </Badge>
 
             <h1 className="mt-6 text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">
@@ -87,7 +87,10 @@ export default async function HomePage() {
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </Link>
-              <Link href="/docs/installation" className={buttonStyles('outline', 'md')}>
+              <Link href="/studio" className={buttonStyles('outline', 'md')}>
+                Open the Studio
+              </Link>
+              <Link href="/docs/installation" className={buttonStyles('ghost', 'md')}>
                 Installation
               </Link>
             </div>

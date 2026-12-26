@@ -13,9 +13,16 @@ on:
     paths:
       - "docs/**"
       - "components/ui/**"
+      - "components/site/demos/**"
       - "lib/registry.ts"
+      - "registry/components/**"
+      - "lib/usage.ts"
+      - "lib/style-systems.ts"
+      - "lib/ui/**"
       - "lib/generated/js/**"
       - "registry/angular/**"
+      - "registry/css/**"
+      - "registry/ejs/**"
       - "app/globals.css"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

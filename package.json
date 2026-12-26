@@ -1,6 +1,6 @@
 {
   "name": "ui-farm",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Copy-paste UI components for UI Farm products - React, Next.js and Angular.",
   "scripts": {

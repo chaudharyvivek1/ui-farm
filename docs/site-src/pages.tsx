@@ -127,7 +127,7 @@ export function Landing() {
         <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <div className="mb-5 flex flex-wrap gap-2">
-              <Badge variant="primary" dot>v0.1</Badge>
+              <Badge variant="primary" dot>v0.3</Badge>
               <Badge>{meta.components} components</Badge>
               <Badge variant="accent">{meta.files.total} source files</Badge>
               <Badge variant="outline">0 dependencies</Badge>
@@ -416,6 +416,7 @@ export function ComponentPage({ slug }: { slug: string }) {
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{c.name}</h1>
             <CategoryBadge category={c.category} />
             {c.client ? <Badge variant="outline">'use client'</Badge> : null}
+            {c.status === 'new' ? <Badge variant="success">new</Badge> : null}
           </div>
           <p className="max-w-2xl text-[15px] leading-relaxed text-[var(--muted-foreground)]">{c.summary}</p>
 
@@ -462,6 +463,13 @@ export function ComponentPage({ slug }: { slug: string }) {
             <h2 className="mb-3 text-lg font-bold">Props</h2>
             <PropsTable rows={c.props} />
           </section>
+
+          {c.dataShape ? (
+            <section id="data-shape" className="mt-10 scroll-mt-24">
+              <h2 className="mb-3 text-lg font-bold">Data shape</h2>
+              <CodeBlock code={c.dataShape} filename="types.ts" />
+            </section>
+          ) : null}
 
           <section id="accessibility" className="mt-10 grid scroll-mt-24 gap-6 md:grid-cols-2">
             <div>
