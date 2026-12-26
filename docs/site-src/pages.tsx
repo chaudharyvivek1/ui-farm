@@ -100,6 +100,11 @@ export function Landing() {
         'Tailwind utilities, a plain-CSS build, Bootstrap 5 classes and a Material UI theme. All four read the same token names, so colours match across a page that mixes them.',
     },
     {
+      title: 'A Studio for every component',
+      body:
+        'Every component also has a Studio page: its props as sliders, switches, selects and JSON boxes beside a live preview, with the usage snippet, the source file with your values baked into the defaults, and a shareable URL.',
+    },
+    {
       title: 'Docs with live previews',
       body:
         `Each of the ${components.length} pages has a live preview, the three code variants with a copy button, a props table, when-to-use guidance and the accessibility behaviour.`,
