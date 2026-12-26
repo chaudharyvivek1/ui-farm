@@ -1,0 +1,108 @@
+{
+  "slug": "command-palette",
+  "name": "Command Palette",
+  "category": "Navigation",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Keyboard-first search dialog with grouped results, shortcuts and recent commands.",
+  "overview": "The component that makes an app feel fast: Cmd/Ctrl-K opens a dialog, the user types, results are grouped and filtered, Enter runs the top hit. The palette takes a command list and an `onSelect`; it does not know what a command does. Filtering is local and synchronous, which is enough for a few hundred commands, and `recent` pins the commands used last.",
+  "whenToUse": [
+    "Any app with more than ten destinations or actions.",
+    "Power users who work from the keyboard.",
+    "Jumping to an invoice, a client or a report without leaving the page."
+  ],
+  "client": true,
+  "angularFile": "command-palette.component.ts",
+  "exports": [
+    "CommandPalette"
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called on open and close."
+    },
+    {
+      "name": "commands",
+      "type": "Command[]",
+      "defaultValue": "[]",
+      "description": "The command list."
+    },
+    {
+      "name": "onSelect",
+      "type": "(command: Command) => void",
+      "description": "Runs the chosen command. Falls back to the command's own `run`."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "'Type a command or search...'",
+      "description": "Input placeholder."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "defaultValue": "'No results found.'",
+      "description": "Shown when nothing matches."
+    },
+    {
+      "name": "shortcut",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Binds Cmd/Ctrl-K to open and close the palette."
+    },
+    {
+      "name": "recent",
+      "type": "string[]",
+      "description": "Command ids to show under \"Recent\" while the query is empty."
+    },
+    {
+      "name": "maxResults",
+      "type": "number",
+      "defaultValue": "12",
+      "description": "Rows before the list scrolls."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Command palette'",
+      "description": "Accessible name for the dialog."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    }
+  ],
+  "accessibility": [
+    "Built on the Dialog primitives, so focus moves into the search input on open and Escape closes the palette.",
+    "The list is a role=\"listbox\" of role=\"option\" rows, grouped under role=\"group\" headings labelled with the group name.",
+    "Arrow Up/Down, Home/End and Enter work from the input; the active row is aria-selected and pointed at by aria-activedescendant.",
+    "A disabled command carries aria-disabled and is skipped by the keyboard."
+  ],
+  "notes": [
+    "Cmd/Ctrl-K is bound when `shortcut` is set and is ignored while the user is typing in a form field.",
+    "The query resets every time the palette opens.",
+    "`recent` lists command ids under a \"Recent\" heading while the query is empty.",
+    "No passthrough props: the palette is a dialog, so it only takes className. Pass `onSelect` rather than relying on each command's `run` when the handler needs app state."
+  ],
+  "dataShape": "export type Command = {\n  id: string;\n  label: string;\n  group?: string;      // rows are grouped under this heading\n  icon?: React.ReactNode;\n  hint?: string;\n  shortcut?: string[]; // key caps, e.g. ['Ctrl', 'K']\n  keywords?: string[]; // extra words the filter matches on\n  disabled?: boolean;\n  run?: () => void;\n};",
+  "presets": {
+    "default": {
+      "shortcut": true,
+      "maxResults": 12,
+      "placeholder": "Type a command or search..."
+    },
+    "compact": {
+      "shortcut": false,
+      "maxResults": 6,
+      "emptyText": "Nothing matched."
+    }
+  }
+}

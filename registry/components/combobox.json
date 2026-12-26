@@ -1,0 +1,152 @@
+{
+  "slug": "combobox",
+  "name": "Combobox",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Searchable select with filtering, keyboard navigation, groups and multi-select.",
+  "overview": "The control that replaces a 200-option select. A text input filters the list, the listbox follows the WAI-ARIA combobox pattern, and the value is a string, or a string[] when `multiple` is set. Filtering is local by default on the option label; pass `onSearch` and the component debounces 200 ms and lets the server own the list. Options may carry a `group` to render under a heading.",
+  "whenToUse": [
+    "More than 15 options.",
+    "When the user knows the name of what they want.",
+    "Multi-select from a long list, such as tags or assignees."
+  ],
+  "client": true,
+  "angularFile": "combobox.component.ts",
+  "exports": [
+    "Combobox"
+  ],
+  "props": [
+    {
+      "name": "options",
+      "type": "ComboboxOption[]",
+      "defaultValue": "[]",
+      "description": "The list. Filtered locally unless `onSearch` is given."
+    },
+    {
+      "name": "value",
+      "type": "string | string[]",
+      "description": "Controlled value: a string, or a string[] when `multiple`."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | string[]",
+      "description": "Uncontrolled starting value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | string[]) => void",
+      "description": "Fires on select and clear."
+    },
+    {
+      "name": "onSearch",
+      "type": "(query: string) => void",
+      "description": "Called after 200 ms of typing; omit for local filtering."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Chips in the field and multi-select."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows a spinner row instead of the list."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "'Search...'",
+      "description": "Input placeholder."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "defaultValue": "'No matches.'",
+      "description": "Shown when the filter matches nothing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible label above the field."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Field height: 2rem, 2.5rem or 3rem."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error styling and aria-invalid."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables the field."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows a clear button when there is a value."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'md'",
+      "description": "Corner rounding: a token name or pixels."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Forwarded to the text input so the value submits with a form."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The input is role=\"combobox\" with aria-expanded, aria-controls and aria-autocomplete=\"list\"; the active row is pointed at by aria-activedescendant.",
+    "Arrow Up/Down move the active option, Home/End jump to the ends, Enter selects and Escape closes the list.",
+    "The listbox sets aria-multiselectable when `multiple`, and each row is a role=\"option\" with aria-selected.",
+    "`invalid` sets aria-invalid, and the clear button and the chip remove buttons carry their own labels."
+  ],
+  "notes": [
+    "With `multiple`, Backspace on an empty query removes the last chip.",
+    "Options without a `group` render first, under no heading.",
+    "The list closes on an outside pointerdown; local filtering matches the label only."
+  ],
+  "dataShape": "export type ComboboxOption = {\n  value: string;\n  label: string;\n  description?: string;\n  group?: string;\n  disabled?: boolean;\n};",
+  "presets": {
+    "single": {
+      "multiple": false,
+      "clearable": true,
+      "size": "md"
+    },
+    "multi": {
+      "multiple": true,
+      "clearable": true,
+      "size": "md",
+      "placeholder": "Search assignees..."
+    },
+    "loading": {
+      "loading": true,
+      "clearable": false,
+      "size": "md"
+    }
+  }
+}

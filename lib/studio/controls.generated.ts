@@ -740,6 +740,162 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "combobox": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Field height: 2rem, 2.5rem or 3rem.",
+      "group": "Layout"
+    },
+    {
+      "prop": "options",
+      "label": "Options",
+      "kind": "json",
+      "hint": "The list. Filtered locally unless `onSearch` is given.",
+      "group": "Content"
+    },
+    {
+      "prop": "placeholder",
+      "label": "Placeholder",
+      "kind": "text",
+      "hint": "Input placeholder.",
+      "group": "Content"
+    },
+    {
+      "prop": "emptyText",
+      "label": "Empty Text",
+      "kind": "text",
+      "hint": "Shown when the filter matches nothing.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Visible label above the field.",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Forwarded to the text input so the value submits with a form.",
+      "group": "Content"
+    },
+    {
+      "prop": "multiple",
+      "label": "Multiple",
+      "kind": "switch",
+      "hint": "Chips in the field and multi-select.",
+      "group": "State"
+    },
+    {
+      "prop": "loading",
+      "label": "Loading",
+      "kind": "switch",
+      "hint": "Shows a spinner row instead of the list.",
+      "group": "State"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid",
+      "kind": "switch",
+      "hint": "Error styling and aria-invalid.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables the field.",
+      "group": "State"
+    },
+    {
+      "prop": "clearable",
+      "label": "Clearable",
+      "kind": "switch",
+      "hint": "Shows a clear button when there is a value.",
+      "group": "State"
+    }
+  ],
+  "command-palette": [
+    {
+      "prop": "commands",
+      "label": "Commands",
+      "kind": "json",
+      "hint": "The command list.",
+      "group": "Content"
+    },
+    {
+      "prop": "placeholder",
+      "label": "Placeholder",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "emptyText",
+      "label": "Empty Text",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "shortcut",
+      "label": "Shortcut",
+      "kind": "switch",
+      "hint": "Binds Cmd/Ctrl-K to open and close the palette.",
+      "group": "Content"
+    },
+    {
+      "prop": "recent",
+      "label": "Recent",
+      "kind": "json",
+      "hint": "Command ids to show under \"Recent\" while the query is empty.",
+      "group": "Content"
+    },
+    {
+      "prop": "maxResults",
+      "label": "Max Results",
+      "kind": "number",
+      "hint": "Rows before the list scrolls.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible name for the dialog.",
+      "group": "Content"
+    },
+    {
+      "prop": "open",
+      "label": "Open",
+      "kind": "switch",
+      "hint": "Controlled open state.",
+      "group": "State"
+    }
+  ],
   "container": [
     {
       "prop": "size",
@@ -977,6 +1133,121 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "date-picker": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the field and the panel: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Field height: 2rem, 2.5rem or 3rem.",
+      "group": "Layout"
+    },
+    {
+      "prop": "mode",
+      "label": "Mode",
+      "kind": "segmented",
+      "options": [
+        "single",
+        "range"
+      ],
+      "hint": "One date or a window.",
+      "group": "Content"
+    },
+    {
+      "prop": "min",
+      "label": "Min",
+      "kind": "json",
+      "hint": "Earliest selectable day.",
+      "group": "Content"
+    },
+    {
+      "prop": "max",
+      "label": "Max",
+      "kind": "json",
+      "hint": "Latest selectable day.",
+      "group": "Content"
+    },
+    {
+      "prop": "locale",
+      "label": "Locale",
+      "kind": "text",
+      "hint": "Formatting and first day of week, e.g. 'en-IN'.",
+      "group": "Content"
+    },
+    {
+      "prop": "weekStartsOn",
+      "label": "Week Starts On",
+      "kind": "segmented",
+      "options": [
+        0,
+        1
+      ],
+      "hint": "0 = Sunday, 1 = Monday.",
+      "group": "Content"
+    },
+    {
+      "prop": "placeholder",
+      "label": "Placeholder",
+      "kind": "text",
+      "hint": "Empty field text.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Field label.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "json",
+      "hint": "Uncontrolled starting value.",
+      "group": "State"
+    },
+    {
+      "prop": "clearable",
+      "label": "Clearable",
+      "kind": "switch",
+      "hint": "Shows a clear button when there is a value.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables the field.",
+      "group": "State"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid",
+      "kind": "switch",
+      "hint": "Error styling and aria-invalid.",
+      "group": "State"
+    }
+  ],
   "description-list": [
     {
       "prop": "items",
@@ -990,8 +1261,8 @@ export const controls: Record<string, Control[]> = {
       "label": "Columns",
       "kind": "segmented",
       "options": [
-        1,
-        2
+        2,
+        1
       ],
       "hint": "Pairs per row on desktop.",
       "group": "Content"
@@ -1043,6 +1314,113 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "drawer": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the panel: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "elevation",
+      "label": "Elevation",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "glow"
+      ],
+      "hint": "Shadow depth.",
+      "group": "Shape"
+    },
+    {
+      "prop": "side",
+      "label": "Side",
+      "kind": "segmented",
+      "options": [
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "hint": "Edge the panel enters from.",
+      "group": "Layout"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg",
+        "full"
+      ],
+      "hint": "320, 420, 560 px, or full width.",
+      "group": "Layout"
+    },
+    {
+      "prop": "padding",
+      "label": "Padding",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "hint": "Body padding: a token name or a number of pixels.",
+      "group": "Layout"
+    },
+    {
+      "prop": "title",
+      "label": "Title",
+      "kind": "text",
+      "hint": "Header text, also the accessible name.",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "hint": "Line under the title.",
+      "group": "Content"
+    },
+    {
+      "prop": "closeOnBackdrop",
+      "label": "Close On Backdrop",
+      "kind": "switch",
+      "hint": "Clicking the backdrop closes the drawer.",
+      "group": "Content"
+    },
+    {
+      "prop": "showClose",
+      "label": "Show Close",
+      "kind": "switch",
+      "hint": "Close button in the header.",
+      "group": "Content"
+    },
+    {
+      "prop": "open",
+      "label": "Open",
+      "kind": "switch",
+      "hint": "Controlled open state.",
+      "group": "State"
+    }
+  ],
   "dropdown-menu": [
     {
       "prop": "align",
@@ -1091,6 +1469,68 @@ export const controls: Record<string, Control[]> = {
       "label": "Max Depth",
       "kind": "number",
       "hint": "How many levels of menu may render. 1 flattens submenus, 2 allows one.",
+      "group": "Content"
+    }
+  ],
+  "empty-state": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "danger",
+        "neutral"
+      ],
+      "hint": "Error variants use danger.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the dashed border: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Padding and icon size.",
+      "group": "Layout"
+    },
+    {
+      "prop": "title",
+      "label": "Title",
+      "kind": "text",
+      "hint": "Main line.",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "hint": "Two lines of help at most.",
+      "group": "Content"
+    },
+    {
+      "prop": "bordered",
+      "label": "Bordered",
+      "kind": "switch",
+      "hint": "Dashed border around the block.",
       "group": "Content"
     }
   ],
@@ -1162,6 +1602,98 @@ export const controls: Record<string, Control[]> = {
       ],
       "hint": "Columns on desktop.",
       "group": "Content"
+    }
+  ],
+  "file-upload": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "dropzone",
+        "compact"
+      ],
+      "hint": "Layout: a full dropzone or a single compact row.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the zone: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "files",
+      "label": "Files",
+      "kind": "json",
+      "hint": "Files with progress, controlled by you. When omitted the zone tracks its own.",
+      "group": "Content"
+    },
+    {
+      "prop": "accept",
+      "label": "Accept",
+      "kind": "text",
+      "hint": "Native accept, e.g. 'image/*,.pdf'.",
+      "group": "Content"
+    },
+    {
+      "prop": "maxSize",
+      "label": "Max Size",
+      "kind": "number",
+      "hint": "Bytes. Larger files are rejected with a message.",
+      "group": "Content"
+    },
+    {
+      "prop": "maxFiles",
+      "label": "Max Files",
+      "kind": "number",
+      "hint": "Cap on the number of files.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Main prompt.",
+      "group": "Content"
+    },
+    {
+      "prop": "hint",
+      "label": "Hint",
+      "kind": "text",
+      "hint": "Line under the prompt.",
+      "group": "Content"
+    },
+    {
+      "prop": "multiple",
+      "label": "Multiple",
+      "kind": "switch",
+      "hint": "Allow more than one file.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables the zone.",
+      "group": "State"
+    },
+    {
+      "prop": "error",
+      "label": "Error",
+      "kind": "text",
+      "hint": "Error line under the zone.",
+      "group": "State"
     }
   ],
   "footer": [
@@ -1855,6 +2387,117 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "otp-input": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the boxes: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Box size: 36, 44 or 52 px.",
+      "group": "Layout"
+    },
+    {
+      "prop": "length",
+      "label": "Length",
+      "kind": "number",
+      "hint": "Number of digits.",
+      "group": "Content"
+    },
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "text",
+      "hint": "Controlled value.",
+      "group": "Content"
+    },
+    {
+      "prop": "type",
+      "label": "Type",
+      "kind": "segmented",
+      "options": [
+        "numeric",
+        "alphanumeric"
+      ],
+      "hint": "Accepted characters.",
+      "group": "Content"
+    },
+    {
+      "prop": "mask",
+      "label": "Mask",
+      "kind": "switch",
+      "hint": "Renders dots instead of digits.",
+      "group": "Content"
+    },
+    {
+      "prop": "separatorAfter",
+      "label": "Separator After",
+      "kind": "number",
+      "hint": "Puts a dash after this many boxes, e.g. 3 for 123-456.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible name for the group of boxes.",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Forwarded to the boxes so the code submits with a form.",
+      "group": "Content"
+    },
+    {
+      "prop": "autoFocus",
+      "label": "Auto Focus",
+      "kind": "switch",
+      "hint": "Focuses the first box on mount.",
+      "group": "State"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "text",
+      "hint": "Uncontrolled starting value.",
+      "group": "State"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid",
+      "kind": "switch",
+      "hint": "Error styling and aria-invalid.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables every box.",
+      "group": "State"
+    }
+  ],
   "page-header": [
     {
       "prop": "align",
@@ -1901,6 +2544,104 @@ export const controls: Record<string, Control[]> = {
       "kind": "switch",
       "hint": "Hairline under the header.",
       "group": "Content"
+    }
+  ],
+  "pagination": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "ghost",
+        "outline",
+        "solid"
+      ],
+      "hint": "Look of the page buttons.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Button height.",
+      "group": "Layout"
+    },
+    {
+      "prop": "page",
+      "label": "Page",
+      "kind": "number",
+      "hint": "Current page, one-based.",
+      "group": "Content"
+    },
+    {
+      "prop": "pageCount",
+      "label": "Page Count",
+      "kind": "number",
+      "hint": "Total pages.",
+      "group": "Content"
+    },
+    {
+      "prop": "siblingCount",
+      "label": "Sibling Count",
+      "kind": "number",
+      "hint": "Numbers shown on each side of the current page.",
+      "group": "Content"
+    },
+    {
+      "prop": "showRange",
+      "label": "Show Range",
+      "kind": "switch",
+      "hint": "Shows \"Showing 21-40 of 312\". Needs `totalItems` and `pageSize`.",
+      "group": "Content"
+    },
+    {
+      "prop": "totalItems",
+      "label": "Total Items",
+      "kind": "number",
+      "hint": "Total number of items, for the range label.",
+      "group": "Content"
+    },
+    {
+      "prop": "pageSize",
+      "label": "Page Size",
+      "kind": "number",
+      "hint": "Items per page, for the range maths.",
+      "group": "Content"
+    },
+    {
+      "prop": "pageSizeOptions",
+      "label": "Page Size Options",
+      "kind": "json",
+      "hint": "Adds a page-size select.",
+      "group": "Content"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables every control.",
+      "group": "State"
     }
   ],
   "password-input": [
@@ -2141,6 +2882,126 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "popover": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "elevation",
+      "label": "Elevation",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "glow"
+      ],
+      "hint": "Shadow depth.",
+      "group": "Shape"
+    },
+    {
+      "prop": "side",
+      "label": "Side",
+      "kind": "segmented",
+      "options": [
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "hint": "Preferred placement; flips when there is no room.",
+      "group": "Layout"
+    },
+    {
+      "prop": "align",
+      "label": "Align",
+      "kind": "segmented",
+      "options": [
+        "center",
+        "start",
+        "end"
+      ],
+      "hint": "Alignment against the trigger.",
+      "group": "Layout"
+    },
+    {
+      "prop": "padding",
+      "label": "Padding",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "hint": "Panel padding: a token name or a number of pixels.",
+      "group": "Layout"
+    },
+    {
+      "prop": "offset",
+      "label": "Offset",
+      "kind": "number",
+      "hint": "Gap in pixels between the trigger and the panel.",
+      "group": "Content"
+    },
+    {
+      "prop": "arrow",
+      "label": "Arrow",
+      "kind": "switch",
+      "hint": "Draws a pointer towards the trigger.",
+      "group": "Content"
+    },
+    {
+      "prop": "closeOnOutside",
+      "label": "Close On Outside",
+      "kind": "switch",
+      "hint": "Closes on an outside pointerdown.",
+      "group": "Content"
+    },
+    {
+      "prop": "modal",
+      "label": "Modal",
+      "kind": "switch",
+      "hint": "Traps focus and renders a scrim.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible name for the panel.",
+      "group": "Content"
+    },
+    {
+      "prop": "open",
+      "label": "Open",
+      "kind": "switch",
+      "hint": "Controlled open state.",
+      "group": "State"
+    },
+    {
+      "prop": "defaultOpen",
+      "label": "Default Open",
+      "kind": "switch",
+      "hint": "Uncontrolled starting state.",
+      "group": "State"
+    }
+  ],
   "pricing-card": [
     {
       "prop": "radius",
@@ -2294,6 +3155,324 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "radio-group": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "default",
+        "cards"
+      ],
+      "hint": "Plain radios or selectable cards.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the card variant: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "orientation",
+      "label": "Orientation",
+      "kind": "segmented",
+      "options": [
+        "vertical",
+        "horizontal"
+      ],
+      "hint": "Stacked or inline.",
+      "group": "Layout"
+    },
+    {
+      "prop": "options",
+      "label": "Options",
+      "kind": "json",
+      "hint": "The choices.",
+      "group": "Content"
+    },
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "text",
+      "hint": "Controlled value.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Group legend.",
+      "group": "Content"
+    },
+    {
+      "prop": "hint",
+      "label": "Hint",
+      "kind": "text",
+      "hint": "Helper line under the legend.",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Shared form name.",
+      "group": "Content"
+    },
+    {
+      "prop": "columns",
+      "label": "Columns",
+      "kind": "segmented",
+      "options": [
+        2,
+        1,
+        3
+      ],
+      "hint": "Card variant: grid columns.",
+      "group": "Content"
+    },
+    {
+      "prop": "error",
+      "label": "Error",
+      "kind": "text",
+      "hint": "Error line, and switches to invalid styling.",
+      "group": "State"
+    },
+    {
+      "prop": "required",
+      "label": "Required",
+      "kind": "switch",
+      "hint": "Marks the group required.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables every option.",
+      "group": "State"
+    }
+  ],
+  "range-slider": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "primary",
+        "accent"
+      ],
+      "hint": "Filled span colour.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the rail and the thumbs: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Track height: 4, 6 or 10 px.",
+      "group": "Layout"
+    },
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "json",
+      "hint": "Controlled pair, low and high.",
+      "group": "Content"
+    },
+    {
+      "prop": "min",
+      "label": "Min",
+      "kind": "number",
+      "hint": "Lower bound of the rail.",
+      "group": "Content"
+    },
+    {
+      "prop": "max",
+      "label": "Max",
+      "kind": "number",
+      "hint": "Upper bound of the rail.",
+      "group": "Content"
+    },
+    {
+      "prop": "step",
+      "label": "Step",
+      "kind": "number",
+      "hint": "Increment per key or drag step.",
+      "group": "Content"
+    },
+    {
+      "prop": "minGap",
+      "label": "Min Gap",
+      "kind": "number",
+      "hint": "Smallest allowed distance between the handles.",
+      "group": "Content"
+    },
+    {
+      "prop": "showValues",
+      "label": "Show Values",
+      "kind": "switch",
+      "hint": "Prints both values above the rail.",
+      "group": "Content"
+    },
+    {
+      "prop": "marks",
+      "label": "Marks",
+      "kind": "json",
+      "hint": "Shared tick marks under the rail.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible name; the handles are named \"<label> minimum\" / \"maximum\".",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Forwarded to the range inputs so the pair submits with a form.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "json",
+      "hint": "Uncontrolled starting pair.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables both handles.",
+      "group": "State"
+    }
+  ],
+  "rating": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "primary",
+        "warning"
+      ],
+      "hint": "Star colour.",
+      "group": "Style"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Star size: 16, 20 or 24 px.",
+      "group": "Layout"
+    },
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "number",
+      "hint": "Controlled rating.",
+      "group": "Content"
+    },
+    {
+      "prop": "max",
+      "label": "Max",
+      "kind": "number",
+      "hint": "Number of stars.",
+      "group": "Content"
+    },
+    {
+      "prop": "step",
+      "label": "Step",
+      "kind": "segmented",
+      "options": [
+        1,
+        0.5
+      ],
+      "hint": "Half steps or whole stars.",
+      "group": "Content"
+    },
+    {
+      "prop": "showValue",
+      "label": "Show Value",
+      "kind": "switch",
+      "hint": "Prints \"4 of 5\" after the stars.",
+      "group": "Content"
+    },
+    {
+      "prop": "count",
+      "label": "Count",
+      "kind": "number",
+      "hint": "Review count shown after the value, e.g. 1240 -> \"1,240 reviews\".",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible group name.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "number",
+      "hint": "Uncontrolled starting rating.",
+      "group": "State"
+    },
+    {
+      "prop": "readOnly",
+      "label": "Read Only",
+      "kind": "switch",
+      "hint": "Display only: no hover, no keyboard.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables the input.",
+      "group": "State"
+    }
+  ],
   "select": [
     {
       "prop": "radius",
@@ -2356,8 +3535,8 @@ export const controls: Record<string, Control[]> = {
       "label": "Orientation",
       "kind": "segmented",
       "options": [
-        "horizontal",
-        "vertical"
+        "vertical",
+        "horizontal"
       ],
       "group": "Layout"
     },
@@ -2551,6 +3730,190 @@ export const controls: Record<string, Control[]> = {
       "group": "Content"
     }
   ],
+  "slider": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "primary",
+        "accent",
+        "success"
+      ],
+      "hint": "Filled track colour.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the rail and the thumb: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Track height: 4, 6 or 10 px.",
+      "group": "Layout"
+    },
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "number",
+      "hint": "Controlled value.",
+      "group": "Content"
+    },
+    {
+      "prop": "min",
+      "label": "Min",
+      "kind": "number",
+      "hint": "Lower bound.",
+      "group": "Content"
+    },
+    {
+      "prop": "max",
+      "label": "Max",
+      "kind": "number",
+      "hint": "Upper bound.",
+      "group": "Content"
+    },
+    {
+      "prop": "step",
+      "label": "Step",
+      "kind": "number",
+      "hint": "Increment per arrow key or drag step.",
+      "group": "Content"
+    },
+    {
+      "prop": "marks",
+      "label": "Marks",
+      "kind": "json",
+      "hint": "Tick marks under the rail.",
+      "group": "Content"
+    },
+    {
+      "prop": "tooltip",
+      "label": "Tooltip",
+      "kind": "segmented",
+      "options": [
+        "none",
+        "always",
+        "drag"
+      ],
+      "hint": "Value bubble behaviour.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible name when there is no visible label.",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Forwarded to the native range input so the value submits with a form.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "number",
+      "hint": "Uncontrolled starting value.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables the control.",
+      "group": "State"
+    }
+  ],
+  "spinner": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "primary",
+        "accent",
+        "current"
+      ],
+      "hint": "`current` inherits the text colour.",
+      "group": "Style"
+    },
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "ring",
+        "dots",
+        "bar"
+      ],
+      "hint": "`ring` is the default; `dots` for inline use, `bar` for page transitions.",
+      "group": "Style"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "12, 16, 24 or 32 px.",
+      "group": "Layout"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Screen-reader text, or a visible label when `showLabel` is set.",
+      "group": "Content"
+    },
+    {
+      "prop": "showLabel",
+      "label": "Show Label",
+      "kind": "switch",
+      "hint": "Renders the label next to the ring.",
+      "group": "Content"
+    },
+    {
+      "prop": "delay",
+      "label": "Delay",
+      "kind": "number",
+      "hint": "Milliseconds before the spinner appears. A fast request shows nothing.",
+      "group": "Content"
+    },
+    {
+      "prop": "centered",
+      "label": "Centered",
+      "kind": "switch",
+      "hint": "Centres the spinner in its parent.",
+      "group": "Content"
+    }
+  ],
   "stat-card": [
     {
       "prop": "tone",
@@ -2652,6 +4015,70 @@ export const controls: Record<string, Control[]> = {
       "kind": "switch",
       "hint": "Renders skeleton bars instead of the metric.",
       "group": "State"
+    }
+  ],
+  "stepper": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "primary",
+        "accent"
+      ],
+      "hint": "Colour of the current step.",
+      "group": "Style"
+    },
+    {
+      "prop": "orientation",
+      "label": "Orientation",
+      "kind": "segmented",
+      "options": [
+        "vertical",
+        "horizontal"
+      ],
+      "hint": "Layout direction.",
+      "group": "Layout"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Marker size: 24, 32 or 40 px.",
+      "group": "Layout"
+    },
+    {
+      "prop": "steps",
+      "label": "Steps",
+      "kind": "json",
+      "hint": "The flow.",
+      "group": "Content"
+    },
+    {
+      "prop": "current",
+      "label": "Current",
+      "kind": "number",
+      "hint": "Zero-based index of the active step.",
+      "group": "Content"
+    },
+    {
+      "prop": "showDescriptions",
+      "label": "Show Descriptions",
+      "kind": "switch",
+      "hint": "Renders the description under each label.",
+      "group": "Content"
+    },
+    {
+      "prop": "clickable",
+      "label": "Clickable",
+      "kind": "switch",
+      "hint": "Completed steps become buttons.",
+      "group": "Content"
     }
   ],
   "switch": [
@@ -2813,15 +4240,136 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "tag-input": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of the field and the tags: a token name or pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Field height: 2rem, 2.5rem or 3rem.",
+      "group": "Layout"
+    },
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "json",
+      "hint": "Controlled list.",
+      "group": "Content"
+    },
+    {
+      "prop": "placeholder",
+      "label": "Placeholder",
+      "kind": "text",
+      "hint": "Input placeholder.",
+      "group": "Content"
+    },
+    {
+      "prop": "max",
+      "label": "Max",
+      "kind": "number",
+      "hint": "Cap on the number of tags.",
+      "group": "Content"
+    },
+    {
+      "prop": "maxLength",
+      "label": "Max Length",
+      "kind": "number",
+      "hint": "Cap on a single tag's length.",
+      "group": "Content"
+    },
+    {
+      "prop": "suggestions",
+      "label": "Suggestions",
+      "kind": "json",
+      "hint": "Shown while typing, filtered by the query.",
+      "group": "Content"
+    },
+    {
+      "prop": "allowDuplicates",
+      "label": "Allow Duplicates",
+      "kind": "switch",
+      "hint": "Permit the same tag twice.",
+      "group": "Content"
+    },
+    {
+      "prop": "delimiters",
+      "label": "Delimiters",
+      "kind": "json",
+      "hint": "Keys or characters that add a tag. 'Enter' always works.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Field label.",
+      "group": "Content"
+    },
+    {
+      "prop": "hint",
+      "label": "Hint",
+      "kind": "text",
+      "hint": "Helper line under the field.",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Forwarded to the text input so the tags submit with a form.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "json",
+      "hint": "Uncontrolled starting list.",
+      "group": "State"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid",
+      "kind": "switch",
+      "hint": "Error styling and aria-invalid.",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Disables the field.",
+      "group": "State"
+    }
+  ],
   "testimonial": [
     {
       "prop": "variant",
       "label": "Variant",
       "kind": "segmented",
       "options": [
+        "compact",
         "card",
-        "quote",
-        "compact"
+        "quote"
       ],
       "hint": "Layout.",
       "group": "Style"
@@ -2911,9 +4459,9 @@ export const controls: Record<string, Control[]> = {
       "label": "Allowed",
       "kind": "segmented",
       "options": [
+        "alphanumeric",
         "any",
         "alpha",
-        "alphanumeric",
         "digits"
       ],
       "hint": "Drops characters that are not allowed as the user types.",
@@ -2988,6 +4536,144 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "timeline": [
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md"
+      ],
+      "hint": "Spacing and text size.",
+      "group": "Layout"
+    },
+    {
+      "prop": "align",
+      "label": "Align",
+      "kind": "segmented",
+      "options": [
+        "left",
+        "right"
+      ],
+      "hint": "Which side the markers sit on.",
+      "group": "Layout"
+    },
+    {
+      "prop": "items",
+      "label": "Items",
+      "kind": "json",
+      "hint": "Events, newest first.",
+      "group": "Content"
+    },
+    {
+      "prop": "line",
+      "label": "Line",
+      "kind": "segmented",
+      "options": [
+        "none",
+        "solid",
+        "dashed"
+      ],
+      "hint": "Connector style.",
+      "group": "Content"
+    }
+  ],
+  "toast": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "loading"
+      ],
+      "hint": "Colour and icon. `loading` stays open until it is closed.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "elevation",
+      "label": "Elevation",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "glow"
+      ],
+      "hint": "Shadow depth.",
+      "group": "Shape"
+    },
+    {
+      "prop": "width",
+      "label": "Width",
+      "kind": "number",
+      "hint": "Width in pixels.",
+      "group": "Layout"
+    },
+    {
+      "prop": "title",
+      "label": "Title",
+      "kind": "text",
+      "hint": "Bold first line.",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "hint": "Second line, one sentence.",
+      "group": "Content"
+    },
+    {
+      "prop": "duration",
+      "label": "Duration",
+      "kind": "number",
+      "hint": "Milliseconds before auto-dismiss. 0 keeps it open.",
+      "group": "Content"
+    },
+    {
+      "prop": "action",
+      "label": "Action",
+      "kind": "json",
+      "hint": "One action, such as Undo.",
+      "group": "Content"
+    },
+    {
+      "prop": "pauseOnHover",
+      "label": "Pause On Hover",
+      "kind": "switch",
+      "hint": "Pauses the timer on hover and on keyboard focus.",
+      "group": "Content"
+    },
+    {
+      "prop": "dismissible",
+      "label": "Dismissible",
+      "kind": "switch",
+      "hint": "Shows a close button.",
+      "group": "State"
+    }
+  ],
   "tooltip": [
     {
       "prop": "side",
@@ -2996,8 +4682,8 @@ export const controls: Record<string, Control[]> = {
       "options": [
         "left",
         "right",
-        "bottom",
-        "top"
+        "top",
+        "bottom"
       ],
       "group": "Layout"
     },

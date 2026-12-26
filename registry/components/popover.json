@@ -1,0 +1,153 @@
+{
+  "slug": "popover",
+  "name": "Popover",
+  "category": "Feedback",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Anchored panel for rich content, with placement, offset, arrow and outside-click close.",
+  "overview": "A tooltip holds one line; a popover holds a form. It wraps the trigger you hand it without adding a DOM node, anchors the panel to it, flips when there is no room, closes on an outside pointerdown and on Escape, and traps focus only when `modal` is set. Placement, offset and width are props, so one component serves filters, share sheets and colour pickers.",
+  "whenToUse": [
+    "A small form or a few controls anchored to a button: filters, share, colour picker.",
+    "Content that is too rich for a tooltip and too small for a dialog.",
+    "A date or status filter hanging off a toolbar button."
+  ],
+  "client": true,
+  "angularFile": "popover.component.ts",
+  "exports": [
+    "Popover"
+  ],
+  "childrenLabel": "Filters",
+  "props": [
+    {
+      "name": "trigger",
+      "type": "React.ReactElement<PopoverTriggerProps>",
+      "description": "The element that opens the panel. It is wrapped, never copied."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "description": "Panel content."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Uncontrolled starting state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called on open and close."
+    },
+    {
+      "name": "side",
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "defaultValue": "'bottom'",
+      "description": "Preferred placement; flips when there is no room."
+    },
+    {
+      "name": "align",
+      "type": "'start' | 'center' | 'end'",
+      "defaultValue": "'center'",
+      "description": "Alignment against the trigger."
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "defaultValue": "8",
+      "description": "Gap in pixels between the trigger and the panel."
+    },
+    {
+      "name": "arrow",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Draws a pointer towards the trigger."
+    },
+    {
+      "name": "width",
+      "type": "number | string",
+      "description": "Panel width. Defaults to the content width."
+    },
+    {
+      "name": "closeOnOutside",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Closes on an outside pointerdown."
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Traps focus and renders a scrim."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Accessible name for the panel."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "padding",
+      "type": "Padding | number",
+      "defaultValue": "'sm'",
+      "description": "Panel padding: a token name or a number of pixels."
+    },
+    {
+      "name": "elevation",
+      "type": "Elevation",
+      "defaultValue": "'md'",
+      "description": "Shadow depth."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLSpanElement>",
+      "description": "Everything else goes to the wrapper <span> — style, id, data-*."
+    }
+  ],
+  "accessibility": [
+    "The panel is a role=\"dialog\" named by `label`; aria-modal is set only when `modal` is true.",
+    "Escape closes the panel and returns focus to the trigger.",
+    "An outside pointerdown closes it unless `closeOnOutside` is false.",
+    "With `modal`, focus is trapped inside the panel and a scrim is rendered; the arrow and the icons are aria-hidden."
+  ],
+  "notes": [
+    "The trigger is wrapped, never copied, so your own refs and handlers keep working.",
+    "`offset` is in pixels; `width` accepts a number or a CSS length.",
+    "Placement flips to the opposite side when the preferred side has no room, and `arrow` follows the flip."
+  ],
+  "presets": {
+    "default": {
+      "side": "bottom",
+      "align": "center",
+      "offset": 8,
+      "arrow": false
+    },
+    "with-arrow": {
+      "side": "top",
+      "align": "start",
+      "offset": 12,
+      "arrow": true
+    },
+    "modal": {
+      "modal": true,
+      "closeOnOutside": true,
+      "elevation": "lg"
+    }
+  }
+}

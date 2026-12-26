@@ -1,0 +1,137 @@
+{
+  "slug": "toast",
+  "name": "Toast",
+  "category": "Feedback",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Corner notification stack with tones, one action, auto-dismiss and a provider hook.",
+  "overview": "Toasts need a queue, a timer, a pause on hover and one live region. ToastProvider owns the queue, Toast renders one item, and useToast() is the call site: `const toast = useToast(); toast({ title: 'Saved' })`. Keep the provider at the root and every page gets notifications with one line. The stack shows `max` toasts and collapses the rest into a \"+N more\" pill.",
+  "whenToUse": [
+    "The result of an action that does not change the page, such as save or delete.",
+    "Errors that need attention but must not block.",
+    "Confirming a background sync, a payment or a copy to the clipboard."
+  ],
+  "client": true,
+  "angularFile": "toast.component.ts",
+  "exports": [
+    "Toast",
+    "ToastProvider",
+    "useToast"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Bold first line."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Second line, one sentence."
+    },
+    {
+      "name": "tone",
+      "type": "'info' | 'success' | 'warning' | 'danger' | 'loading'",
+      "defaultValue": "'info'",
+      "description": "Colour and icon. `loading` stays open until it is closed."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "defaultValue": "5000",
+      "description": "Milliseconds before auto-dismiss. 0 keeps it open."
+    },
+    {
+      "name": "action",
+      "type": "ToastAction",
+      "description": "One action, such as Undo."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows a close button."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Pauses the timer on hover and on keyboard focus."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "description": "Called when the toast dismisses itself or the close button is pressed."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "elevation",
+      "type": "Elevation",
+      "defaultValue": "'md'",
+      "description": "Shadow depth."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "defaultValue": "320",
+      "description": "Width in pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "position",
+      "type": "ToastPosition",
+      "defaultValue": "'bottom-right'",
+      "description": "ToastProvider: corner the stack sits in."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "defaultValue": "3",
+      "description": "ToastProvider: visible toasts before the rest collapse into \"+N more\"."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the toast <div> — aria-*, data-*. `title` is omitted because it is taken."
+    }
+  ],
+  "accessibility": [
+    "A danger toast renders role=\"alert\" with aria-live=\"assertive\"; every other tone is role=\"status\" with aria-live=\"polite\". Both are aria-atomic.",
+    "The stack container is itself a polite live region, so a new toast is announced without moving focus.",
+    "The timer pauses on hover and on keyboard focus when `pauseOnHover` is set.",
+    "The close button carries an aria-label of \"Dismiss\", and the tone icon is aria-hidden."
+  ],
+  "notes": [
+    "`duration` is milliseconds; 0 keeps the toast open, and the `loading` tone never auto-dismisses.",
+    "The stack shows `max` toasts (default 3) and collapses the rest into a \"+N more\" pill.",
+    "The two keyframes live inside the component, so a copied file carries its own motion.",
+    "ToastProvider also takes duration, pauseOnHover, dismissible, radius, elevation, width and className as defaults for every toast in the stack."
+  ],
+  "presets": {
+    "saved": {
+      "tone": "success",
+      "duration": 4000,
+      "dismissible": true
+    },
+    "error": {
+      "tone": "danger",
+      "duration": 0,
+      "dismissible": true
+    },
+    "long": {
+      "tone": "info",
+      "duration": 8000,
+      "pauseOnHover": true
+    }
+  }
+}

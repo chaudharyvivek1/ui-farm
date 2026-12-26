@@ -1,0 +1,145 @@
+{
+  "slug": "date-picker",
+  "name": "Date Picker",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Calendar popover for a single date or a range, built on Intl and the platform Date.",
+  "overview": "A text field that opens a month grid, with no date library: the component needs day maths, formatting and a first-day-of-week rule, all of which Intl.DateTimeFormat and Date already give you. Range mode keeps a start and an end; `min`, `max` and the locale decide what is selectable and how it reads. The keyboard model — arrows, Home/End, PageUp/PageDown, Escape — is built in.",
+  "whenToUse": [
+    "Booking, scheduling, or filtering by a date window.",
+    "Anywhere a native date input looks out of place or a range is needed.",
+    "Invoice dates, delivery dates and report periods."
+  ],
+  "client": true,
+  "angularFile": "date-picker.component.ts",
+  "exports": [
+    "DatePicker"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "DatePickerValue",
+      "description": "Controlled value: a date, a range pair, or null."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Date | null",
+      "defaultValue": "null",
+      "description": "Uncontrolled starting value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: DatePickerValue) => void",
+      "description": "Fires on pick and clear."
+    },
+    {
+      "name": "mode",
+      "type": "'single' | 'range'",
+      "defaultValue": "'single'",
+      "description": "One date or a window."
+    },
+    {
+      "name": "min",
+      "type": "Date",
+      "description": "Earliest selectable day."
+    },
+    {
+      "name": "max",
+      "type": "Date",
+      "description": "Latest selectable day."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "defaultValue": "'en-IN'",
+      "description": "Formatting and first day of week, e.g. 'en-IN'."
+    },
+    {
+      "name": "weekStartsOn",
+      "type": "0 | 1",
+      "defaultValue": "1",
+      "description": "0 = Sunday, 1 = Monday."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "'Pick a date'",
+      "description": "Empty field text."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Field label."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Field height: 2rem, 2.5rem or 3rem."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows a clear button when there is a value."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables the field."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error styling and aria-invalid."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'md'",
+      "description": "Corner rounding of the field and the panel: a token name or pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The field is a trigger with aria-haspopup=\"dialog\" and aria-expanded, and the panel is a role=\"dialog\" labelled by the field label.",
+    "Each day is a button labelled with its full date; today carries aria-current and the picked day aria-pressed.",
+    "Arrow keys move by day, Up/Down by week, Home/End to the week ends, PageUp/PageDown by month, Escape closes.",
+    "The month heading is a polite live region, so the month is announced when it changes."
+  ],
+  "notes": [
+    "Dates are formatted with `locale` (default 'en-IN') as dd/mm/yyyy.",
+    "`weekStartsOn` defaults to 1 (Monday); pass 0 for a Sunday-first grid.",
+    "Range mode returns a [start, end] tuple and highlights the span between the two picks."
+  ],
+  "presets": {
+    "single": {
+      "mode": "single",
+      "size": "md",
+      "clearable": true
+    },
+    "range": {
+      "mode": "range",
+      "size": "md",
+      "clearable": true
+    },
+    "sunday-first": {
+      "mode": "single",
+      "weekStartsOn": 0,
+      "locale": "en-IN"
+    }
+  }
+}

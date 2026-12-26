@@ -1,0 +1,131 @@
+{
+  "slug": "file-upload",
+  "name": "File Upload",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Drop zone with a file list, progress bars, size and type validation and remove actions.",
+  "overview": "A drop zone plus a list of files, each with a progress bar and a remove button. Type and size validation happen in the component so the message is immediate, but it never uploads: it hands you the File objects through `onFilesChange` and renders the progress you pass back in `files`. When `files` is omitted the zone keeps its own list, so it also works uncontrolled.",
+  "whenToUse": [
+    "Any form that takes a document, image or CSV.",
+    "When several files can be uploaded at once.",
+    "GST invoices, purchase bills or product photos attached to a record."
+  ],
+  "client": true,
+  "angularFile": "file-upload.component.ts",
+  "exports": [
+    "FileUpload"
+  ],
+  "props": [
+    {
+      "name": "files",
+      "type": "UploadFile[]",
+      "description": "Files with progress, controlled by you. When omitted the zone tracks its own."
+    },
+    {
+      "name": "onFilesChange",
+      "type": "(files: File[]) => void",
+      "description": "Called with the chosen files that passed `accept`, `maxSize` and `maxFiles`."
+    },
+    {
+      "name": "onRemove",
+      "type": "(id: string) => void",
+      "description": "Called when a row's remove button is used."
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "description": "Native accept, e.g. 'image/*,.pdf'."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Allow more than one file."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "description": "Bytes. Larger files are rejected with a message."
+    },
+    {
+      "name": "maxFiles",
+      "type": "number",
+      "description": "Cap on the number of files."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Drop files here or click to browse'",
+      "description": "Main prompt."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Line under the prompt."
+    },
+    {
+      "name": "variant",
+      "type": "'dropzone' | 'compact'",
+      "defaultValue": "'dropzone'",
+      "description": "Layout: a full dropzone or a single compact row."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables the zone."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error line under the zone."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'md'",
+      "description": "Corner rounding of the zone: a token name or pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The zone is a role=\"button\" with tabIndex, aria-disabled and an aria-label from `label`; Enter and Space open the picker.",
+    "A hidden file input carries `accept`, `multiple` and the form name, so the control submits with the form.",
+    "Rejections and `error` render in a role=\"alert\" line, so the message is announced.",
+    "Each row's remove button is labelled with the file name it removes."
+  ],
+  "notes": [
+    "`maxSize` is in bytes; both the limit and the row sizes are formatted for the reader.",
+    "The component never uploads — it validates, lists and reports the File objects.",
+    "Not for a single avatar image (use an image field with a preview) or resumable chunked uploads."
+  ],
+  "dataShape": "export type UploadFile = {\n  id: string;\n  name: string;\n  size: number;\n  type?: string;\n  progress?: number; // 0-100\n  error?: string;\n};",
+  "presets": {
+    "dropzone": {
+      "variant": "dropzone",
+      "multiple": true,
+      "maxSize": 5242880
+    },
+    "single": {
+      "variant": "dropzone",
+      "multiple": false,
+      "maxFiles": 1,
+      "accept": "image/*,.pdf"
+    },
+    "compact": {
+      "variant": "compact",
+      "multiple": true
+    }
+  }
+}

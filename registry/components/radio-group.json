@@ -1,0 +1,135 @@
+{
+  "slug": "radio-group",
+  "name": "Radio Group",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Accessible group of radio options, as plain radios or selectable cards.",
+  "overview": "A fieldset with a legend, so the group has one name, and native radios underneath — arrow-key navigation inside the group is the browser's own. The card variant makes the whole row clickable and shows a description per option. The group owns the hint and the error line, which is what most hand-built versions forget.",
+  "whenToUse": [
+    "Two to six mutually exclusive options that should all be visible.",
+    "When the choice needs an explanation under each option — use variant=\"cards\".",
+    "A payment method or delivery option picked from a short list."
+  ],
+  "client": true,
+  "angularFile": "radio-group.component.ts",
+  "exports": [
+    "RadioGroup"
+  ],
+  "props": [
+    {
+      "name": "options",
+      "type": "RadioOption[]",
+      "defaultValue": "[]",
+      "description": "The choices."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": "Uncontrolled starting value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Fires on change."
+    },
+    {
+      "name": "orientation",
+      "type": "'vertical' | 'horizontal'",
+      "defaultValue": "'vertical'",
+      "description": "Stacked or inline."
+    },
+    {
+      "name": "variant",
+      "type": "'default' | 'cards'",
+      "defaultValue": "'default'",
+      "description": "Plain radios or selectable cards."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Group legend."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Helper line under the legend."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error line, and switches to invalid styling."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Shared form name."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Marks the group required."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables every option."
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2 | 3",
+      "defaultValue": "1",
+      "description": "Card variant: grid columns."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'md'",
+      "description": "Corner rounding of the card variant: a token name or pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLFieldSetElement>",
+      "description": "Everything else goes to the <fieldset> — id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "A <fieldset> with a <legend> taken from `label`; the required marker is a text asterisk, not an image.",
+    "Each option is a native radio sharing one `name`, so arrow keys move the selection and the group announces as one.",
+    "The hint and the error line are tied to the group with aria-describedby; `error` also sets aria-invalid.",
+    "`disabled` disables the fieldset, so every option is skipped by keyboard and pointer."
+  ],
+  "notes": [
+    "`columns` only affects the card variant; the grid is one column on mobile and widens at sm and md.",
+    "When `name` is omitted a generated name is used, so the group still behaves as one radio set.",
+    "For more than six options use Combobox; for a single yes/no use Switch."
+  ],
+  "dataShape": "export type RadioOption = {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n};",
+  "presets": {
+    "stacked": {
+      "variant": "default",
+      "orientation": "vertical"
+    },
+    "inline": {
+      "variant": "default",
+      "orientation": "horizontal"
+    },
+    "cards": {
+      "variant": "cards",
+      "columns": 2
+    }
+  }
+}

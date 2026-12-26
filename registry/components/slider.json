@@ -1,0 +1,165 @@
+{
+  "slug": "slider",
+  "name": "Slider",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Single-value range input with a filled track, tick marks and a value bubble.",
+  "overview": "A styled wrapper around a native input[type=range], not a rebuilt drag surface. The native input already handles touch, keyboard, RTL and screen readers; the component only paints the filled track and the thumb on top. That choice removes about 200 lines of pointer maths and most of the accessibility bugs in slider implementations. Track height, thumb size, fill colour and rounding are driven by custom properties, so `size`, `tone` and `radius` need no extra classes.",
+  "whenToUse": [
+    "Approximate values where the exact number matters less: volume, opacity, zoom.",
+    "When the range is wide and the user benefits from dragging.",
+    "A numeric setting or filter with a visible lower and upper bound."
+  ],
+  "client": true,
+  "angularFile": "slider.component.ts",
+  "exports": [
+    "Slider"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Uncontrolled starting value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "description": "Fires on every step while dragging."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Lower bound."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "defaultValue": "100",
+      "description": "Upper bound."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Increment per arrow key or drag step."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Track height: 4, 6 or 10 px."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'accent' | 'success'",
+      "defaultValue": "'primary'",
+      "description": "Filled track colour."
+    },
+    {
+      "name": "marks",
+      "type": "SliderMark[]",
+      "description": "Tick marks under the rail."
+    },
+    {
+      "name": "tooltip",
+      "type": "'none' | 'always' | 'drag'",
+      "defaultValue": "'none'",
+      "description": "Value bubble behaviour."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "description": "Formats the tooltip and the aria-valuetext."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Value'",
+      "description": "Accessible name when there is no visible label."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Forwarded to the native range input so the value submits with a form."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'full'",
+      "description": "Corner rounding of the rail and the thumb: a token name or pixels."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables the control."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The native input[type=range] is the control, so arrow keys, Home/End and touch dragging come from the browser.",
+    "The painted track, thumb, tooltip and marks are aria-hidden; the value is announced through aria-valuetext, which `format` also feeds.",
+    "`label` becomes the input's aria-label — pass the visible label text when there is no <label> beside it.",
+    "Focus-visible widens the thumb ring, so keyboard focus is visible on both themes."
+  ],
+  "notes": [
+    "Not for exact amounts — use NumberInput; for fewer than four discrete options use RadioGroup or a segmented control.",
+    "The value bubble is aria-hidden decoration; the number is already in aria-valuetext.",
+    "`marks` labels fall back to the raw value when `label` is omitted."
+  ],
+  "dataShape": "export type SliderMark = {\n  value: number;\n  label?: string; // falls back to the raw value\n}",
+  "presets": {
+    "default": {
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "size": "md",
+      "tone": "primary",
+      "tooltip": "none"
+    },
+    "marked": {
+      "min": 0,
+      "max": 10000,
+      "step": 500,
+      "tone": "accent",
+      "tooltip": "always",
+      "marks": [
+        {
+          "value": 0,
+          "label": "₹0"
+        },
+        {
+          "value": 5000,
+          "label": "₹5,000"
+        },
+        {
+          "value": 10000,
+          "label": "₹10,000"
+        }
+      ]
+    },
+    "compact": {
+      "size": "sm",
+      "tone": "primary",
+      "tooltip": "drag"
+    }
+  }
+}

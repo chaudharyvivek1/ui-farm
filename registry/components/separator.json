@@ -3,15 +3,16 @@
   "name": "Separator",
   "category": "Foundation",
   "status": "existing",
-  "summary": "Horizontal or vertical rule, optionally with a centred label.",
-  "overview": "A hairline in the border colour. The labelled form is for splitting two groups of actions or two sign-in options (\"or\").",
+  "summary": "Horizontal or vertical rule with adjustable spacing and an optional label.",
+  "overview": "A hairline in the border colour. The labelled form is for splitting two groups of actions or two sign-in options (\"or\"), and `labelAlign` decides whether the text sits in the centre or at one end. `spacing` sets the gap around the rule through the `--sep-gap` CSS variable.",
   "whenToUse": [
     "Between groups of fields in a long form.",
     "Between \"continue with email\" and OAuth buttons."
   ],
   "angularFile": "separator.component.ts",
   "exports": [
-    "Separator"
+    "Separator",
+    "SeparatorLabelAlign"
   ],
   "props": [
     {
@@ -23,10 +24,34 @@
     {
       "name": "label",
       "type": "string",
-      "description": "Centred label; only used for horizontal separators."
+      "description": "Optional label, e.g. \"or\". Only used for horizontal separators."
+    },
+    {
+      "name": "spacing",
+      "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | number",
+      "defaultValue": "'none'",
+      "description": "Space around the rule: a token name or a number of pixels."
+    },
+    {
+      "name": "labelAlign",
+      "type": "'start' | 'center' | 'end'",
+      "defaultValue": "'center'",
+      "description": "Where the label sits when the rule is horizontal."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> \u2014 id, aria-*, data-*."
     }
   ],
   "accessibility": [
-    "Renders role=\"separator\" with the matching aria-orientation."
+    "Renders role=\"separator\" with the matching aria-orientation.",
+    "The rule is decorative to a screen reader when a label is present; the label text carries the meaning."
   ]
 }

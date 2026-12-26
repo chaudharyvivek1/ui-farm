@@ -1,0 +1,134 @@
+{
+  "slug": "rating",
+  "name": "Rating",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Star rating with half steps, a hover preview, a review count and a read-only mode.",
+  "overview": "Five stars, keyboard adjustable, with an optional half-step mode and a read-only display for review lists. It is built as a radio group, so arrow-key movement and the announced value come from the platform rather than custom ARIA. `showValue` prints \"4 of 5\" and `count` adds the review total, formatted for the Indian numbering system.",
+  "whenToUse": [
+    "Collecting a quick opinion out of five.",
+    "Showing an average in a product or review list — set `readOnly`.",
+    "A delivery or service feedback prompt after an order."
+  ],
+  "client": true,
+  "angularFile": "rating.component.ts",
+  "exports": [
+    "Rating"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "description": "Controlled rating."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Uncontrolled starting rating."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "description": "Fires on pick."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "defaultValue": "5",
+      "description": "Number of stars."
+    },
+    {
+      "name": "step",
+      "type": "RatingStep",
+      "defaultValue": "1",
+      "description": "Half steps or whole stars."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Star size: 16, 20 or 24 px."
+    },
+    {
+      "name": "tone",
+      "type": "'warning' | 'primary'",
+      "defaultValue": "'warning'",
+      "description": "Star colour."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Display only: no hover, no keyboard."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Prints \"4 of 5\" after the stars."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "description": "Review count shown after the value, e.g. 1240 -> \"1,240 reviews\"."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Rating'",
+      "description": "Accessible group name."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables the input."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The stars form a role=\"radiogroup\" with each star a role=\"radio\" carrying aria-checked; when `readOnly` the group becomes role=\"img\" with the value as its label.",
+    "Arrow Right/Up and Left/Down move by one step, Home and End jump to the ends.",
+    "`readOnly` removes the keyboard stops and the pointer handlers; `disabled` sets aria-disabled.",
+    "The hover preview never commits, and the stars themselves are aria-hidden — the text carries the value."
+  ],
+  "notes": [
+    "`step` accepts 0.5 or 1; a half step rounds the pick to the nearest 0.5.",
+    "The value text and the review count use toLocaleString('en-IN'), so 1240 reads \"1,240 reviews\".",
+    "For a scale that needs meaning per point use a labelled RadioGroup; for more than ten points use a slider."
+  ],
+  "presets": {
+    "input": {
+      "max": 5,
+      "step": 1,
+      "size": "md",
+      "tone": "warning",
+      "showValue": true
+    },
+    "average": {
+      "max": 5,
+      "step": 0.5,
+      "readOnly": true,
+      "showValue": true,
+      "count": 1240
+    },
+    "compact": {
+      "max": 5,
+      "step": 1,
+      "size": "sm",
+      "showValue": false
+    }
+  }
+}

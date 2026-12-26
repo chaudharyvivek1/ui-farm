@@ -1,0 +1,142 @@
+{
+  "slug": "pagination",
+  "name": "Pagination",
+  "category": "Navigation",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Windowed page numbers with prev/next, an ellipsis, a range label and a page-size select.",
+  "overview": "Pagination is deceptively fiddly: a window of pages, an ellipsis on each side, disabled edges, a total count and an optional page-size selector. This component takes `page`, `pageCount` and `onPageChange` and handles the windowing itself — the first and the last page always show, and the middle collapses into an ellipsis button that jumps five pages in one direction.",
+  "whenToUse": [
+    "Lists longer than one screen.",
+    "Tables where the user needs to know the total.",
+    "An invoice or order list that also needs a rows-per-page control."
+  ],
+  "client": true,
+  "angularFile": "pagination.component.ts",
+  "exports": [
+    "Pagination"
+  ],
+  "props": [
+    {
+      "name": "page",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Current page, one-based."
+    },
+    {
+      "name": "pageCount",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Total pages."
+    },
+    {
+      "name": "onPageChange",
+      "type": "(page: number) => void",
+      "description": "Called with the next page."
+    },
+    {
+      "name": "siblingCount",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Numbers shown on each side of the current page."
+    },
+    {
+      "name": "size",
+      "type": "Size",
+      "defaultValue": "'md'",
+      "description": "Button height."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'md'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "variant",
+      "type": "'outline' | 'ghost' | 'solid'",
+      "defaultValue": "'outline'",
+      "description": "Look of the page buttons."
+    },
+    {
+      "name": "showRange",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows \"Showing 21-40 of 312\". Needs `totalItems` and `pageSize`."
+    },
+    {
+      "name": "totalItems",
+      "type": "number",
+      "description": "Total number of items, for the range label."
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "description": "Items per page, for the range maths."
+    },
+    {
+      "name": "pageSizeOptions",
+      "type": "number[]",
+      "description": "Adds a page-size select."
+    },
+    {
+      "name": "onPageSizeChange",
+      "type": "(size: number) => void",
+      "description": "Called when the page size changes."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables every control."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <nav> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The root is a <nav aria-label=\"Pagination\">, so it is a landmark the user can jump to.",
+    "The current page button carries aria-current=\"page\"; every page button has an aria-label such as \"Page 4\".",
+    "Previous and Next are labelled buttons, disabled at the first and last page.",
+    "The ellipsis is a real button labelled \"Jump back five pages\" or \"Jump forward five pages\", not decoration."
+  ],
+  "notes": [
+    "The range label (\"Showing 21-40 of 312\") needs both `totalItems` and `pageSize`; without them it is skipped.",
+    "`pageSizeOptions` renders a \"Rows per page\" select whose change is reported through `onPageSizeChange`.",
+    "An ellipsis appears only once `pageCount` exceeds `siblingCount * 2 + 5`.",
+    "Not for fewer than three pages — show the count instead — and never mixed with infinite scroll."
+  ],
+  "presets": {
+    "default": {
+      "siblingCount": 1,
+      "size": "md",
+      "variant": "outline",
+      "showRange": true
+    },
+    "with-page-size": {
+      "siblingCount": 1,
+      "size": "md",
+      "variant": "outline",
+      "pageSizeOptions": [
+        10,
+        20,
+        50
+      ],
+      "pageSize": 20
+    },
+    "compact": {
+      "siblingCount": 0,
+      "size": "sm",
+      "variant": "ghost",
+      "showRange": false
+    }
+  }
+}

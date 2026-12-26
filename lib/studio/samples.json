@@ -500,5 +500,83 @@
         "disabled": true
       }
     ]
+  },
+  "combobox": {
+    "options": [
+      {
+        "value": "meridian-retail",
+        "label": "Meridian Retail",
+        "description": "Mumbai, Maharashtra",
+        "group": "West"
+      },
+      {
+        "value": "kavya-textiles",
+        "label": "Kavya Textiles",
+        "description": "Surat, Gujarat",
+        "group": "West"
+      },
+      {
+        "value": "orbit-logistics",
+        "label": "Orbit Logistics",
+        "description": "Bengaluru, Karnataka",
+        "group": "South"
+      },
+      {
+        "value": "sunrise-foods",
+        "label": "Sunrise Foods",
+        "description": "Hyderabad, Telangana",
+        "group": "South"
+      }
+    ]
+  },
+  "command-palette": {
+    "commands": [
+      {
+        "id": "new-invoice",
+        "label": "Create invoice",
+        "group": "Billing",
+        "hint": "New GST invoice",
+        "shortcut": [
+          "Ctrl",
+          "N"
+        ],
+        "keywords": [
+          "bill",
+          "gst"
+        ]
+      },
+      {
+        "id": "new-customer",
+        "label": "Add customer",
+        "group": "Billing",
+        "hint": "Client or party",
+        "keywords": [
+          "client",
+          "party",
+          "khata"
+        ]
+      },
+      {
+        "id": "gst-reports",
+        "label": "Open GST reports",
+        "group": "Reports",
+        "hint": "GSTR-1, GSTR-3B",
+        "keywords": [
+          "tax",
+          "return",
+          "filing"
+        ]
+      },
+      {
+        "id": "workspace-settings",
+        "label": "Workspace settings",
+        "group": "Account",
+        "keywords": [
+          "profile",
+          "team",
+          "billing"
+        ]
+      }
+    ]
   }
 }

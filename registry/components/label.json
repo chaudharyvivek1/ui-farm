@@ -3,8 +3,8 @@
   "name": "Label",
   "category": "Forms",
   "status": "existing",
-  "summary": "Form label with a required marker and an optional right-side hint.",
-  "overview": "A small component that keeps every field label consistent: same size, same weight, required asterisk in the danger colour, and a muted hint aligned to the right.",
+  "summary": "Form label with a required marker, a size scale, a tone and an optional right-side hint.",
+  "overview": "A small component that keeps every field label consistent: one text size, one weight, the required asterisk in a tone colour (danger by default) and a muted hint aligned to the right. Size and tone travel through the `--label-text` and `--label-tone` CSS variables.",
   "whenToUse": [
     "Every form field.",
     "Section labels inside long forms."
@@ -18,17 +18,40 @@
       "name": "required",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Appends a red asterisk."
+      "description": "Appends an asterisk for required fields."
     },
     {
       "name": "hint",
       "type": "string",
-      "description": "Muted text aligned to the right."
+      "description": "Muted hint shown to the right of the label."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Label text size."
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+      "defaultValue": "'danger'",
+      "description": "Colour of the required marker."
     },
     {
       "name": "htmlFor",
       "type": "string",
       "description": "Id of the field it labels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "LabelHTMLAttributes<HTMLLabelElement>",
+      "description": "Everything else goes to the <label> \u2014 id, aria-*, data-*."
     }
   ],
   "accessibility": [
@@ -38,7 +61,9 @@
   "childrenLabel": "Work email",
   "presets": {
     "required": {
-      "required": true
+      "required": true,
+      "size": "md",
+      "tone": "danger"
     }
   }
 }

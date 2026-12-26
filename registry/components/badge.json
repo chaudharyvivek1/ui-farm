@@ -3,8 +3,8 @@
   "name": "Badge",
   "category": "Foundation",
   "status": "existing",
-  "summary": "Small status label with seven tones and an optional dot.",
-  "overview": "Use a badge for state that belongs to an item \u2014 plan, status, category, count. It is not a button and should never be the only way to see important information.",
+  "summary": "Small status label with seven variants, a tone override and an optional dot.",
+  "overview": "Use a badge for state that belongs to an item \u2014 plan, status, category, count. It is not a button and should never be the only way to see important information. Size, corner rounding and tone travel in CSS variables, so one class string covers every combination; a `tone` replaces the colour family the variant implies.",
   "whenToUse": [
     "Status next to a heading: \"Active\", \"Draft\", \"Paid\".",
     "Category or plan labels on cards and table rows."
@@ -21,10 +21,38 @@
       "description": "Tone of the badge."
     },
     {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Control height and text size."
+    },
+    {
+      "name": "radius",
+      "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | number",
+      "defaultValue": "'full'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+      "description": "Colour family; overrides the one the variant implies."
+    },
+    {
       "name": "dot",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Adds a leading status dot in the current colour."
+      "description": "Renders a small dot before the label, in the current colour."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLSpanElement>",
+      "description": "Everything else goes to the root <span> \u2014 id, aria-*, data-*."
     }
   ],
   "accessibility": [
@@ -35,10 +63,14 @@
   "presets": {
     "success": {
       "variant": "success",
+      "size": "md",
+      "radius": "full",
       "dot": true
     },
     "outline": {
       "variant": "outline",
+      "size": "md",
+      "radius": "full",
       "dot": false
     }
   }

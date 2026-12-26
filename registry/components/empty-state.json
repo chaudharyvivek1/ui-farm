@@ -1,0 +1,111 @@
+{
+  "slug": "empty-state",
+  "name": "Empty State",
+  "category": "Feedback",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Centred icon, title, one line of help and a primary action for zero-data screens.",
+  "overview": "The screen every product shows on day one and most teams write last. One component, four props, used in tables, lists, search results and inboxes. It also covers the error and no-permission cases, which are the same layout with `tone=\"danger\"` and a different action.",
+  "whenToUse": [
+    "A list, table or search with zero results.",
+    "A feature the user has not set up yet.",
+    "A failed request that the user can retry."
+  ],
+  "client": false,
+  "angularFile": "empty-state.component.ts",
+  "exports": [
+    "EmptyState"
+  ],
+  "props": [
+    {
+      "name": "icon",
+      "type": "React.ReactNode",
+      "description": "Icon or illustration. 48 to 64 px at the default size."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "'Nothing here yet'",
+      "description": "Main line."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Two lines of help at most."
+    },
+    {
+      "name": "action",
+      "type": "React.ReactNode",
+      "description": "Primary action, usually a Button."
+    },
+    {
+      "name": "secondaryAction",
+      "type": "React.ReactNode",
+      "description": "Quiet secondary action."
+    },
+    {
+      "name": "tone",
+      "type": "'neutral' | 'danger'",
+      "defaultValue": "'neutral'",
+      "description": "Error variants use danger."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Padding and icon size."
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Dashed border around the block."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding of the dashed border: a token name or a number of pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The icon slot is aria-hidden, so the title and the description are the only things read out.",
+    "Pass real <Button> elements as `action` and `secondaryAction`, so focus, Enter and Space work.",
+    "The block is not a live region — announce a result change elsewhere, or the message will be missed by screen-reader users.",
+    "Nothing is conveyed by colour alone: the danger tone changes the icon colour and the copy carries the meaning."
+  ],
+  "notes": [
+    "Not a loading state — use Skeleton so the layout is preserved.",
+    "When the data is merely filtered out, say \"No matches for X\" and offer to clear the filter.",
+    "`size` drives both the padding and the icon box: 8, 12 or 16.",
+    "A server component: it has no state and ships no JavaScript."
+  ],
+  "presets": {
+    "empty": {
+      "tone": "neutral",
+      "size": "md",
+      "bordered": true
+    },
+    "search": {
+      "tone": "neutral",
+      "size": "sm",
+      "bordered": false
+    },
+    "error": {
+      "tone": "danger",
+      "size": "md",
+      "bordered": true
+    }
+  }
+}

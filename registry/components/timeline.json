@@ -1,0 +1,86 @@
+{
+  "slug": "timeline",
+  "name": "Timeline",
+  "category": "Navigation",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Vertical event feed with tone-coded markers, times, descriptions and an optional icon.",
+  "overview": "Activity feeds, audit logs, order history. A timeline is an ordered list where the marker carries meaning: created, updated, failed. Items come as data, each with an optional tone and icon, and the connector is drawn with a border so it never breaks across a page split.",
+  "whenToUse": [
+    "Activity and audit feeds.",
+    "Order and delivery tracking.",
+    "Release notes and changelogs."
+  ],
+  "client": false,
+  "angularFile": "timeline.component.ts",
+  "exports": [
+    "Timeline"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "TimelineItem[]",
+      "defaultValue": "[]",
+      "description": "Events, newest first."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "defaultValue": "'md'",
+      "description": "Spacing and text size."
+    },
+    {
+      "name": "line",
+      "type": "'solid' | 'dashed' | 'none'",
+      "defaultValue": "'solid'",
+      "description": "Connector style."
+    },
+    {
+      "name": "align",
+      "type": "'left' | 'right'",
+      "defaultValue": "'left'",
+      "description": "Which side the markers sit on."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLOListElement>",
+      "description": "Everything else goes to the <ol> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "An <ol> of events, so the order and the count are announced.",
+    "Markers, connectors and icons are aria-hidden; the title, time and description carry the meaning.",
+    "Each time is a <time> element: `time` is the human-readable label and `dateTime` the machine-readable value.",
+    "The tone changes the marker colour only — the title and description still say what happened."
+  ],
+  "notes": [
+    "Newest first: sort the items before passing them in.",
+    "An empty `items` list renders \"No activity to show yet.\"",
+    "An item with an `icon` gets a larger marker; the icon is rendered aria-hidden.",
+    "A server component: the whole feed ships as HTML with no JavaScript."
+  ],
+  "dataShape": "export type TimelineItem = {\n  id: string;\n  title: string;\n  time?: string;      // human-readable, e.g. \"12 Dec 2026, 4:20 pm\"\n  dateTime?: string;  // machine-readable, e.g. 2026-12-12T16:20\n  description?: string;\n  tone?: 'default' | 'primary' | 'success' | 'warning' | 'danger';\n  icon?: React.ReactNode;\n};",
+  "presets": {
+    "default": {
+      "size": "md",
+      "line": "solid",
+      "align": "left"
+    },
+    "compact": {
+      "size": "sm",
+      "line": "dashed",
+      "align": "left"
+    },
+    "right-aligned": {
+      "size": "md",
+      "line": "solid",
+      "align": "right"
+    }
+  }
+}

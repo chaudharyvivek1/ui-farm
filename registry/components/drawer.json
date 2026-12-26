@@ -1,0 +1,135 @@
+{
+  "slug": "drawer",
+  "name": "Drawer",
+  "category": "Feedback",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Slide-in panel from any edge, with sizes, a sticky header and a footer slot.",
+  "overview": "A drawer is the mobile form of a sidebar and the desktop home of filters and detail panels. It uses the native <dialog> element for the top layer, the focus trap and Escape, then paints a slide transition from the chosen side. Side, size, padding and the footer are props; the body is the only scroll container, so the header and the actions stay where they are.",
+  "whenToUse": [
+    "Mobile navigation.",
+    "Filters and detail panels that sit beside a list.",
+    "Multi-step forms that should not lose the page behind them."
+  ],
+  "client": true,
+  "angularFile": "drawer.component.ts",
+  "exports": [
+    "Drawer"
+  ],
+  "childrenLabel": "Filters",
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called when the drawer closes: Escape, backdrop or the close button."
+    },
+    {
+      "name": "side",
+      "type": "'left' | 'right' | 'top' | 'bottom'",
+      "defaultValue": "'right'",
+      "description": "Edge the panel enters from."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg' | 'full'",
+      "defaultValue": "'md'",
+      "description": "320, 420, 560 px, or full width."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Header text, also the accessible name."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Line under the title."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "description": "Body content."
+    },
+    {
+      "name": "footer",
+      "type": "React.ReactNode",
+      "description": "Sticky footer actions."
+    },
+    {
+      "name": "closeOnBackdrop",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Clicking the backdrop closes the drawer."
+    },
+    {
+      "name": "showClose",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Close button in the header."
+    },
+    {
+      "name": "padding",
+      "type": "Padding | number",
+      "defaultValue": "'md'",
+      "description": "Body padding: a token name or a number of pixels."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'none'",
+      "description": "Corner rounding of the panel: a token name or a number of pixels."
+    },
+    {
+      "name": "elevation",
+      "type": "Elevation",
+      "defaultValue": "'lg'",
+      "description": "Shadow depth."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "DialogHTMLAttributes<HTMLDialogElement>",
+      "description": "Everything else goes to the <dialog> — data-*, aria-*. `open` and `title` are omitted because they are taken."
+    }
+  ],
+  "accessibility": [
+    "The panel is a native <dialog> opened with showModal(), so it sits in the top layer, traps focus and closes on Escape.",
+    "The title is the accessible name through aria-labelledby, or aria-label when there is no title.",
+    "The close button is labelled \"Close\", and the header icon is aria-hidden.",
+    "A backdrop click closes the drawer only while `closeOnBackdrop` is true."
+  ],
+  "notes": [
+    "`radius` defaults to 'none' because a drawer sits flush with the edge; set it if the panel floats.",
+    "The slide is one keyframe pair driven by custom properties, so the class string never changes with the side.",
+    "`size` maps to 20rem, 26.25rem, 35rem or full width, and the body is the only scroll container.",
+    "For a short confirmation use a Dialog, which is centred and smaller."
+  ],
+  "presets": {
+    "right": {
+      "side": "right",
+      "size": "md",
+      "padding": "md",
+      "showClose": true
+    },
+    "filters": {
+      "side": "left",
+      "size": "sm",
+      "closeOnBackdrop": true
+    },
+    "sheet": {
+      "side": "bottom",
+      "size": "full",
+      "showClose": true
+    }
+  }
+}

@@ -3,8 +3,8 @@
   "name": "Avatar",
   "category": "Foundation",
   "status": "existing",
-  "summary": "Image with an initials fallback and an optional status dot.",
-  "overview": "Falls back to initials when no image is set or the image fails to load, so a broken URL never leaves a hole in the layout. Sizes are fixed so rows of avatars stay aligned.",
+  "summary": "Image with an initials fallback, an optional status dot and three sizes.",
+  "overview": "Falls back to initials when no image is set or the image fails to load, so a broken URL never leaves a hole in the layout. Box size, text size and the status dot move together through the size prop, and the fallback colour comes from a tone token (or `fallbackTone`). A new `src` gets a fresh chance to load.",
   "whenToUse": [
     "Account menus, comments, assignee columns, team lists.",
     "Anything where a person is identified repeatedly."
@@ -21,36 +21,62 @@
       "description": "Image URL. Falls back to initials when empty or on error."
     },
     {
-      "name": "name",
-      "type": "string",
-      "description": "Full name; the first two words become the initials."
-    },
-    {
       "name": "alt",
       "type": "string",
       "description": "Alt text. Defaults to the name."
     },
     {
+      "name": "name",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Used for the initials fallback when the image is missing or fails."
+    },
+    {
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "defaultValue": "'md'",
-      "description": "32px, 40px or 56px."
+      "description": "Control height and text size: 32, 40 or 56 px."
     },
     {
       "name": "tone",
-      "type": "'primary' | 'accent' | 'muted'",
-      "defaultValue": "'primary'",
-      "description": "Background tone of the initials fallback."
+      "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+      "description": "Colour of the initials fallback. Defaults to 'primary'."
+    },
+    {
+      "name": "fallbackTone",
+      "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+      "description": "Explicit fallback colour; wins over `tone`."
     },
     {
       "name": "status",
       "type": "'online' | 'away' | 'offline'",
-      "description": "Adds a status dot with a surface ring."
+      "description": "Shows a status ring around the avatar."
+    },
+    {
+      "name": "fallback",
+      "type": "React.ReactNode",
+      "description": "Replaces the initials when the image is missing or fails."
+    },
+    {
+      "name": "onImageError",
+      "type": "() => void",
+      "description": "Called once when the image fails to load, before the fallback shows."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLSpanElement>",
+      "description": "Everything else goes to the root <span> \u2014 id, aria-*, data-*."
     }
   ],
   "accessibility": [
     "The image gets an alt attribute from `alt` or `name`.",
     "The initials are hidden from screen readers when a name is provided, so the name is not read twice.",
-    "The status dot carries an aria-label — do not use it as the only status indicator."
+    "The status dot carries an aria-label \u2014 do not use it as the only status indicator."
   ]
 }

@@ -1,0 +1,111 @@
+{
+  "slug": "stepper",
+  "name": "Stepper",
+  "category": "Navigation",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Numbered progress through a multi-step flow, horizontal or vertical, with per-step statuses.",
+  "overview": "Checkout, onboarding, wizards. The stepper shows where the user is, what is done and what is left. Steps come as data with an optional status, so the component renders any flow without knowing the domain. It is display-only: the buttons that move between steps live in your page, and completed steps become buttons only when `clickable` is set.",
+  "whenToUse": [
+    "A linear flow of three to six steps.",
+    "When the user needs to know how much is left.",
+    "Checkout, KYC or onboarding progress."
+  ],
+  "client": true,
+  "angularFile": "stepper.component.ts",
+  "exports": [
+    "Stepper"
+  ],
+  "props": [
+    {
+      "name": "steps",
+      "type": "Step[]",
+      "defaultValue": "[]",
+      "description": "The flow."
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Zero-based index of the active step."
+    },
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "defaultValue": "'horizontal'",
+      "description": "Layout direction."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Marker size: 24, 32 or 40 px."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'accent'",
+      "defaultValue": "'primary'",
+      "description": "Colour of the current step."
+    },
+    {
+      "name": "showDescriptions",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Renders the description under each label."
+    },
+    {
+      "name": "clickable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Completed steps become buttons."
+    },
+    {
+      "name": "onStepClick",
+      "type": "(index: number) => void",
+      "description": "Called when a completed step is clicked."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLOListElement>",
+      "description": "Everything else goes to the <ol> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "An <ol> of steps, so the order and the step count are announced; the current step carries aria-current=\"step\".",
+    "The marker (number, tick or exclamation) is aria-hidden; the label and description carry the meaning.",
+    "When `clickable` is set, a step's marker is a real button labelled \"Step 2 of 4: Payment\".",
+    "An error step shows an exclamation mark as well as its label, so the status is never colour alone."
+  ],
+  "notes": [
+    "An empty `steps` list renders \"No steps in this flow yet.\"",
+    "`current` is zero-based; a step's own `status` wins over its index.",
+    "A disabled step cannot be clicked, even when it is complete.",
+    "Display-only: the Next and Back buttons belong to your page."
+  ],
+  "dataShape": "export type Step = {\n  id: string;\n  label: string;\n  description?: string;\n  status?: 'complete' | 'current' | 'upcoming' | 'error';\n  disabled?: boolean; // a disabled step cannot be clicked, even when complete\n};",
+  "presets": {
+    "checkout": {
+      "orientation": "horizontal",
+      "size": "md",
+      "showDescriptions": false,
+      "clickable": false
+    },
+    "wizard": {
+      "orientation": "vertical",
+      "size": "md",
+      "showDescriptions": true,
+      "clickable": true
+    },
+    "compact": {
+      "orientation": "horizontal",
+      "size": "sm",
+      "showDescriptions": false
+    }
+  }
+}

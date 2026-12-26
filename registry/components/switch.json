@@ -3,8 +3,8 @@
   "name": "Switch",
   "category": "Forms",
   "status": "existing",
-  "summary": "On/off toggle that applies immediately, with label and description.",
-  "overview": "Use a switch for settings that take effect as soon as they are flipped. If the change needs a Save button, use a checkbox instead — the control should match the behaviour.",
+  "summary": "On/off toggle that applies immediately, with label, description, tone and a loading state.",
+  "overview": "Use a switch for settings that take effect as soon as they are flipped. If the change needs a Save button, use a checkbox instead \u2014 the control should match the behaviour. Track height, knob size and travel move together through the size prop, and `tone` picks the colour the track turns on.",
   "whenToUse": [
     "Preferences: notifications, dark mode, auto-renew.",
     "Admin toggles where the change is applied instantly."
@@ -12,7 +12,8 @@
   "client": true,
   "angularFile": "switch.component.ts",
   "exports": [
-    "Switch"
+    "Switch",
+    "SwitchTone"
   ],
   "props": [
     {
@@ -34,7 +35,7 @@
     {
       "name": "label",
       "type": "string",
-      "description": "Visible label next to the control."
+      "description": "Visible text next to the control; also becomes its accessible name."
     },
     {
       "name": "description",
@@ -43,14 +44,44 @@
     },
     {
       "name": "size",
-      "type": "'sm' | 'md'",
+      "type": "'sm' | 'md' | 'lg'",
       "defaultValue": "'md'",
-      "description": "Track and knob size."
+      "description": "Track size."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'danger'",
+      "defaultValue": "'primary'",
+      "description": "Colour family of the track when it is on."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows a spinner in the knob and blocks the toggle."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Blocks the toggle and dims the control."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'size'>",
+      "description": "Everything else goes to the <button> \u2014 id, name, aria-*."
     }
   ],
   "accessibility": [
     "role=\"switch\" with aria-checked, so screen readers announce on/off rather than pressed.",
     "Reachable and operable with Space and Enter; the focus ring is visible.",
-    "The label is rendered outside the button — pass aria-label if you use the control without a visible label."
+    "The visible label is tied to the button with aria-labelledby; pass aria-label when there is no label.",
+    "aria-busy is set while loading and the knob spinner is aria-hidden."
   ]
 }

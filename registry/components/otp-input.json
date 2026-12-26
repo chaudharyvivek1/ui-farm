@@ -1,0 +1,146 @@
+{
+  "slug": "otp-input",
+  "name": "OTP Input",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "One-time code field with one box per character, paste, auto-advance and backspace.",
+  "overview": "A code field is a small state machine: type a digit and advance, backspace and retreat, paste six digits and fill every box, fire `onComplete` when the last box is filled. Each box is its own input with a label, the group is named once, and `name` is forwarded so the code submits with a form. `type` decides whether letters are accepted, and `separatorAfter` can drop a dash in the middle of a long code.",
+  "whenToUse": [
+    "Two-factor codes, phone or email verification.",
+    "Short numeric codes, four to eight digits.",
+    "OTP confirmation after a UPI or card payment."
+  ],
+  "client": true,
+  "angularFile": "otp-input.component.ts",
+  "exports": [
+    "OtpInput"
+  ],
+  "props": [
+    {
+      "name": "length",
+      "type": "number",
+      "defaultValue": "6",
+      "description": "Number of digits."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Uncontrolled starting value."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Fires on every change."
+    },
+    {
+      "name": "onComplete",
+      "type": "(value: string) => void",
+      "description": "Fires once the last box is filled."
+    },
+    {
+      "name": "type",
+      "type": "'numeric' | 'alphanumeric'",
+      "defaultValue": "'numeric'",
+      "description": "Accepted characters."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Box size: 36, 44 or 52 px."
+    },
+    {
+      "name": "mask",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Renders dots instead of digits."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error styling and aria-invalid."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables every box."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Focuses the first box on mount."
+    },
+    {
+      "name": "separatorAfter",
+      "type": "number",
+      "description": "Puts a dash after this many boxes, e.g. 3 for 123-456."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'One-time code'",
+      "description": "Accessible name for the group of boxes."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Forwarded to the boxes so the code submits with a form."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'md'",
+      "description": "Corner rounding of the boxes: a token name or pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The boxes sit in a role=\"group\" named by `label`; each box is labelled \"Character 3 of 6\", so the position is announced.",
+    "Paste fills the boxes from the clipboard, and arrow keys and Backspace move between them.",
+    "`invalid` sets aria-invalid on the boxes.",
+    "`mask` switches the boxes to password inputs, so the digits are not read out."
+  ],
+  "notes": [
+    "`separatorAfter` only draws a dash; the value is still one string of `length` characters.",
+    "`autoFocus` focuses the first box on mount — turn it off when the code field is not the first thing on the page.",
+    "Not for codes with symbols: use Input with inputMode; not for passwords: use PasswordInput."
+  ],
+  "presets": {
+    "six-digits": {
+      "length": 6,
+      "type": "numeric",
+      "size": "md",
+      "autoFocus": true
+    },
+    "four-digits": {
+      "length": 4,
+      "type": "numeric",
+      "size": "sm"
+    },
+    "grouped": {
+      "length": 6,
+      "separatorAfter": 3,
+      "size": "lg"
+    }
+  }
+}

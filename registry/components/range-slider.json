@@ -1,0 +1,150 @@
+{
+  "slug": "range-slider",
+  "name": "Range Slider",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Two-handle range input for a minimum and maximum, with a live span and a min-gap rule.",
+  "overview": "Two thumbs, one rail: a price filter, a size band, a time window. Built from two native range inputs stacked, with only the thumbs taking pointer events and the shared track painted between them. `minGap` stops the handles crossing, which is the bug every hand-rolled version has, and `showValues` prints both ends above the rail.",
+  "whenToUse": [
+    "Filtering by a numeric window, such as a price or size band.",
+    "Settings with a lower and an upper bound.",
+    "A window where both ends matter and the user drags to find it."
+  ],
+  "client": true,
+  "angularFile": "range-slider.component.ts",
+  "exports": [
+    "RangeSlider"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "RangeValue",
+      "description": "Controlled pair, low and high."
+    },
+    {
+      "name": "defaultValue",
+      "type": "RangeValue",
+      "defaultValue": "[0, 100]",
+      "description": "Uncontrolled starting pair."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: RangeValue) => void",
+      "description": "Fires with the pair on every change."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Lower bound of the rail."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "defaultValue": "100",
+      "description": "Upper bound of the rail."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Increment per key or drag step."
+    },
+    {
+      "name": "minGap",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Smallest allowed distance between the handles."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Track height: 4, 6 or 10 px."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'accent'",
+      "defaultValue": "'primary'",
+      "description": "Filled span colour."
+    },
+    {
+      "name": "showValues",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Prints both values above the rail."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "description": "Formats the printed values and the aria-valuetext."
+    },
+    {
+      "name": "marks",
+      "type": "RangeSliderMark[]",
+      "description": "Shared tick marks under the rail."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Range'",
+      "description": "Accessible name; the handles are named \"<label> minimum\" / \"maximum\"."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Forwarded to the range inputs so the pair submits with a form."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'full'",
+      "description": "Corner rounding of the rail and the thumbs: a token name or pixels."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables both handles."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "Each handle is its own native range input, labelled \"<label> minimum\" and \"<label> maximum\", so the two thumbs are distinguishable.",
+    "aria-valuetext carries the formatted value, and the printed values above the rail are plain text beside it.",
+    "The painted rail, the span and the marks are aria-hidden.",
+    "Keyboard stepping, Home/End and touch dragging come from the native inputs; the low handle can never pass the high one."
+  ],
+  "notes": [
+    "Two inputs are rendered: with `name` set they submit as `<name>-low` and `<name>-high`.",
+    "`minGap` is enforced on both handles, so the pair can never invert.",
+    "Not for two independent numbers — use two NumberInputs; not for bounds in different units."
+  ],
+  "dataShape": "export type RangeSliderMark = {\n  value: number;\n  label?: string;\n};\nexport type RangeValue = [number, number];",
+  "presets": {
+    "price-filter": {
+      "min": 0,
+      "max": 20000,
+      "step": 500,
+      "minGap": 500,
+      "tone": "primary",
+      "showValues": true
+    },
+    "compact": {
+      "size": "sm",
+      "showValues": false,
+      "tone": "accent"
+    }
+  }
+}

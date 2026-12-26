@@ -1,0 +1,151 @@
+{
+  "slug": "tag-input",
+  "name": "Tag Input",
+  "category": "Forms",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Chips inside a text field: type, press Enter or comma, backspace to remove, suggestions optional.",
+  "overview": "For keywords, labels and recipients — any free-form list. The component owns the chip list, the dedupe rule, the `max` and `maxLength` caps and the backspace rule that removes the last chip only when the input is empty. Suggestions are filtered as you type and shown under the field; text left in the input is added on blur.",
+  "whenToUse": [
+    "Free-form lists the user invents: labels, keywords, emails.",
+    "When the list is short enough to see.",
+    "Tags, cost centres or email recipients on a record."
+  ],
+  "client": true,
+  "angularFile": "tag-input.component.ts",
+  "exports": [
+    "TagInput"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string[]",
+      "description": "Controlled list."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "defaultValue": "[]",
+      "description": "Uncontrolled starting list."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(tags: string[]) => void",
+      "description": "Fires on add and remove."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "'Add a tag...'",
+      "description": "Input placeholder."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": "Cap on the number of tags."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "description": "Cap on a single tag's length."
+    },
+    {
+      "name": "suggestions",
+      "type": "string[]",
+      "description": "Shown while typing, filtered by the query."
+    },
+    {
+      "name": "allowDuplicates",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Permit the same tag twice."
+    },
+    {
+      "name": "delimiters",
+      "type": "string[]",
+      "defaultValue": "[',', 'Enter']",
+      "description": "Keys or characters that add a tag. 'Enter' always works."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Field label."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Helper line under the field."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Field height: 2rem, 2.5rem or 3rem."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error styling and aria-invalid."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables the field."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Forwarded to the text input so the tags submit with a form."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'md'",
+      "description": "Corner rounding of the field and the tags: a token name or pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The input is labelled by the field label when there is one, and falls back to aria-label=\"Add a tag\".",
+    "Each chip's remove button is labelled with the tag it removes.",
+    "Suggestions render as a role=\"listbox\" of role=\"option\" rows, tied to the input with aria-controls.",
+    "A role=\"status\" line reports the caps and duplicate rejections, so a limit is announced rather than silently dropped."
+  ],
+  "notes": [
+    "Both `value` and `suggestions` are plain string arrays.",
+    "Duplicates are dropped unless `allowDuplicates` is set; `max` and `maxLength` reject with a status message.",
+    "Backspace removes the last chip only when the input is empty; text left in the input is committed on blur."
+  ],
+  "dataShape": "string[] // the tag list and the suggestion list are both plain strings",
+  "presets": {
+    "default": {
+      "size": "md",
+      "allowDuplicates": false
+    },
+    "capped": {
+      "size": "md",
+      "max": 5,
+      "maxLength": 20
+    },
+    "with-suggestions": {
+      "size": "md",
+      "suggestions": [
+        "GST",
+        "TDS",
+        "MSME"
+      ]
+    }
+  }
+}

@@ -28,6 +28,8 @@ export class TextareaComponent implements ControlValueAccessor {
   readonly placeholder = input('');
   readonly rows = input(4);
   readonly invalid = input(false);
+  /** Extra utility classes appended last, so they win. */
+  readonly extraClass = input('');
 
   readonly value = signal('');
   readonly isDisabled = signal(false);
@@ -41,7 +43,10 @@ export class TextareaComponent implements ControlValueAccessor {
       this.invalid()
         ? 'border-[var(--danger)]/60 focus:border-[var(--danger)] focus:ring-[var(--danger)]/30'
         : 'border-[var(--border)] focus:border-[var(--primary)] focus:ring-[var(--primary)]/30',
-    ].join(' '),
+      this.extraClass(),
+    ]
+      .filter(Boolean)
+      .join(' '),
   );
 
   onInput(event: Event): void {

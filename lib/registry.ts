@@ -139,8 +139,8 @@ export const components: ComponentMeta[] = [
     "name": "Badge",
     "category": "Foundation",
     "status": "existing",
-    "summary": "Small status label with seven tones and an optional dot.",
-    "overview": "Use a badge for state that belongs to an item — plan, status, category, count. It is not a button and should never be the only way to see important information.",
+    "summary": "Small status label with seven variants, a tone override and an optional dot.",
+    "overview": "Use a badge for state that belongs to an item — plan, status, category, count. It is not a button and should never be the only way to see important information. Size, corner rounding and tone travel in CSS variables, so one class string covers every combination; a `tone` replaces the colour family the variant implies.",
     "whenToUse": [
       "Status next to a heading: \"Active\", \"Draft\", \"Paid\".",
       "Category or plan labels on cards and table rows."
@@ -157,10 +157,38 @@ export const components: ComponentMeta[] = [
         "description": "Tone of the badge."
       },
       {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Control height and text size."
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | number",
+        "defaultValue": "'full'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "tone",
+        "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+        "description": "Colour family; overrides the one the variant implies."
+      },
+      {
         "name": "dot",
         "type": "boolean",
         "defaultValue": "false",
-        "description": "Adds a leading status dot in the current colour."
+        "description": "Renders a small dot before the label, in the current colour."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLSpanElement>",
+        "description": "Everything else goes to the root <span> — id, aria-*, data-*."
       }
     ],
     "accessibility": [
@@ -171,10 +199,14 @@ export const components: ComponentMeta[] = [
     "presets": {
       "success": {
         "variant": "success",
+        "size": "md",
+        "radius": "full",
         "dot": true
       },
       "outline": {
         "variant": "outline",
+        "size": "md",
+        "radius": "full",
         "dot": false
       }
     }
@@ -236,8 +268,8 @@ export const components: ComponentMeta[] = [
     "name": "Avatar",
     "category": "Foundation",
     "status": "existing",
-    "summary": "Image with an initials fallback and an optional status dot.",
-    "overview": "Falls back to initials when no image is set or the image fails to load, so a broken URL never leaves a hole in the layout. Sizes are fixed so rows of avatars stay aligned.",
+    "summary": "Image with an initials fallback, an optional status dot and three sizes.",
+    "overview": "Falls back to initials when no image is set or the image fails to load, so a broken URL never leaves a hole in the layout. Box size, text size and the status dot move together through the size prop, and the fallback colour comes from a tone token (or `fallbackTone`). A new `src` gets a fresh chance to load.",
     "whenToUse": [
       "Account menus, comments, assignee columns, team lists.",
       "Anything where a person is identified repeatedly."
@@ -254,31 +286,57 @@ export const components: ComponentMeta[] = [
         "description": "Image URL. Falls back to initials when empty or on error."
       },
       {
-        "name": "name",
-        "type": "string",
-        "description": "Full name; the first two words become the initials."
-      },
-      {
         "name": "alt",
         "type": "string",
         "description": "Alt text. Defaults to the name."
       },
       {
+        "name": "name",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Used for the initials fallback when the image is missing or fails."
+      },
+      {
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "defaultValue": "'md'",
-        "description": "32px, 40px or 56px."
+        "description": "Control height and text size: 32, 40 or 56 px."
       },
       {
         "name": "tone",
-        "type": "'primary' | 'accent' | 'muted'",
-        "defaultValue": "'primary'",
-        "description": "Background tone of the initials fallback."
+        "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+        "description": "Colour of the initials fallback. Defaults to 'primary'."
+      },
+      {
+        "name": "fallbackTone",
+        "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+        "description": "Explicit fallback colour; wins over `tone`."
       },
       {
         "name": "status",
         "type": "'online' | 'away' | 'offline'",
-        "description": "Adds a status dot with a surface ring."
+        "description": "Shows a status ring around the avatar."
+      },
+      {
+        "name": "fallback",
+        "type": "React.ReactNode",
+        "description": "Replaces the initials when the image is missing or fails."
+      },
+      {
+        "name": "onImageError",
+        "type": "() => void",
+        "description": "Called once when the image fails to load, before the fallback shows."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLSpanElement>",
+        "description": "Everything else goes to the root <span> — id, aria-*, data-*."
       }
     ],
     "accessibility": [
@@ -292,15 +350,16 @@ export const components: ComponentMeta[] = [
     "name": "Separator",
     "category": "Foundation",
     "status": "existing",
-    "summary": "Horizontal or vertical rule, optionally with a centred label.",
-    "overview": "A hairline in the border colour. The labelled form is for splitting two groups of actions or two sign-in options (\"or\").",
+    "summary": "Horizontal or vertical rule with adjustable spacing and an optional label.",
+    "overview": "A hairline in the border colour. The labelled form is for splitting two groups of actions or two sign-in options (\"or\"), and `labelAlign` decides whether the text sits in the centre or at one end. `spacing` sets the gap around the rule through the `--sep-gap` CSS variable.",
     "whenToUse": [
       "Between groups of fields in a long form.",
       "Between \"continue with email\" and OAuth buttons."
     ],
     "angularFile": "separator.component.ts",
     "exports": [
-      "Separator"
+      "Separator",
+      "SeparatorLabelAlign"
     ],
     "props": [
       {
@@ -312,11 +371,35 @@ export const components: ComponentMeta[] = [
       {
         "name": "label",
         "type": "string",
-        "description": "Centred label; only used for horizontal separators."
+        "description": "Optional label, e.g. \"or\". Only used for horizontal separators."
+      },
+      {
+        "name": "spacing",
+        "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | number",
+        "defaultValue": "'none'",
+        "description": "Space around the rule: a token name or a number of pixels."
+      },
+      {
+        "name": "labelAlign",
+        "type": "'start' | 'center' | 'end'",
+        "defaultValue": "'center'",
+        "description": "Where the label sits when the rule is horizontal."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — id, aria-*, data-*."
       }
     ],
     "accessibility": [
-      "Renders role=\"separator\" with the matching aria-orientation."
+      "Renders role=\"separator\" with the matching aria-orientation.",
+      "The rule is decorative to a screen reader when a label is present; the label text carries the meaning."
     ]
   },
   {
@@ -1138,21 +1221,27 @@ export const components: ComponentMeta[] = [
     ],
     "props": [
       {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Error border and ring; sets aria-invalid."
+      },
+      {
         "name": "rows",
         "type": "number",
         "defaultValue": "4",
         "description": "Initial visible height."
       },
       {
-        "name": "invalid",
-        "type": "boolean",
-        "defaultValue": "false",
-        "description": "Error border and ring."
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
       },
       {
         "name": "...props",
-        "type": "TextareaHTMLAttributes",
-        "description": "Passed to the textarea."
+        "type": "TextareaHTMLAttributes<HTMLTextAreaElement>",
+        "description": "Passed to the <textarea> — placeholder, value, onChange, name."
       }
     ],
     "accessibility": [
@@ -1165,8 +1254,8 @@ export const components: ComponentMeta[] = [
     "name": "Select",
     "category": "Forms",
     "status": "existing",
-    "summary": "Styled native select — mobile pickers and keyboard support included.",
-    "overview": "Deliberately a native <select>. It submits with forms, opens the OS picker on mobile and needs no focus trap. For filtering with search, use a command palette pattern instead.",
+    "summary": "Styled native select with three sizes — mobile pickers and keyboard support included.",
+    "overview": "Deliberately a native <select>. It submits with forms, opens the OS picker on mobile and needs no focus trap. Padding, text size and the chevron offset move together through the size prop and the `--select-*` CSS variables. For filtering with search, use a command palette pattern instead.",
     "whenToUse": [
       "Five or more mutually exclusive options.",
       "Country, plan, category, sort order."
@@ -1179,22 +1268,47 @@ export const components: ComponentMeta[] = [
       {
         "name": "options",
         "type": "SelectOption[]",
+        "defaultValue": "[]",
         "description": "label / value / disabled objects."
-      },
-      {
-        "name": "placeholder",
-        "type": "string",
-        "description": "Rendered as an empty first option."
       },
       {
         "name": "invalid",
         "type": "boolean",
         "defaultValue": "false",
-        "description": "Error border and ring."
+        "description": "Error border and ring; sets aria-invalid."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "Text shown for an empty value, e.g. \"Choose a plan\"."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Control padding and text size."
+      },
+      {
+        "name": "radius",
+        "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | number",
+        "defaultValue": "'xl'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "placeholderDisabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables the placeholder row, so a value must be chosen."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
       },
       {
         "name": "...props",
-        "type": "SelectHTMLAttributes",
+        "type": "Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'>",
         "description": "value, onChange, name, required."
       }
     ],
@@ -1208,8 +1322,8 @@ export const components: ComponentMeta[] = [
     "name": "Switch",
     "category": "Forms",
     "status": "existing",
-    "summary": "On/off toggle that applies immediately, with label and description.",
-    "overview": "Use a switch for settings that take effect as soon as they are flipped. If the change needs a Save button, use a checkbox instead — the control should match the behaviour.",
+    "summary": "On/off toggle that applies immediately, with label, description, tone and a loading state.",
+    "overview": "Use a switch for settings that take effect as soon as they are flipped. If the change needs a Save button, use a checkbox instead — the control should match the behaviour. Track height, knob size and travel move together through the size prop, and `tone` picks the colour the track turns on.",
     "whenToUse": [
       "Preferences: notifications, dark mode, auto-renew.",
       "Admin toggles where the change is applied instantly."
@@ -1217,7 +1331,8 @@ export const components: ComponentMeta[] = [
     "client": true,
     "angularFile": "switch.component.ts",
     "exports": [
-      "Switch"
+      "Switch",
+      "SwitchTone"
     ],
     "props": [
       {
@@ -1239,7 +1354,7 @@ export const components: ComponentMeta[] = [
       {
         "name": "label",
         "type": "string",
-        "description": "Visible label next to the control."
+        "description": "Visible text next to the control; also becomes its accessible name."
       },
       {
         "name": "description",
@@ -1248,15 +1363,45 @@ export const components: ComponentMeta[] = [
       },
       {
         "name": "size",
-        "type": "'sm' | 'md'",
+        "type": "'sm' | 'md' | 'lg'",
         "defaultValue": "'md'",
-        "description": "Track and knob size."
+        "description": "Track size."
+      },
+      {
+        "name": "tone",
+        "type": "'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'danger'",
+        "defaultValue": "'primary'",
+        "description": "Colour family of the track when it is on."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows a spinner in the knob and blocks the toggle."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Blocks the toggle and dims the control."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'size'>",
+        "description": "Everything else goes to the <button> — id, name, aria-*."
       }
     ],
     "accessibility": [
       "role=\"switch\" with aria-checked, so screen readers announce on/off rather than pressed.",
       "Reachable and operable with Space and Enter; the focus ring is visible.",
-      "The label is rendered outside the button — pass aria-label if you use the control without a visible label."
+      "The visible label is tied to the button with aria-labelledby; pass aria-label when there is no label.",
+      "aria-busy is set while loading and the knob spinner is aria-hidden."
     ]
   },
   {
@@ -1264,8 +1409,8 @@ export const components: ComponentMeta[] = [
     "name": "Checkbox",
     "category": "Forms",
     "status": "existing",
-    "summary": "Custom-painted checkbox with label, description and indeterminate state.",
-    "overview": "A real <input type=\"checkbox\"> with `appearance-none` and a painted tick, so forms, labels and keyboard behaviour keep working while the look matches the theme. `indeterminate` is for \"select all\" headers.",
+    "summary": "Custom-painted checkbox with label, description, size, tone and indeterminate state.",
+    "overview": "A real <input type=\"checkbox\"> with `appearance-none` and a painted tick, so forms, labels and keyboard behaviour keep working while the look matches the theme. `indeterminate` is for \"select all\" headers; box and icon scale together with `size`, and `tone` colours the checked box.",
     "whenToUse": [
       "Multi-select lists and filters.",
       "Consent and \"remember me\" rows where nothing happens until submit."
@@ -1273,7 +1418,8 @@ export const components: ComponentMeta[] = [
     "client": true,
     "angularFile": "checkbox.component.ts",
     "exports": [
-      "Checkbox"
+      "Checkbox",
+      "CheckboxTone"
     ],
     "props": [
       {
@@ -1290,18 +1436,41 @@ export const components: ComponentMeta[] = [
         "name": "indeterminate",
         "type": "boolean",
         "defaultValue": "false",
-        "description": "Shows a dash instead of a tick."
+        "description": "Renders an indeterminate dash instead of a tick."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Box size."
+      },
+      {
+        "name": "tone",
+        "type": "'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'danger'",
+        "defaultValue": "'primary'",
+        "description": "Colour when checked or indeterminate."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Id for the input; generated with useId when omitted."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
       },
       {
         "name": "...props",
-        "type": "InputHTMLAttributes",
+        "type": "Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size'>",
         "description": "checked, defaultChecked, onChange, name, value."
       }
     ],
     "accessibility": [
       "Native checkbox semantics are preserved — no ARIA to get wrong.",
-      "The label is tied to the input with htmlFor/id generated by useId.",
-      "The tick SVG is aria-hidden; state is exposed by the input itself."
+      "The label is tied to the input with htmlFor/id, generated by useId when no id is given.",
+      "The tick and the dash are aria-hidden; state is exposed by the input itself."
     ]
   },
   {
@@ -1309,8 +1478,8 @@ export const components: ComponentMeta[] = [
     "name": "Label",
     "category": "Forms",
     "status": "existing",
-    "summary": "Form label with a required marker and an optional right-side hint.",
-    "overview": "A small component that keeps every field label consistent: same size, same weight, required asterisk in the danger colour, and a muted hint aligned to the right.",
+    "summary": "Form label with a required marker, a size scale, a tone and an optional right-side hint.",
+    "overview": "A small component that keeps every field label consistent: one text size, one weight, the required asterisk in a tone colour (danger by default) and a muted hint aligned to the right. Size and tone travel through the `--label-text` and `--label-tone` CSS variables.",
     "whenToUse": [
       "Every form field.",
       "Section labels inside long forms."
@@ -1324,17 +1493,40 @@ export const components: ComponentMeta[] = [
         "name": "required",
         "type": "boolean",
         "defaultValue": "false",
-        "description": "Appends a red asterisk."
+        "description": "Appends an asterisk for required fields."
       },
       {
         "name": "hint",
         "type": "string",
-        "description": "Muted text aligned to the right."
+        "description": "Muted hint shown to the right of the label."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Label text size."
+      },
+      {
+        "name": "tone",
+        "type": "'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'",
+        "defaultValue": "'danger'",
+        "description": "Colour of the required marker."
       },
       {
         "name": "htmlFor",
         "type": "string",
         "description": "Id of the field it labels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last so it wins."
+      },
+      {
+        "name": "...props",
+        "type": "LabelHTMLAttributes<HTMLLabelElement>",
+        "description": "Everything else goes to the <label> — id, aria-*, data-*."
       }
     ],
     "accessibility": [
@@ -1344,7 +1536,9 @@ export const components: ComponentMeta[] = [
     "childrenLabel": "Work email",
     "presets": {
       "required": {
-        "required": true
+        "required": true,
+        "size": "md",
+        "tone": "danger"
       }
     }
   },
@@ -1630,6 +1824,1315 @@ export const components: ComponentMeta[] = [
     ]
   },
   {
+    "slug": "slider",
+    "name": "Slider",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Single-value range input with a filled track, tick marks and a value bubble.",
+    "overview": "A styled wrapper around a native input[type=range], not a rebuilt drag surface. The native input already handles touch, keyboard, RTL and screen readers; the component only paints the filled track and the thumb on top. That choice removes about 200 lines of pointer maths and most of the accessibility bugs in slider implementations. Track height, thumb size, fill colour and rounding are driven by custom properties, so `size`, `tone` and `radius` need no extra classes.",
+    "whenToUse": [
+      "Approximate values where the exact number matters less: volume, opacity, zoom.",
+      "When the range is wide and the user benefits from dragging.",
+      "A numeric setting or filter with a visible lower and upper bound."
+    ],
+    "client": true,
+    "angularFile": "slider.component.ts",
+    "exports": [
+      "Slider"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Uncontrolled starting value."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "description": "Fires on every step while dragging."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Lower bound."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "defaultValue": "100",
+        "description": "Upper bound."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Increment per arrow key or drag step."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Track height: 4, 6 or 10 px."
+      },
+      {
+        "name": "tone",
+        "type": "'primary' | 'accent' | 'success'",
+        "defaultValue": "'primary'",
+        "description": "Filled track colour."
+      },
+      {
+        "name": "marks",
+        "type": "SliderMark[]",
+        "description": "Tick marks under the rail."
+      },
+      {
+        "name": "tooltip",
+        "type": "'none' | 'always' | 'drag'",
+        "defaultValue": "'none'",
+        "description": "Value bubble behaviour."
+      },
+      {
+        "name": "format",
+        "type": "(value: number) => string",
+        "description": "Formats the tooltip and the aria-valuetext."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "'Value'",
+        "description": "Accessible name when there is no visible label."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Forwarded to the native range input so the value submits with a form."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'full'",
+        "description": "Corner rounding of the rail and the thumb: a token name or pixels."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables the control."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The native input[type=range] is the control, so arrow keys, Home/End and touch dragging come from the browser.",
+      "The painted track, thumb, tooltip and marks are aria-hidden; the value is announced through aria-valuetext, which `format` also feeds.",
+      "`label` becomes the input's aria-label — pass the visible label text when there is no <label> beside it.",
+      "Focus-visible widens the thumb ring, so keyboard focus is visible on both themes."
+    ],
+    "notes": [
+      "Not for exact amounts — use NumberInput; for fewer than four discrete options use RadioGroup or a segmented control.",
+      "The value bubble is aria-hidden decoration; the number is already in aria-valuetext.",
+      "`marks` labels fall back to the raw value when `label` is omitted."
+    ],
+    "dataShape": "export type SliderMark = {\n  value: number;\n  label?: string; // falls back to the raw value\n}",
+    "presets": {
+      "default": {
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "size": "md",
+        "tone": "primary",
+        "tooltip": "none"
+      },
+      "marked": {
+        "min": 0,
+        "max": 10000,
+        "step": 500,
+        "tone": "accent",
+        "tooltip": "always",
+        "marks": [
+          {
+            "value": 0,
+            "label": "₹0"
+          },
+          {
+            "value": 5000,
+            "label": "₹5,000"
+          },
+          {
+            "value": 10000,
+            "label": "₹10,000"
+          }
+        ]
+      },
+      "compact": {
+        "size": "sm",
+        "tone": "primary",
+        "tooltip": "drag"
+      }
+    }
+  },
+  {
+    "slug": "range-slider",
+    "name": "Range Slider",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Two-handle range input for a minimum and maximum, with a live span and a min-gap rule.",
+    "overview": "Two thumbs, one rail: a price filter, a size band, a time window. Built from two native range inputs stacked, with only the thumbs taking pointer events and the shared track painted between them. `minGap` stops the handles crossing, which is the bug every hand-rolled version has, and `showValues` prints both ends above the rail.",
+    "whenToUse": [
+      "Filtering by a numeric window, such as a price or size band.",
+      "Settings with a lower and an upper bound.",
+      "A window where both ends matter and the user drags to find it."
+    ],
+    "client": true,
+    "angularFile": "range-slider.component.ts",
+    "exports": [
+      "RangeSlider"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "RangeValue",
+        "description": "Controlled pair, low and high."
+      },
+      {
+        "name": "defaultValue",
+        "type": "RangeValue",
+        "defaultValue": "[0, 100]",
+        "description": "Uncontrolled starting pair."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: RangeValue) => void",
+        "description": "Fires with the pair on every change."
+      },
+      {
+        "name": "min",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Lower bound of the rail."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "defaultValue": "100",
+        "description": "Upper bound of the rail."
+      },
+      {
+        "name": "step",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Increment per key or drag step."
+      },
+      {
+        "name": "minGap",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Smallest allowed distance between the handles."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Track height: 4, 6 or 10 px."
+      },
+      {
+        "name": "tone",
+        "type": "'primary' | 'accent'",
+        "defaultValue": "'primary'",
+        "description": "Filled span colour."
+      },
+      {
+        "name": "showValues",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Prints both values above the rail."
+      },
+      {
+        "name": "format",
+        "type": "(value: number) => string",
+        "description": "Formats the printed values and the aria-valuetext."
+      },
+      {
+        "name": "marks",
+        "type": "RangeSliderMark[]",
+        "description": "Shared tick marks under the rail."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "'Range'",
+        "description": "Accessible name; the handles are named \"<label> minimum\" / \"maximum\"."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Forwarded to the range inputs so the pair submits with a form."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'full'",
+        "description": "Corner rounding of the rail and the thumbs: a token name or pixels."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables both handles."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "Each handle is its own native range input, labelled \"<label> minimum\" and \"<label> maximum\", so the two thumbs are distinguishable.",
+      "aria-valuetext carries the formatted value, and the printed values above the rail are plain text beside it.",
+      "The painted rail, the span and the marks are aria-hidden.",
+      "Keyboard stepping, Home/End and touch dragging come from the native inputs; the low handle can never pass the high one."
+    ],
+    "notes": [
+      "Two inputs are rendered: with `name` set they submit as `<name>-low` and `<name>-high`.",
+      "`minGap` is enforced on both handles, so the pair can never invert.",
+      "Not for two independent numbers — use two NumberInputs; not for bounds in different units."
+    ],
+    "dataShape": "export type RangeSliderMark = {\n  value: number;\n  label?: string;\n};\nexport type RangeValue = [number, number];",
+    "presets": {
+      "price-filter": {
+        "min": 0,
+        "max": 20000,
+        "step": 500,
+        "minGap": 500,
+        "tone": "primary",
+        "showValues": true
+      },
+      "compact": {
+        "size": "sm",
+        "showValues": false,
+        "tone": "accent"
+      }
+    }
+  },
+  {
+    "slug": "combobox",
+    "name": "Combobox",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Searchable select with filtering, keyboard navigation, groups and multi-select.",
+    "overview": "The control that replaces a 200-option select. A text input filters the list, the listbox follows the WAI-ARIA combobox pattern, and the value is a string, or a string[] when `multiple` is set. Filtering is local by default on the option label; pass `onSearch` and the component debounces 200 ms and lets the server own the list. Options may carry a `group` to render under a heading.",
+    "whenToUse": [
+      "More than 15 options.",
+      "When the user knows the name of what they want.",
+      "Multi-select from a long list, such as tags or assignees."
+    ],
+    "client": true,
+    "angularFile": "combobox.component.ts",
+    "exports": [
+      "Combobox"
+    ],
+    "props": [
+      {
+        "name": "options",
+        "type": "ComboboxOption[]",
+        "defaultValue": "[]",
+        "description": "The list. Filtered locally unless `onSearch` is given."
+      },
+      {
+        "name": "value",
+        "type": "string | string[]",
+        "description": "Controlled value: a string, or a string[] when `multiple`."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string | string[]",
+        "description": "Uncontrolled starting value."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string | string[]) => void",
+        "description": "Fires on select and clear."
+      },
+      {
+        "name": "onSearch",
+        "type": "(query: string) => void",
+        "description": "Called after 200 ms of typing; omit for local filtering."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Chips in the field and multi-select."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows a spinner row instead of the list."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "'Search...'",
+        "description": "Input placeholder."
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "defaultValue": "'No matches.'",
+        "description": "Shown when the filter matches nothing."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Visible label above the field."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Field height: 2rem, 2.5rem or 3rem."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Error styling and aria-invalid."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables the field."
+      },
+      {
+        "name": "clearable",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Shows a clear button when there is a value."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'md'",
+        "description": "Corner rounding: a token name or pixels."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Forwarded to the text input so the value submits with a form."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The input is role=\"combobox\" with aria-expanded, aria-controls and aria-autocomplete=\"list\"; the active row is pointed at by aria-activedescendant.",
+      "Arrow Up/Down move the active option, Home/End jump to the ends, Enter selects and Escape closes the list.",
+      "The listbox sets aria-multiselectable when `multiple`, and each row is a role=\"option\" with aria-selected.",
+      "`invalid` sets aria-invalid, and the clear button and the chip remove buttons carry their own labels."
+    ],
+    "notes": [
+      "With `multiple`, Backspace on an empty query removes the last chip.",
+      "Options without a `group` render first, under no heading.",
+      "The list closes on an outside pointerdown; local filtering matches the label only."
+    ],
+    "dataShape": "export type ComboboxOption = {\n  value: string;\n  label: string;\n  description?: string;\n  group?: string;\n  disabled?: boolean;\n};",
+    "presets": {
+      "single": {
+        "multiple": false,
+        "clearable": true,
+        "size": "md"
+      },
+      "multi": {
+        "multiple": true,
+        "clearable": true,
+        "size": "md",
+        "placeholder": "Search assignees..."
+      },
+      "loading": {
+        "loading": true,
+        "clearable": false,
+        "size": "md"
+      }
+    }
+  },
+  {
+    "slug": "radio-group",
+    "name": "Radio Group",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Accessible group of radio options, as plain radios or selectable cards.",
+    "overview": "A fieldset with a legend, so the group has one name, and native radios underneath — arrow-key navigation inside the group is the browser's own. The card variant makes the whole row clickable and shows a description per option. The group owns the hint and the error line, which is what most hand-built versions forget.",
+    "whenToUse": [
+      "Two to six mutually exclusive options that should all be visible.",
+      "When the choice needs an explanation under each option — use variant=\"cards\".",
+      "A payment method or delivery option picked from a short list."
+    ],
+    "client": true,
+    "angularFile": "radio-group.component.ts",
+    "exports": [
+      "RadioGroup"
+    ],
+    "props": [
+      {
+        "name": "options",
+        "type": "RadioOption[]",
+        "defaultValue": "[]",
+        "description": "The choices."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "description": "Uncontrolled starting value."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Fires on change."
+      },
+      {
+        "name": "orientation",
+        "type": "'vertical' | 'horizontal'",
+        "defaultValue": "'vertical'",
+        "description": "Stacked or inline."
+      },
+      {
+        "name": "variant",
+        "type": "'default' | 'cards'",
+        "defaultValue": "'default'",
+        "description": "Plain radios or selectable cards."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Group legend."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Helper line under the legend."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error line, and switches to invalid styling."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Shared form name."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Marks the group required."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables every option."
+      },
+      {
+        "name": "columns",
+        "type": "1 | 2 | 3",
+        "defaultValue": "1",
+        "description": "Card variant: grid columns."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'md'",
+        "description": "Corner rounding of the card variant: a token name or pixels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLFieldSetElement>",
+        "description": "Everything else goes to the <fieldset> — id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "A <fieldset> with a <legend> taken from `label`; the required marker is a text asterisk, not an image.",
+      "Each option is a native radio sharing one `name`, so arrow keys move the selection and the group announces as one.",
+      "The hint and the error line are tied to the group with aria-describedby; `error` also sets aria-invalid.",
+      "`disabled` disables the fieldset, so every option is skipped by keyboard and pointer."
+    ],
+    "notes": [
+      "`columns` only affects the card variant; the grid is one column on mobile and widens at sm and md.",
+      "When `name` is omitted a generated name is used, so the group still behaves as one radio set.",
+      "For more than six options use Combobox; for a single yes/no use Switch."
+    ],
+    "dataShape": "export type RadioOption = {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n};",
+    "presets": {
+      "stacked": {
+        "variant": "default",
+        "orientation": "vertical"
+      },
+      "inline": {
+        "variant": "default",
+        "orientation": "horizontal"
+      },
+      "cards": {
+        "variant": "cards",
+        "columns": 2
+      }
+    }
+  },
+  {
+    "slug": "file-upload",
+    "name": "File Upload",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Drop zone with a file list, progress bars, size and type validation and remove actions.",
+    "overview": "A drop zone plus a list of files, each with a progress bar and a remove button. Type and size validation happen in the component so the message is immediate, but it never uploads: it hands you the File objects through `onFilesChange` and renders the progress you pass back in `files`. When `files` is omitted the zone keeps its own list, so it also works uncontrolled.",
+    "whenToUse": [
+      "Any form that takes a document, image or CSV.",
+      "When several files can be uploaded at once.",
+      "GST invoices, purchase bills or product photos attached to a record."
+    ],
+    "client": true,
+    "angularFile": "file-upload.component.ts",
+    "exports": [
+      "FileUpload"
+    ],
+    "props": [
+      {
+        "name": "files",
+        "type": "UploadFile[]",
+        "description": "Files with progress, controlled by you. When omitted the zone tracks its own."
+      },
+      {
+        "name": "onFilesChange",
+        "type": "(files: File[]) => void",
+        "description": "Called with the chosen files that passed `accept`, `maxSize` and `maxFiles`."
+      },
+      {
+        "name": "onRemove",
+        "type": "(id: string) => void",
+        "description": "Called when a row's remove button is used."
+      },
+      {
+        "name": "accept",
+        "type": "string",
+        "description": "Native accept, e.g. 'image/*,.pdf'."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Allow more than one file."
+      },
+      {
+        "name": "maxSize",
+        "type": "number",
+        "description": "Bytes. Larger files are rejected with a message."
+      },
+      {
+        "name": "maxFiles",
+        "type": "number",
+        "description": "Cap on the number of files."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "'Drop files here or click to browse'",
+        "description": "Main prompt."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Line under the prompt."
+      },
+      {
+        "name": "variant",
+        "type": "'dropzone' | 'compact'",
+        "defaultValue": "'dropzone'",
+        "description": "Layout: a full dropzone or a single compact row."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables the zone."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error line under the zone."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'md'",
+        "description": "Corner rounding of the zone: a token name or pixels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The zone is a role=\"button\" with tabIndex, aria-disabled and an aria-label from `label`; Enter and Space open the picker.",
+      "A hidden file input carries `accept`, `multiple` and the form name, so the control submits with the form.",
+      "Rejections and `error` render in a role=\"alert\" line, so the message is announced.",
+      "Each row's remove button is labelled with the file name it removes."
+    ],
+    "notes": [
+      "`maxSize` is in bytes; both the limit and the row sizes are formatted for the reader.",
+      "The component never uploads — it validates, lists and reports the File objects.",
+      "Not for a single avatar image (use an image field with a preview) or resumable chunked uploads."
+    ],
+    "dataShape": "export type UploadFile = {\n  id: string;\n  name: string;\n  size: number;\n  type?: string;\n  progress?: number; // 0-100\n  error?: string;\n};",
+    "presets": {
+      "dropzone": {
+        "variant": "dropzone",
+        "multiple": true,
+        "maxSize": 5242880
+      },
+      "single": {
+        "variant": "dropzone",
+        "multiple": false,
+        "maxFiles": 1,
+        "accept": "image/*,.pdf"
+      },
+      "compact": {
+        "variant": "compact",
+        "multiple": true
+      }
+    }
+  },
+  {
+    "slug": "otp-input",
+    "name": "OTP Input",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "One-time code field with one box per character, paste, auto-advance and backspace.",
+    "overview": "A code field is a small state machine: type a digit and advance, backspace and retreat, paste six digits and fill every box, fire `onComplete` when the last box is filled. Each box is its own input with a label, the group is named once, and `name` is forwarded so the code submits with a form. `type` decides whether letters are accepted, and `separatorAfter` can drop a dash in the middle of a long code.",
+    "whenToUse": [
+      "Two-factor codes, phone or email verification.",
+      "Short numeric codes, four to eight digits.",
+      "OTP confirmation after a UPI or card payment."
+    ],
+    "client": true,
+    "angularFile": "otp-input.component.ts",
+    "exports": [
+      "OtpInput"
+    ],
+    "props": [
+      {
+        "name": "length",
+        "type": "number",
+        "defaultValue": "6",
+        "description": "Number of digits."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Uncontrolled starting value."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Fires on every change."
+      },
+      {
+        "name": "onComplete",
+        "type": "(value: string) => void",
+        "description": "Fires once the last box is filled."
+      },
+      {
+        "name": "type",
+        "type": "'numeric' | 'alphanumeric'",
+        "defaultValue": "'numeric'",
+        "description": "Accepted characters."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Box size: 36, 44 or 52 px."
+      },
+      {
+        "name": "mask",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Renders dots instead of digits."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Error styling and aria-invalid."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables every box."
+      },
+      {
+        "name": "autoFocus",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Focuses the first box on mount."
+      },
+      {
+        "name": "separatorAfter",
+        "type": "number",
+        "description": "Puts a dash after this many boxes, e.g. 3 for 123-456."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "'One-time code'",
+        "description": "Accessible name for the group of boxes."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Forwarded to the boxes so the code submits with a form."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'md'",
+        "description": "Corner rounding of the boxes: a token name or pixels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The boxes sit in a role=\"group\" named by `label`; each box is labelled \"Character 3 of 6\", so the position is announced.",
+      "Paste fills the boxes from the clipboard, and arrow keys and Backspace move between them.",
+      "`invalid` sets aria-invalid on the boxes.",
+      "`mask` switches the boxes to password inputs, so the digits are not read out."
+    ],
+    "notes": [
+      "`separatorAfter` only draws a dash; the value is still one string of `length` characters.",
+      "`autoFocus` focuses the first box on mount — turn it off when the code field is not the first thing on the page.",
+      "Not for codes with symbols: use Input with inputMode; not for passwords: use PasswordInput."
+    ],
+    "presets": {
+      "six-digits": {
+        "length": 6,
+        "type": "numeric",
+        "size": "md",
+        "autoFocus": true
+      },
+      "four-digits": {
+        "length": 4,
+        "type": "numeric",
+        "size": "sm"
+      },
+      "grouped": {
+        "length": 6,
+        "separatorAfter": 3,
+        "size": "lg"
+      }
+    }
+  },
+  {
+    "slug": "date-picker",
+    "name": "Date Picker",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Calendar popover for a single date or a range, built on Intl and the platform Date.",
+    "overview": "A text field that opens a month grid, with no date library: the component needs day maths, formatting and a first-day-of-week rule, all of which Intl.DateTimeFormat and Date already give you. Range mode keeps a start and an end; `min`, `max` and the locale decide what is selectable and how it reads. The keyboard model — arrows, Home/End, PageUp/PageDown, Escape — is built in.",
+    "whenToUse": [
+      "Booking, scheduling, or filtering by a date window.",
+      "Anywhere a native date input looks out of place or a range is needed.",
+      "Invoice dates, delivery dates and report periods."
+    ],
+    "client": true,
+    "angularFile": "date-picker.component.ts",
+    "exports": [
+      "DatePicker"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "DatePickerValue",
+        "description": "Controlled value: a date, a range pair, or null."
+      },
+      {
+        "name": "defaultValue",
+        "type": "Date | null",
+        "defaultValue": "null",
+        "description": "Uncontrolled starting value."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: DatePickerValue) => void",
+        "description": "Fires on pick and clear."
+      },
+      {
+        "name": "mode",
+        "type": "'single' | 'range'",
+        "defaultValue": "'single'",
+        "description": "One date or a window."
+      },
+      {
+        "name": "min",
+        "type": "Date",
+        "description": "Earliest selectable day."
+      },
+      {
+        "name": "max",
+        "type": "Date",
+        "description": "Latest selectable day."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "defaultValue": "'en-IN'",
+        "description": "Formatting and first day of week, e.g. 'en-IN'."
+      },
+      {
+        "name": "weekStartsOn",
+        "type": "0 | 1",
+        "defaultValue": "1",
+        "description": "0 = Sunday, 1 = Monday."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "'Pick a date'",
+        "description": "Empty field text."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Field label."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Field height: 2rem, 2.5rem or 3rem."
+      },
+      {
+        "name": "clearable",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Shows a clear button when there is a value."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables the field."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Error styling and aria-invalid."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'md'",
+        "description": "Corner rounding of the field and the panel: a token name or pixels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The field is a trigger with aria-haspopup=\"dialog\" and aria-expanded, and the panel is a role=\"dialog\" labelled by the field label.",
+      "Each day is a button labelled with its full date; today carries aria-current and the picked day aria-pressed.",
+      "Arrow keys move by day, Up/Down by week, Home/End to the week ends, PageUp/PageDown by month, Escape closes.",
+      "The month heading is a polite live region, so the month is announced when it changes."
+    ],
+    "notes": [
+      "Dates are formatted with `locale` (default 'en-IN') as dd/mm/yyyy.",
+      "`weekStartsOn` defaults to 1 (Monday); pass 0 for a Sunday-first grid.",
+      "Range mode returns a [start, end] tuple and highlights the span between the two picks."
+    ],
+    "presets": {
+      "single": {
+        "mode": "single",
+        "size": "md",
+        "clearable": true
+      },
+      "range": {
+        "mode": "range",
+        "size": "md",
+        "clearable": true
+      },
+      "sunday-first": {
+        "mode": "single",
+        "weekStartsOn": 0,
+        "locale": "en-IN"
+      }
+    }
+  },
+  {
+    "slug": "tag-input",
+    "name": "Tag Input",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Chips inside a text field: type, press Enter or comma, backspace to remove, suggestions optional.",
+    "overview": "For keywords, labels and recipients — any free-form list. The component owns the chip list, the dedupe rule, the `max` and `maxLength` caps and the backspace rule that removes the last chip only when the input is empty. Suggestions are filtered as you type and shown under the field; text left in the input is added on blur.",
+    "whenToUse": [
+      "Free-form lists the user invents: labels, keywords, emails.",
+      "When the list is short enough to see.",
+      "Tags, cost centres or email recipients on a record."
+    ],
+    "client": true,
+    "angularFile": "tag-input.component.ts",
+    "exports": [
+      "TagInput"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "string[]",
+        "description": "Controlled list."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string[]",
+        "defaultValue": "[]",
+        "description": "Uncontrolled starting list."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(tags: string[]) => void",
+        "description": "Fires on add and remove."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "'Add a tag...'",
+        "description": "Input placeholder."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "Cap on the number of tags."
+      },
+      {
+        "name": "maxLength",
+        "type": "number",
+        "description": "Cap on a single tag's length."
+      },
+      {
+        "name": "suggestions",
+        "type": "string[]",
+        "description": "Shown while typing, filtered by the query."
+      },
+      {
+        "name": "allowDuplicates",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Permit the same tag twice."
+      },
+      {
+        "name": "delimiters",
+        "type": "string[]",
+        "defaultValue": "[',', 'Enter']",
+        "description": "Keys or characters that add a tag. 'Enter' always works."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Field label."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Helper line under the field."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Field height: 2rem, 2.5rem or 3rem."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Error styling and aria-invalid."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables the field."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Forwarded to the text input so the tags submit with a form."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'md'",
+        "description": "Corner rounding of the field and the tags: a token name or pixels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The input is labelled by the field label when there is one, and falls back to aria-label=\"Add a tag\".",
+      "Each chip's remove button is labelled with the tag it removes.",
+      "Suggestions render as a role=\"listbox\" of role=\"option\" rows, tied to the input with aria-controls.",
+      "A role=\"status\" line reports the caps and duplicate rejections, so a limit is announced rather than silently dropped."
+    ],
+    "notes": [
+      "Both `value` and `suggestions` are plain string arrays.",
+      "Duplicates are dropped unless `allowDuplicates` is set; `max` and `maxLength` reject with a status message.",
+      "Backspace removes the last chip only when the input is empty; text left in the input is committed on blur."
+    ],
+    "dataShape": "string[] // the tag list and the suggestion list are both plain strings",
+    "presets": {
+      "default": {
+        "size": "md",
+        "allowDuplicates": false
+      },
+      "capped": {
+        "size": "md",
+        "max": 5,
+        "maxLength": 20
+      },
+      "with-suggestions": {
+        "size": "md",
+        "suggestions": [
+          "GST",
+          "TDS",
+          "MSME"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "rating",
+    "name": "Rating",
+    "category": "Forms",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Star rating with half steps, a hover preview, a review count and a read-only mode.",
+    "overview": "Five stars, keyboard adjustable, with an optional half-step mode and a read-only display for review lists. It is built as a radio group, so arrow-key movement and the announced value come from the platform rather than custom ARIA. `showValue` prints \"4 of 5\" and `count` adds the review total, formatted for the Indian numbering system.",
+    "whenToUse": [
+      "Collecting a quick opinion out of five.",
+      "Showing an average in a product or review list — set `readOnly`.",
+      "A delivery or service feedback prompt after an order."
+    ],
+    "client": true,
+    "angularFile": "rating.component.ts",
+    "exports": [
+      "Rating"
+    ],
+    "props": [
+      {
+        "name": "value",
+        "type": "number",
+        "description": "Controlled rating."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Uncontrolled starting rating."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number) => void",
+        "description": "Fires on pick."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "defaultValue": "5",
+        "description": "Number of stars."
+      },
+      {
+        "name": "step",
+        "type": "RatingStep",
+        "defaultValue": "1",
+        "description": "Half steps or whole stars."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Star size: 16, 20 or 24 px."
+      },
+      {
+        "name": "tone",
+        "type": "'warning' | 'primary'",
+        "defaultValue": "'warning'",
+        "description": "Star colour."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Display only: no hover, no keyboard."
+      },
+      {
+        "name": "showValue",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Prints \"4 of 5\" after the stars."
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "description": "Review count shown after the value, e.g. 1240 -> \"1,240 reviews\"."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "'Rating'",
+        "description": "Accessible group name."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables the input."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The stars form a role=\"radiogroup\" with each star a role=\"radio\" carrying aria-checked; when `readOnly` the group becomes role=\"img\" with the value as its label.",
+      "Arrow Right/Up and Left/Down move by one step, Home and End jump to the ends.",
+      "`readOnly` removes the keyboard stops and the pointer handlers; `disabled` sets aria-disabled.",
+      "The hover preview never commits, and the stars themselves are aria-hidden — the text carries the value."
+    ],
+    "notes": [
+      "`step` accepts 0.5 or 1; a half step rounds the pick to the nearest 0.5.",
+      "The value text and the review count use toLocaleString('en-IN'), so 1240 reads \"1,240 reviews\".",
+      "For a scale that needs meaning per point use a labelled RadioGroup; for more than ten points use a slider."
+    ],
+    "presets": {
+      "input": {
+        "max": 5,
+        "step": 1,
+        "size": "md",
+        "tone": "warning",
+        "showValue": true
+      },
+      "average": {
+        "max": 5,
+        "step": 0.5,
+        "readOnly": true,
+        "showValue": true,
+        "count": 1240
+      },
+      "compact": {
+        "max": 5,
+        "step": 1,
+        "size": "sm",
+        "showValue": false
+      }
+    }
+  },
+  {
     "slug": "alert",
     "name": "Alert",
     "category": "Feedback",
@@ -1850,6 +3353,646 @@ export const components: ComponentMeta[] = [
     ]
   },
   {
+    "slug": "toast",
+    "name": "Toast",
+    "category": "Feedback",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Corner notification stack with tones, one action, auto-dismiss and a provider hook.",
+    "overview": "Toasts need a queue, a timer, a pause on hover and one live region. ToastProvider owns the queue, Toast renders one item, and useToast() is the call site: `const toast = useToast(); toast({ title: 'Saved' })`. Keep the provider at the root and every page gets notifications with one line. The stack shows `max` toasts and collapses the rest into a \"+N more\" pill.",
+    "whenToUse": [
+      "The result of an action that does not change the page, such as save or delete.",
+      "Errors that need attention but must not block.",
+      "Confirming a background sync, a payment or a copy to the clipboard."
+    ],
+    "client": true,
+    "angularFile": "toast.component.ts",
+    "exports": [
+      "Toast",
+      "ToastProvider",
+      "useToast"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Bold first line."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "Second line, one sentence."
+      },
+      {
+        "name": "tone",
+        "type": "'info' | 'success' | 'warning' | 'danger' | 'loading'",
+        "defaultValue": "'info'",
+        "description": "Colour and icon. `loading` stays open until it is closed."
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "defaultValue": "5000",
+        "description": "Milliseconds before auto-dismiss. 0 keeps it open."
+      },
+      {
+        "name": "action",
+        "type": "ToastAction",
+        "description": "One action, such as Undo."
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Shows a close button."
+      },
+      {
+        "name": "pauseOnHover",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Pauses the timer on hover and on keyboard focus."
+      },
+      {
+        "name": "onClose",
+        "type": "() => void",
+        "description": "Called when the toast dismisses itself or the close button is pressed."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'lg'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation",
+        "defaultValue": "'md'",
+        "description": "Shadow depth."
+      },
+      {
+        "name": "width",
+        "type": "number",
+        "defaultValue": "320",
+        "description": "Width in pixels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "position",
+        "type": "ToastPosition",
+        "defaultValue": "'bottom-right'",
+        "description": "ToastProvider: corner the stack sits in."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "defaultValue": "3",
+        "description": "ToastProvider: visible toasts before the rest collapse into \"+N more\"."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the toast <div> — aria-*, data-*. `title` is omitted because it is taken."
+      }
+    ],
+    "accessibility": [
+      "A danger toast renders role=\"alert\" with aria-live=\"assertive\"; every other tone is role=\"status\" with aria-live=\"polite\". Both are aria-atomic.",
+      "The stack container is itself a polite live region, so a new toast is announced without moving focus.",
+      "The timer pauses on hover and on keyboard focus when `pauseOnHover` is set.",
+      "The close button carries an aria-label of \"Dismiss\", and the tone icon is aria-hidden."
+    ],
+    "notes": [
+      "`duration` is milliseconds; 0 keeps the toast open, and the `loading` tone never auto-dismisses.",
+      "The stack shows `max` toasts (default 3) and collapses the rest into a \"+N more\" pill.",
+      "The two keyframes live inside the component, so a copied file carries its own motion.",
+      "ToastProvider also takes duration, pauseOnHover, dismissible, radius, elevation, width and className as defaults for every toast in the stack."
+    ],
+    "presets": {
+      "saved": {
+        "tone": "success",
+        "duration": 4000,
+        "dismissible": true
+      },
+      "error": {
+        "tone": "danger",
+        "duration": 0,
+        "dismissible": true
+      },
+      "long": {
+        "tone": "info",
+        "duration": 8000,
+        "pauseOnHover": true
+      }
+    }
+  },
+  {
+    "slug": "popover",
+    "name": "Popover",
+    "category": "Feedback",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Anchored panel for rich content, with placement, offset, arrow and outside-click close.",
+    "overview": "A tooltip holds one line; a popover holds a form. It wraps the trigger you hand it without adding a DOM node, anchors the panel to it, flips when there is no room, closes on an outside pointerdown and on Escape, and traps focus only when `modal` is set. Placement, offset and width are props, so one component serves filters, share sheets and colour pickers.",
+    "whenToUse": [
+      "A small form or a few controls anchored to a button: filters, share, colour picker.",
+      "Content that is too rich for a tooltip and too small for a dialog.",
+      "A date or status filter hanging off a toolbar button."
+    ],
+    "client": true,
+    "angularFile": "popover.component.ts",
+    "exports": [
+      "Popover"
+    ],
+    "childrenLabel": "Filters",
+    "props": [
+      {
+        "name": "trigger",
+        "type": "React.ReactElement<PopoverTriggerProps>",
+        "description": "The element that opens the panel. It is wrapped, never copied."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "description": "Panel content."
+      },
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Uncontrolled starting state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called on open and close."
+      },
+      {
+        "name": "side",
+        "type": "'top' | 'bottom' | 'left' | 'right'",
+        "defaultValue": "'bottom'",
+        "description": "Preferred placement; flips when there is no room."
+      },
+      {
+        "name": "align",
+        "type": "'start' | 'center' | 'end'",
+        "defaultValue": "'center'",
+        "description": "Alignment against the trigger."
+      },
+      {
+        "name": "offset",
+        "type": "number",
+        "defaultValue": "8",
+        "description": "Gap in pixels between the trigger and the panel."
+      },
+      {
+        "name": "arrow",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Draws a pointer towards the trigger."
+      },
+      {
+        "name": "width",
+        "type": "number | string",
+        "description": "Panel width. Defaults to the content width."
+      },
+      {
+        "name": "closeOnOutside",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Closes on an outside pointerdown."
+      },
+      {
+        "name": "modal",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Traps focus and renders a scrim."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "description": "Accessible name for the panel."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'lg'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "padding",
+        "type": "Padding | number",
+        "defaultValue": "'sm'",
+        "description": "Panel padding: a token name or a number of pixels."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation",
+        "defaultValue": "'md'",
+        "description": "Shadow depth."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLSpanElement>",
+        "description": "Everything else goes to the wrapper <span> — style, id, data-*."
+      }
+    ],
+    "accessibility": [
+      "The panel is a role=\"dialog\" named by `label`; aria-modal is set only when `modal` is true.",
+      "Escape closes the panel and returns focus to the trigger.",
+      "An outside pointerdown closes it unless `closeOnOutside` is false.",
+      "With `modal`, focus is trapped inside the panel and a scrim is rendered; the arrow and the icons are aria-hidden."
+    ],
+    "notes": [
+      "The trigger is wrapped, never copied, so your own refs and handlers keep working.",
+      "`offset` is in pixels; `width` accepts a number or a CSS length.",
+      "Placement flips to the opposite side when the preferred side has no room, and `arrow` follows the flip."
+    ],
+    "presets": {
+      "default": {
+        "side": "bottom",
+        "align": "center",
+        "offset": 8,
+        "arrow": false
+      },
+      "with-arrow": {
+        "side": "top",
+        "align": "start",
+        "offset": 12,
+        "arrow": true
+      },
+      "modal": {
+        "modal": true,
+        "closeOnOutside": true,
+        "elevation": "lg"
+      }
+    }
+  },
+  {
+    "slug": "drawer",
+    "name": "Drawer",
+    "category": "Feedback",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Slide-in panel from any edge, with sizes, a sticky header and a footer slot.",
+    "overview": "A drawer is the mobile form of a sidebar and the desktop home of filters and detail panels. It uses the native <dialog> element for the top layer, the focus trap and Escape, then paints a slide transition from the chosen side. Side, size, padding and the footer are props; the body is the only scroll container, so the header and the actions stay where they are.",
+    "whenToUse": [
+      "Mobile navigation.",
+      "Filters and detail panels that sit beside a list.",
+      "Multi-step forms that should not lose the page behind them."
+    ],
+    "client": true,
+    "angularFile": "drawer.component.ts",
+    "exports": [
+      "Drawer"
+    ],
+    "childrenLabel": "Filters",
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called when the drawer closes: Escape, backdrop or the close button."
+      },
+      {
+        "name": "side",
+        "type": "'left' | 'right' | 'top' | 'bottom'",
+        "defaultValue": "'right'",
+        "description": "Edge the panel enters from."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg' | 'full'",
+        "defaultValue": "'md'",
+        "description": "320, 420, 560 px, or full width."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "description": "Header text, also the accessible name."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "Line under the title."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "description": "Body content."
+      },
+      {
+        "name": "footer",
+        "type": "React.ReactNode",
+        "description": "Sticky footer actions."
+      },
+      {
+        "name": "closeOnBackdrop",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Clicking the backdrop closes the drawer."
+      },
+      {
+        "name": "showClose",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Close button in the header."
+      },
+      {
+        "name": "padding",
+        "type": "Padding | number",
+        "defaultValue": "'md'",
+        "description": "Body padding: a token name or a number of pixels."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'none'",
+        "description": "Corner rounding of the panel: a token name or a number of pixels."
+      },
+      {
+        "name": "elevation",
+        "type": "Elevation",
+        "defaultValue": "'lg'",
+        "description": "Shadow depth."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "DialogHTMLAttributes<HTMLDialogElement>",
+        "description": "Everything else goes to the <dialog> — data-*, aria-*. `open` and `title` are omitted because they are taken."
+      }
+    ],
+    "accessibility": [
+      "The panel is a native <dialog> opened with showModal(), so it sits in the top layer, traps focus and closes on Escape.",
+      "The title is the accessible name through aria-labelledby, or aria-label when there is no title.",
+      "The close button is labelled \"Close\", and the header icon is aria-hidden.",
+      "A backdrop click closes the drawer only while `closeOnBackdrop` is true."
+    ],
+    "notes": [
+      "`radius` defaults to 'none' because a drawer sits flush with the edge; set it if the panel floats.",
+      "The slide is one keyframe pair driven by custom properties, so the class string never changes with the side.",
+      "`size` maps to 20rem, 26.25rem, 35rem or full width, and the body is the only scroll container.",
+      "For a short confirmation use a Dialog, which is centred and smaller."
+    ],
+    "presets": {
+      "right": {
+        "side": "right",
+        "size": "md",
+        "padding": "md",
+        "showClose": true
+      },
+      "filters": {
+        "side": "left",
+        "size": "sm",
+        "closeOnBackdrop": true
+      },
+      "sheet": {
+        "side": "bottom",
+        "size": "full",
+        "showClose": true
+      }
+    }
+  },
+  {
+    "slug": "empty-state",
+    "name": "Empty State",
+    "category": "Feedback",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Centred icon, title, one line of help and a primary action for zero-data screens.",
+    "overview": "The screen every product shows on day one and most teams write last. One component, four props, used in tables, lists, search results and inboxes. It also covers the error and no-permission cases, which are the same layout with `tone=\"danger\"` and a different action.",
+    "whenToUse": [
+      "A list, table or search with zero results.",
+      "A feature the user has not set up yet.",
+      "A failed request that the user can retry."
+    ],
+    "client": false,
+    "angularFile": "empty-state.component.ts",
+    "exports": [
+      "EmptyState"
+    ],
+    "props": [
+      {
+        "name": "icon",
+        "type": "React.ReactNode",
+        "description": "Icon or illustration. 48 to 64 px at the default size."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "'Nothing here yet'",
+        "description": "Main line."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "description": "Two lines of help at most."
+      },
+      {
+        "name": "action",
+        "type": "React.ReactNode",
+        "description": "Primary action, usually a Button."
+      },
+      {
+        "name": "secondaryAction",
+        "type": "React.ReactNode",
+        "description": "Quiet secondary action."
+      },
+      {
+        "name": "tone",
+        "type": "'neutral' | 'danger'",
+        "defaultValue": "'neutral'",
+        "description": "Error variants use danger."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Padding and icon size."
+      },
+      {
+        "name": "bordered",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Dashed border around the block."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'lg'",
+        "description": "Corner rounding of the dashed border: a token name or a number of pixels."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root <div> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The icon slot is aria-hidden, so the title and the description are the only things read out.",
+      "Pass real <Button> elements as `action` and `secondaryAction`, so focus, Enter and Space work.",
+      "The block is not a live region — announce a result change elsewhere, or the message will be missed by screen-reader users.",
+      "Nothing is conveyed by colour alone: the danger tone changes the icon colour and the copy carries the meaning."
+    ],
+    "notes": [
+      "Not a loading state — use Skeleton so the layout is preserved.",
+      "When the data is merely filtered out, say \"No matches for X\" and offer to clear the filter.",
+      "`size` drives both the padding and the icon box: 8, 12 or 16.",
+      "A server component: it has no state and ships no JavaScript."
+    ],
+    "presets": {
+      "empty": {
+        "tone": "neutral",
+        "size": "md",
+        "bordered": true
+      },
+      "search": {
+        "tone": "neutral",
+        "size": "sm",
+        "bordered": false
+      },
+      "error": {
+        "tone": "danger",
+        "size": "md",
+        "bordered": true
+      }
+    }
+  },
+  {
+    "slug": "spinner",
+    "name": "Spinner",
+    "category": "Feedback",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Indeterminate loading indicator in three variants and four sizes, with a delay prop.",
+    "overview": "The smallest component in the library and the one that gets overused. Four sizes, a token colour, an optional label and a `delay` so a fast request shows nothing at all instead of a flash of spinner. Reduced motion falls back to a static mark.",
+    "whenToUse": [
+      "A request that takes longer than about 400 ms and has no known shape.",
+      "Inside a button that is submitting.",
+      "A report or export that is being generated."
+    ],
+    "client": true,
+    "angularFile": "spinner.component.ts",
+    "exports": [
+      "Spinner"
+    ],
+    "props": [
+      {
+        "name": "size",
+        "type": "'xs' | 'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "12, 16, 24 or 32 px."
+      },
+      {
+        "name": "tone",
+        "type": "'primary' | 'accent' | 'current'",
+        "defaultValue": "'primary'",
+        "description": "`current` inherits the text colour."
+      },
+      {
+        "name": "variant",
+        "type": "'ring' | 'dots' | 'bar'",
+        "defaultValue": "'ring'",
+        "description": "`ring` is the default; `dots` for inline use, `bar` for page transitions."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "'Loading'",
+        "description": "Screen-reader text, or a visible label when `showLabel` is set."
+      },
+      {
+        "name": "showLabel",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Renders the label next to the ring."
+      },
+      {
+        "name": "delay",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Milliseconds before the spinner appears. A fast request shows nothing."
+      },
+      {
+        "name": "centered",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Centres the spinner in its parent."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLSpanElement>",
+        "description": "Everything else goes to the root <span> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The root is role=\"status\", so `label` is announced when the spinner appears.",
+      "The ring, the dots and the bar are aria-hidden — the label carries the meaning.",
+      "`delay` holds the spinner back, so a fast request never announces a loading state.",
+      "motion-reduce:animate-none keeps the mark static when the user prefers reduced motion."
+    ],
+    "notes": [
+      "Returns null until `delay` has passed.",
+      "`size` maps to 12, 16, 24 and 32 px; `variant` is ring, dots or bar.",
+      "Not a progress indicator — use Progress when the percentage is known; not a substitute for Skeleton rows in a table."
+    ],
+    "presets": {
+      "default": {
+        "size": "md",
+        "tone": "primary",
+        "variant": "ring",
+        "delay": 0
+      },
+      "inline": {
+        "size": "sm",
+        "tone": "current",
+        "variant": "dots"
+      },
+      "page": {
+        "size": "md",
+        "tone": "accent",
+        "variant": "bar",
+        "centered": true
+      }
+    }
+  },
+  {
     "slug": "accordion",
     "name": "Accordion",
     "category": "Navigation",
@@ -1999,6 +4142,453 @@ export const components: ComponentMeta[] = [
       "Escape closes the menu; Arrow Up and Arrow Down cycle through the enabled items.",
       "Disabled items stay in the DOM with aria-disabled so the menu does not reflow."
     ]
+  },
+  {
+    "slug": "pagination",
+    "name": "Pagination",
+    "category": "Navigation",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Windowed page numbers with prev/next, an ellipsis, a range label and a page-size select.",
+    "overview": "Pagination is deceptively fiddly: a window of pages, an ellipsis on each side, disabled edges, a total count and an optional page-size selector. This component takes `page`, `pageCount` and `onPageChange` and handles the windowing itself — the first and the last page always show, and the middle collapses into an ellipsis button that jumps five pages in one direction.",
+    "whenToUse": [
+      "Lists longer than one screen.",
+      "Tables where the user needs to know the total.",
+      "An invoice or order list that also needs a rows-per-page control."
+    ],
+    "client": true,
+    "angularFile": "pagination.component.ts",
+    "exports": [
+      "Pagination"
+    ],
+    "props": [
+      {
+        "name": "page",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Current page, one-based."
+      },
+      {
+        "name": "pageCount",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Total pages."
+      },
+      {
+        "name": "onPageChange",
+        "type": "(page: number) => void",
+        "description": "Called with the next page."
+      },
+      {
+        "name": "siblingCount",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Numbers shown on each side of the current page."
+      },
+      {
+        "name": "size",
+        "type": "Size",
+        "defaultValue": "'md'",
+        "description": "Button height."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'md'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "variant",
+        "type": "'outline' | 'ghost' | 'solid'",
+        "defaultValue": "'outline'",
+        "description": "Look of the page buttons."
+      },
+      {
+        "name": "showRange",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Shows \"Showing 21-40 of 312\". Needs `totalItems` and `pageSize`."
+      },
+      {
+        "name": "totalItems",
+        "type": "number",
+        "description": "Total number of items, for the range label."
+      },
+      {
+        "name": "pageSize",
+        "type": "number",
+        "description": "Items per page, for the range maths."
+      },
+      {
+        "name": "pageSizeOptions",
+        "type": "number[]",
+        "description": "Adds a page-size select."
+      },
+      {
+        "name": "onPageSizeChange",
+        "type": "(size: number) => void",
+        "description": "Called when the page size changes."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Disables every control."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLElement>",
+        "description": "Everything else goes to the root <nav> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "The root is a <nav aria-label=\"Pagination\">, so it is a landmark the user can jump to.",
+      "The current page button carries aria-current=\"page\"; every page button has an aria-label such as \"Page 4\".",
+      "Previous and Next are labelled buttons, disabled at the first and last page.",
+      "The ellipsis is a real button labelled \"Jump back five pages\" or \"Jump forward five pages\", not decoration."
+    ],
+    "notes": [
+      "The range label (\"Showing 21-40 of 312\") needs both `totalItems` and `pageSize`; without them it is skipped.",
+      "`pageSizeOptions` renders a \"Rows per page\" select whose change is reported through `onPageSizeChange`.",
+      "An ellipsis appears only once `pageCount` exceeds `siblingCount * 2 + 5`.",
+      "Not for fewer than three pages — show the count instead — and never mixed with infinite scroll."
+    ],
+    "presets": {
+      "default": {
+        "siblingCount": 1,
+        "size": "md",
+        "variant": "outline",
+        "showRange": true
+      },
+      "with-page-size": {
+        "siblingCount": 1,
+        "size": "md",
+        "variant": "outline",
+        "pageSizeOptions": [
+          10,
+          20,
+          50
+        ],
+        "pageSize": 20
+      },
+      "compact": {
+        "siblingCount": 0,
+        "size": "sm",
+        "variant": "ghost",
+        "showRange": false
+      }
+    }
+  },
+  {
+    "slug": "stepper",
+    "name": "Stepper",
+    "category": "Navigation",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Numbered progress through a multi-step flow, horizontal or vertical, with per-step statuses.",
+    "overview": "Checkout, onboarding, wizards. The stepper shows where the user is, what is done and what is left. Steps come as data with an optional status, so the component renders any flow without knowing the domain. It is display-only: the buttons that move between steps live in your page, and completed steps become buttons only when `clickable` is set.",
+    "whenToUse": [
+      "A linear flow of three to six steps.",
+      "When the user needs to know how much is left.",
+      "Checkout, KYC or onboarding progress."
+    ],
+    "client": true,
+    "angularFile": "stepper.component.ts",
+    "exports": [
+      "Stepper"
+    ],
+    "props": [
+      {
+        "name": "steps",
+        "type": "Step[]",
+        "defaultValue": "[]",
+        "description": "The flow."
+      },
+      {
+        "name": "current",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Zero-based index of the active step."
+      },
+      {
+        "name": "orientation",
+        "type": "'horizontal' | 'vertical'",
+        "defaultValue": "'horizontal'",
+        "description": "Layout direction."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Marker size: 24, 32 or 40 px."
+      },
+      {
+        "name": "tone",
+        "type": "'primary' | 'accent'",
+        "defaultValue": "'primary'",
+        "description": "Colour of the current step."
+      },
+      {
+        "name": "showDescriptions",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Renders the description under each label."
+      },
+      {
+        "name": "clickable",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Completed steps become buttons."
+      },
+      {
+        "name": "onStepClick",
+        "type": "(index: number) => void",
+        "description": "Called when a completed step is clicked."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLOListElement>",
+        "description": "Everything else goes to the <ol> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "An <ol> of steps, so the order and the step count are announced; the current step carries aria-current=\"step\".",
+      "The marker (number, tick or exclamation) is aria-hidden; the label and description carry the meaning.",
+      "When `clickable` is set, a step's marker is a real button labelled \"Step 2 of 4: Payment\".",
+      "An error step shows an exclamation mark as well as its label, so the status is never colour alone."
+    ],
+    "notes": [
+      "An empty `steps` list renders \"No steps in this flow yet.\"",
+      "`current` is zero-based; a step's own `status` wins over its index.",
+      "A disabled step cannot be clicked, even when it is complete.",
+      "Display-only: the Next and Back buttons belong to your page."
+    ],
+    "dataShape": "export type Step = {\n  id: string;\n  label: string;\n  description?: string;\n  status?: 'complete' | 'current' | 'upcoming' | 'error';\n  disabled?: boolean; // a disabled step cannot be clicked, even when complete\n};",
+    "presets": {
+      "checkout": {
+        "orientation": "horizontal",
+        "size": "md",
+        "showDescriptions": false,
+        "clickable": false
+      },
+      "wizard": {
+        "orientation": "vertical",
+        "size": "md",
+        "showDescriptions": true,
+        "clickable": true
+      },
+      "compact": {
+        "orientation": "horizontal",
+        "size": "sm",
+        "showDescriptions": false
+      }
+    }
+  },
+  {
+    "slug": "timeline",
+    "name": "Timeline",
+    "category": "Navigation",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Vertical event feed with tone-coded markers, times, descriptions and an optional icon.",
+    "overview": "Activity feeds, audit logs, order history. A timeline is an ordered list where the marker carries meaning: created, updated, failed. Items come as data, each with an optional tone and icon, and the connector is drawn with a border so it never breaks across a page split.",
+    "whenToUse": [
+      "Activity and audit feeds.",
+      "Order and delivery tracking.",
+      "Release notes and changelogs."
+    ],
+    "client": false,
+    "angularFile": "timeline.component.ts",
+    "exports": [
+      "Timeline"
+    ],
+    "props": [
+      {
+        "name": "items",
+        "type": "TimelineItem[]",
+        "defaultValue": "[]",
+        "description": "Events, newest first."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md'",
+        "defaultValue": "'md'",
+        "description": "Spacing and text size."
+      },
+      {
+        "name": "line",
+        "type": "'solid' | 'dashed' | 'none'",
+        "defaultValue": "'solid'",
+        "description": "Connector style."
+      },
+      {
+        "name": "align",
+        "type": "'left' | 'right'",
+        "defaultValue": "'left'",
+        "description": "Which side the markers sit on."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLOListElement>",
+        "description": "Everything else goes to the <ol> — style, id, aria-*."
+      }
+    ],
+    "accessibility": [
+      "An <ol> of events, so the order and the count are announced.",
+      "Markers, connectors and icons are aria-hidden; the title, time and description carry the meaning.",
+      "Each time is a <time> element: `time` is the human-readable label and `dateTime` the machine-readable value.",
+      "The tone changes the marker colour only — the title and description still say what happened."
+    ],
+    "notes": [
+      "Newest first: sort the items before passing them in.",
+      "An empty `items` list renders \"No activity to show yet.\"",
+      "An item with an `icon` gets a larger marker; the icon is rendered aria-hidden.",
+      "A server component: the whole feed ships as HTML with no JavaScript."
+    ],
+    "dataShape": "export type TimelineItem = {\n  id: string;\n  title: string;\n  time?: string;      // human-readable, e.g. \"12 Dec 2026, 4:20 pm\"\n  dateTime?: string;  // machine-readable, e.g. 2026-12-12T16:20\n  description?: string;\n  tone?: 'default' | 'primary' | 'success' | 'warning' | 'danger';\n  icon?: React.ReactNode;\n};",
+    "presets": {
+      "default": {
+        "size": "md",
+        "line": "solid",
+        "align": "left"
+      },
+      "compact": {
+        "size": "sm",
+        "line": "dashed",
+        "align": "left"
+      },
+      "right-aligned": {
+        "size": "md",
+        "line": "solid",
+        "align": "right"
+      }
+    }
+  },
+  {
+    "slug": "command-palette",
+    "name": "Command Palette",
+    "category": "Navigation",
+    "status": "new",
+    "since": "0.2.0",
+    "summary": "Keyboard-first search dialog with grouped results, shortcuts and recent commands.",
+    "overview": "The component that makes an app feel fast: Cmd/Ctrl-K opens a dialog, the user types, results are grouped and filtered, Enter runs the top hit. The palette takes a command list and an `onSelect`; it does not know what a command does. Filtering is local and synchronous, which is enough for a few hundred commands, and `recent` pins the commands used last.",
+    "whenToUse": [
+      "Any app with more than ten destinations or actions.",
+      "Power users who work from the keyboard.",
+      "Jumping to an invoice, a client or a report without leaving the page."
+    ],
+    "client": true,
+    "angularFile": "command-palette.component.ts",
+    "exports": [
+      "CommandPalette"
+    ],
+    "props": [
+      {
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled open state."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called on open and close."
+      },
+      {
+        "name": "commands",
+        "type": "Command[]",
+        "defaultValue": "[]",
+        "description": "The command list."
+      },
+      {
+        "name": "onSelect",
+        "type": "(command: Command) => void",
+        "description": "Runs the chosen command. Falls back to the command's own `run`."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "'Type a command or search...'",
+        "description": "Input placeholder."
+      },
+      {
+        "name": "emptyText",
+        "type": "string",
+        "defaultValue": "'No results found.'",
+        "description": "Shown when nothing matches."
+      },
+      {
+        "name": "shortcut",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Binds Cmd/Ctrl-K to open and close the palette."
+      },
+      {
+        "name": "recent",
+        "type": "string[]",
+        "description": "Command ids to show under \"Recent\" while the query is empty."
+      },
+      {
+        "name": "maxResults",
+        "type": "number",
+        "defaultValue": "12",
+        "description": "Rows before the list scrolls."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "'Command palette'",
+        "description": "Accessible name for the dialog."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Appended last."
+      }
+    ],
+    "accessibility": [
+      "Built on the Dialog primitives, so focus moves into the search input on open and Escape closes the palette.",
+      "The list is a role=\"listbox\" of role=\"option\" rows, grouped under role=\"group\" headings labelled with the group name.",
+      "Arrow Up/Down, Home/End and Enter work from the input; the active row is aria-selected and pointed at by aria-activedescendant.",
+      "A disabled command carries aria-disabled and is skipped by the keyboard."
+    ],
+    "notes": [
+      "Cmd/Ctrl-K is bound when `shortcut` is set and is ignored while the user is typing in a form field.",
+      "The query resets every time the palette opens.",
+      "`recent` lists command ids under a \"Recent\" heading while the query is empty.",
+      "No passthrough props: the palette is a dialog, so it only takes className. Pass `onSelect` rather than relying on each command's `run` when the handler needs app state."
+    ],
+    "dataShape": "export type Command = {\n  id: string;\n  label: string;\n  group?: string;      // rows are grouped under this heading\n  icon?: React.ReactNode;\n  hint?: string;\n  shortcut?: string[]; // key caps, e.g. ['Ctrl', 'K']\n  keywords?: string[]; // extra words the filter matches on\n  disabled?: boolean;\n  run?: () => void;\n};",
+    "presets": {
+      "default": {
+        "shortcut": true,
+        "maxResults": 12,
+        "placeholder": "Type a command or search..."
+      },
+      "compact": {
+        "shortcut": false,
+        "maxResults": 6,
+        "emptyText": "Nothing matched."
+      }
+    }
   },
   {
     "slug": "table",

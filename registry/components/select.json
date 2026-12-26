@@ -3,8 +3,8 @@
   "name": "Select",
   "category": "Forms",
   "status": "existing",
-  "summary": "Styled native select — mobile pickers and keyboard support included.",
-  "overview": "Deliberately a native <select>. It submits with forms, opens the OS picker on mobile and needs no focus trap. For filtering with search, use a command palette pattern instead.",
+  "summary": "Styled native select with three sizes \u2014 mobile pickers and keyboard support included.",
+  "overview": "Deliberately a native <select>. It submits with forms, opens the OS picker on mobile and needs no focus trap. Padding, text size and the chevron offset move together through the size prop and the `--select-*` CSS variables. For filtering with search, use a command palette pattern instead.",
   "whenToUse": [
     "Five or more mutually exclusive options.",
     "Country, plan, category, sort order."
@@ -17,22 +17,47 @@
     {
       "name": "options",
       "type": "SelectOption[]",
+      "defaultValue": "[]",
       "description": "label / value / disabled objects."
-    },
-    {
-      "name": "placeholder",
-      "type": "string",
-      "description": "Rendered as an empty first option."
     },
     {
       "name": "invalid",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Error border and ring."
+      "description": "Error border and ring; sets aria-invalid."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": "Text shown for an empty value, e.g. \"Choose a plan\"."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Control padding and text size."
+    },
+    {
+      "name": "radius",
+      "type": "'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | number",
+      "defaultValue": "'xl'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "placeholderDisabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Disables the placeholder row, so a value must be chosen."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
     },
     {
       "name": "...props",
-      "type": "SelectHTMLAttributes",
+      "type": "Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'>",
       "description": "value, onChange, name, required."
     }
   ],

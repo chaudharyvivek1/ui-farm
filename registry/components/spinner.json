@@ -1,0 +1,104 @@
+{
+  "slug": "spinner",
+  "name": "Spinner",
+  "category": "Feedback",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Indeterminate loading indicator in three variants and four sizes, with a delay prop.",
+  "overview": "The smallest component in the library and the one that gets overused. Four sizes, a token colour, an optional label and a `delay` so a fast request shows nothing at all instead of a flash of spinner. Reduced motion falls back to a static mark.",
+  "whenToUse": [
+    "A request that takes longer than about 400 ms and has no known shape.",
+    "Inside a button that is submitting.",
+    "A report or export that is being generated."
+  ],
+  "client": true,
+  "angularFile": "spinner.component.ts",
+  "exports": [
+    "Spinner"
+  ],
+  "props": [
+    {
+      "name": "size",
+      "type": "'xs' | 'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "12, 16, 24 or 32 px."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'accent' | 'current'",
+      "defaultValue": "'primary'",
+      "description": "`current` inherits the text colour."
+    },
+    {
+      "name": "variant",
+      "type": "'ring' | 'dots' | 'bar'",
+      "defaultValue": "'ring'",
+      "description": "`ring` is the default; `dots` for inline use, `bar` for page transitions."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Loading'",
+      "description": "Screen-reader text, or a visible label when `showLabel` is set."
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Renders the label next to the ring."
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Milliseconds before the spinner appears. A fast request shows nothing."
+    },
+    {
+      "name": "centered",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Centres the spinner in its parent."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLSpanElement>",
+      "description": "Everything else goes to the root <span> — style, id, aria-*."
+    }
+  ],
+  "accessibility": [
+    "The root is role=\"status\", so `label` is announced when the spinner appears.",
+    "The ring, the dots and the bar are aria-hidden — the label carries the meaning.",
+    "`delay` holds the spinner back, so a fast request never announces a loading state.",
+    "motion-reduce:animate-none keeps the mark static when the user prefers reduced motion."
+  ],
+  "notes": [
+    "Returns null until `delay` has passed.",
+    "`size` maps to 12, 16, 24 and 32 px; `variant` is ring, dots or bar.",
+    "Not a progress indicator — use Progress when the percentage is known; not a substitute for Skeleton rows in a table."
+  ],
+  "presets": {
+    "default": {
+      "size": "md",
+      "tone": "primary",
+      "variant": "ring",
+      "delay": 0
+    },
+    "inline": {
+      "size": "sm",
+      "tone": "current",
+      "variant": "dots"
+    },
+    "page": {
+      "size": "md",
+      "tone": "accent",
+      "variant": "bar",
+      "centered": true
+    }
+  }
+}

@@ -14,21 +14,27 @@
   ],
   "props": [
     {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error border and ring; sets aria-invalid."
+    },
+    {
       "name": "rows",
       "type": "number",
       "defaultValue": "4",
       "description": "Initial visible height."
     },
     {
-      "name": "invalid",
-      "type": "boolean",
-      "defaultValue": "false",
-      "description": "Error border and ring."
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
     },
     {
       "name": "...props",
-      "type": "TextareaHTMLAttributes",
-      "description": "Passed to the textarea."
+      "type": "TextareaHTMLAttributes<HTMLTextAreaElement>",
+      "description": "Passed to the <textarea> \u2014 placeholder, value, onChange, name."
     }
   ],
   "accessibility": [
