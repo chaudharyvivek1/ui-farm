@@ -10,7 +10,7 @@ export default function DemoMessageBubble() {
         side="incoming"
         author="Priya Nair"
         showAuthor
-        avatar="/team/priya.jpg"
+        avatar="data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2732%27 fill=%27%2314b8a6%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2726%27 text-anchor=%27middle%27 fill=%27white%27%3EPN%3C/text%3E%3C/svg%3E"
         time="10:42"
         content="Rohit, the Meridian Retail invoice INV-2041 is ready for review — ₹1,24,500 with GST."
       />

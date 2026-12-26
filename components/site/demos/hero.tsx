@@ -89,6 +89,7 @@ export default function DemoHero() {
         mediaPosition="none"
         tone="gradient"
         size="lg"
+        headingLevel={2}
         eyebrow="For CA practices"
         title="One workspace for every client filing"
         description="Deadlines, documents and approvals in a single queue — so nothing slips past the 20th."

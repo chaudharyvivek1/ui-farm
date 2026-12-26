@@ -186,10 +186,20 @@ export function Combobox({
     const last = Math.max(filtered.length - 1, 0);
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setOpen(true);
+      /* From the closed state the first press only opens the list, so the
+         first option stays active instead of being skipped. */
+      if (!open) {
+        setOpen(true);
+        setActive(0);
+        return;
+      }
       setActive((index) => Math.min(index + 1, last));
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
+      if (!open) {
+        setOpen(true);
+        return;
+      }
       setActive((index) => Math.max(index - 1, 0));
     } else if (event.key === 'Home' && open) {
       event.preventDefault();
@@ -284,15 +294,25 @@ export function Combobox({
           </span>
         ))}
 
+        {name
+          ? selectedList.map((selected) => (
+              <input
+                key={selected}
+                type="hidden"
+                name={multiple ? `${name}[]` : name}
+                value={selected}
+              />
+            ))
+          : null}
+
         <input
           ref={inputRef}
           id={inputId}
-          name={name}
           type="text"
           role="combobox"
           autoComplete="off"
           aria-expanded={open}
-          aria-controls={listId}
+          aria-controls={open && !loading && filtered.length > 0 ? listId : undefined}
           aria-autocomplete="list"
           aria-activedescendant={
             open && activeOption ? `${listId}-opt-${active}` : undefined
@@ -397,6 +417,7 @@ export function Combobox({
                         id={`${listId}-opt-${index}`}
                         type="button"
                         role="option"
+                        tabIndex={-1}
                         aria-selected={on}
                         disabled={option.disabled}
                         onMouseEnter={() => setActive(index)}

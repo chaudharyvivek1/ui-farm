@@ -104,6 +104,7 @@ export function DatePicker({
   const [view, setView] = React.useState<Date>(() => monthOf(startOfDay(new Date())));
 
   const rootRef = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
   const dayRefs = React.useRef<Map<string, HTMLButtonElement | null>>(new Map());
   const labelId = React.useId();
 
@@ -184,10 +185,12 @@ export function DatePicker({
       commit(next);
       setPending(null);
       setOpen(false);
+      triggerRef.current?.focus();
       return;
     }
     commit(day);
     setOpen(false);
+    triggerRef.current?.focus();
   };
 
   const openPanel = () => {
@@ -234,7 +237,13 @@ export function DatePicker({
     } else return;
 
     event.preventDefault();
-    const target = startOfDay(next);
+    /* Skip days the picker disables (min/max) instead of parking on a
+       disabled button, where focus would silently fail. */
+    const dir = next.getTime() >= active.getTime() ? 1 : -1;
+    let target = startOfDay(next);
+    for (let guard = 0; guard < 400 && isDisabledDay(target); guard += 1) {
+      target = startOfDay(addDays(target, dir));
+    }
     setActive(target);
     setView(monthOf(target));
   };
@@ -261,6 +270,7 @@ export function DatePicker({
 
       <div className="relative">
         <button
+          ref={triggerRef}
           type="button"
           aria-haspopup="dialog"
           aria-expanded={open}

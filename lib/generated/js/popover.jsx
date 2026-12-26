@@ -53,6 +53,7 @@ function Popover({
   }, [side]);
   React.useEffect(() => {
     if (!isOpen) return;
+    if (placed !== side) return;
     const panel = panelRef.current;
     if (!panel) return;
     const rect = panel.getBoundingClientRect();

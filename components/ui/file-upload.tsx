@@ -86,13 +86,32 @@ export function FileUpload({
   const shownError = error ?? rejection;
   const hasRoom = maxFiles === undefined || list.length < maxFiles;
 
+  /* The native picker honours `accept`; a drop does not, so check it here too. */
+  const matchesAccept = (file: File) => {
+    if (!accept) return true;
+    const rules = accept.split(',').map((rule) => rule.trim().toLowerCase()).filter(Boolean);
+    if (rules.length === 0) return true;
+    const name = file.name.toLowerCase();
+    const type = file.type.toLowerCase();
+    return rules.some((rule) => {
+      if (rule.startsWith('.')) return name.endsWith(rule);
+      if (rule.endsWith('/*')) return type.startsWith(rule.slice(0, -1));
+      return type === rule;
+    });
+  };
+
   const take = (picked: FileList | null) => {
     if (!picked || disabled) return;
     const incoming = Array.from(picked);
     const tooBig: string[] = [];
+    const wrongType: string[] = [];
     const accepted: File[] = [];
 
     for (const file of incoming) {
+      if (!matchesAccept(file)) {
+        wrongType.push(file.name);
+        continue;
+      }
       if (maxSize !== undefined && file.size > maxSize) {
         tooBig.push(`${file.name} is ${sizeText(file.size)} (limit ${sizeText(maxSize)})`);
         continue;
@@ -108,9 +127,11 @@ export function FileUpload({
     setRejection(
       tooBig.length > 0
         ? `Not added: ${tooBig.join(', ')}.`
-        : maxFiles !== undefined && accepted.length > room.length
-          ? `Only ${maxFiles} file${maxFiles === 1 ? '' : 's'} allowed.`
-          : '',
+        : wrongType.length > 0
+          ? `Not added: ${wrongType.join(', ')} — this field accepts ${accept}.`
+          : maxFiles !== undefined && accepted.length > room.length
+            ? `Only ${maxFiles} file${maxFiles === 1 ? '' : 's'} allowed.`
+            : '',
     );
 
     if (room.length === 0) return;
@@ -156,8 +177,10 @@ export function FileUpload({
           }
         }}
         onDragOver={(event) => {
-          if (disabled) return;
+          /* Always prevent the browser from opening the file — even when the
+             field is disabled, or the drop would navigate away. */
           event.preventDefault();
+          if (disabled) return;
           setOver(true);
         }}
         onDragLeave={() => setOver(false)}

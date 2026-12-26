@@ -2,6 +2,7 @@
  * hero — JavaScript version.
  * Generated from the TypeScript source by scripts/build-snippets.mjs.
  */
+import * as React from "react";
 import { cx, vars } from "@/lib/ui/props";
 const sizeMap = {
   sm: { pad: "clamp(2.5rem, 6vw, 3.5rem)", title: "clamp(1.75rem, 3.5vw, 2.25rem)", gap: "1.25rem" },
@@ -25,6 +26,7 @@ function Hero({
   mediaPosition = "right",
   tone = "background",
   size = "md",
+  headingLevel = 1,
   className = "",
   style,
   ...props
@@ -55,9 +57,13 @@ function Hero({
               {eyebrow}
             </p> : null}
 
-          <h1 className="text-[length:var(--hero-title)] font-bold leading-[1.05] tracking-tight text-balance text-[var(--foreground)]">
-            {title}
-          </h1>
+          {React.createElement(
+    `h${headingLevel}`,
+    {
+      className: "text-[length:var(--hero-title)] font-bold leading-[1.05] tracking-tight text-balance text-[var(--foreground)]"
+    },
+    title
+  )}
 
           {description ? <p
     className={cx(

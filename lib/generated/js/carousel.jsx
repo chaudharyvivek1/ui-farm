@@ -38,6 +38,7 @@ function Carousel({
   const [index, setIndex] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
   const [edges, setEdges] = React.useState({ start: true, end: false });
+  const offsetOf = (track, slide) => getComputedStyle(track).direction === "rtl" ? -(track.scrollWidth - (slide.offsetLeft + slide.offsetWidth)) : slide.offsetLeft - track.offsetLeft;
   const goTo = React.useCallback(
     (target) => {
       const track = trackRef.current;
@@ -46,7 +47,7 @@ function Carousel({
       const slide = track.children[next];
       if (!slide) return;
       track.scrollTo({
-        left: slide.offsetLeft - track.offsetLeft,
+        left: offsetOf(track, slide),
         behavior: reducedMotion() ? "auto" : "smooth"
       });
       setIndex(next);
@@ -57,15 +58,15 @@ function Carousel({
     const track = trackRef.current;
     if (!track) return;
     const max = track.scrollWidth - track.clientWidth;
+    const scrolled = Math.abs(track.scrollLeft);
     setEdges({
-      start: track.scrollLeft < 8,
-      end: track.scrollLeft >= max - 8
+      start: scrolled < 8,
+      end: scrolled >= max - 8
     });
     let nearest = 0;
     let best = Number.POSITIVE_INFINITY;
     Array.from(track.children).forEach((child, i) => {
-      const offset = child.offsetLeft - track.offsetLeft;
-      const distance = Math.abs(offset - track.scrollLeft);
+      const distance = Math.abs(offsetOf(track, child) - track.scrollLeft);
       if (distance < best) {
         best = distance;
         nearest = i;
@@ -119,6 +120,8 @@ function Carousel({
           <div
     ref={trackRef}
     tabIndex={0}
+    role="group"
+    aria-roledescription="carousel"
     aria-label={`${label} slides`}
     onScroll={onScroll}
     className="flex snap-x snap-mandatory gap-[var(--cr-gap)] overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] motion-safe:scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

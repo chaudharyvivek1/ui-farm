@@ -1027,6 +1027,12 @@ export const components: ComponentMeta[] = [
         "name": "...props",
         "type": "HTMLAttributes<HTMLDivElement>",
         "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+      },
+      {
+        "name": "headingLevel",
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "defaultValue": "1",
+        "description": "Heading level for the title — use 2 when the page already has an h1."
       }
     ],
     "accessibility": [
@@ -3289,7 +3295,7 @@ export const components: ComponentMeta[] = [
       {
         "name": "name",
         "type": "string",
-        "description": "Forwarded to the text input so the tags submit with a form."
+        "description": "Each tag is submitted as a hidden input named `<name>[]`."
       },
       {
         "name": "radius",
@@ -6609,6 +6615,12 @@ export const components: ComponentMeta[] = [
         "name": "...props",
         "type": "HTMLAttributes<HTMLElement>",
         "description": "Everything else goes to the root <section> — id, aria-*, data-*."
+      },
+      {
+        "name": "headingLevel",
+        "type": "1 | 2 | 3 | 4 | 5 | 6",
+        "defaultValue": "1",
+        "description": "Heading level for the title — use 2 when the hero sits under another h1."
       }
     ],
     "accessibility": [
@@ -6960,7 +6972,8 @@ export const components: ComponentMeta[] = [
     ],
     "notes": [
       "The quote is rendered verbatim; do not add quotation marks around it.",
-      "Use the compact variant only for a one-line quote in a logo strip."
+      "Use the compact variant only for a one-line quote in a logo strip.",
+      "`role` is the person's job title (as in the plan's data shape), not an ARIA role: it is destructured out of `...props`, so the root <figure> keeps its default role."
     ],
     "presets": {
       "card": {

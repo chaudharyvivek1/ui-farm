@@ -37,7 +37,7 @@ export type OtpInputProps = Omit<
   separatorAfter?: number;
   /** Accessible name for the group of boxes. */
   label?: string;
-  /** Forwarded to the boxes so the code submits with a form. */
+  /** Submitted as one hidden input holding the whole code. */
   name?: string;
   /** Corner rounding of the boxes: a token name or pixels. */
   radius?: Radius | number;
@@ -137,6 +137,8 @@ export function OtpInput({
       })}
       {...props}
     >
+      {name ? <input type="hidden" name={name} value={current} /> : null}
+
       {chars.map((char, index) => (
         <React.Fragment key={index}>
           <input
@@ -146,7 +148,6 @@ export function OtpInput({
             type={mask ? 'password' : 'text'}
             inputMode={type === 'numeric' ? 'numeric' : 'text'}
             autoComplete={index === 0 ? 'one-time-code' : 'off'}
-            name={name ? `${name}-${index + 1}` : undefined}
             value={char}
             maxLength={1}
             disabled={disabled}

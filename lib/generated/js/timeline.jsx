@@ -67,12 +67,12 @@ function Timeline({
     >
                   {item.title}
                 </p>
-                {item.time ? <time
+                {item.time ? item.dateTime ? <time
       dateTime={item.dateTime}
       className="shrink-0 text-xs text-[var(--muted)]"
     >
-                    {item.time}
-                  </time> : null}
+                      {item.time}
+                    </time> : <span className="shrink-0 text-xs text-[var(--muted)]">{item.time}</span> : null}
               </div>
               {item.description ? <p
       className={cx(

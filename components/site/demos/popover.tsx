@@ -66,7 +66,12 @@ export default function DemoPopover() {
           <p className="text-xs leading-relaxed text-[var(--muted)]">
             Anyone with the link can view the October 2026 ledger.
           </p>
-          <input className={field} readOnly defaultValue="uifarm.app/l/9f2c41" />
+          <input
+            className={field}
+            readOnly
+            aria-label="Shareable ledger link"
+            defaultValue="uifarm.app/l/9f2c41"
+          />
         </div>
       </Popover>
 

@@ -38,7 +38,7 @@ export type TagInputProps = Omit<
   invalid?: boolean;
   /** Disables the field. */
   disabled?: boolean;
-  /** Forwarded to the text input so the tags submit with a form. */
+  /** Each tag is submitted as a hidden input named `<name>[]`. */
   name?: string;
   /** Corner rounding of the field and the tags: a token name or pixels. */
   radius?: Radius | number;
@@ -204,7 +204,6 @@ export function TagInput({
         <input
           ref={inputRef}
           type="text"
-          name={name}
           autoComplete="off"
           disabled={disabled}
           value={query}
@@ -231,7 +230,11 @@ export function TagInput({
             }
             if (event.key === 'Escape') setFocused(false);
           }}
-          onBlur={() => {
+          onBlur={(event) => {
+            /* Clicking a suggestion moves focus to that button — do not commit
+               the half-typed text first, or the suggestion can never be picked. */
+            const next = event.relatedTarget as Node | null;
+            if (next && rootRef.current?.contains(next)) return;
             if (query.trim()) add(query);
           }}
           onFocus={() => setFocused(true)}
@@ -266,6 +269,12 @@ export function TagInput({
           ))}
         </div>
       ) : null}
+
+      {name
+        ? tags.map((tag) => (
+            <input key={`${tag}-${tag.length}`} type="hidden" name={`${name}[]`} value={tag} />
+          ))
+        : null}
 
       {notice ? (
         <p role="status" className="mt-1 text-xs text-[var(--muted)]">

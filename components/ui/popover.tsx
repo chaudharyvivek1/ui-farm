@@ -107,6 +107,9 @@ export function Popover({
 
   React.useEffect(() => {
     if (!isOpen) return;
+    /* Once flipped, leave it: re-measuring the flipped panel would flip it back
+       and the two states would fight each other forever. */
+    if (placed !== side) return;
     const panel = panelRef.current;
     if (!panel) return;
 

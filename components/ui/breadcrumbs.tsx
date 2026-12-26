@@ -44,7 +44,7 @@ export function Breadcrumbs({
 
   if (items.length === 0) return null;
 
-  const collapsed = !expanded && items.length > maxItems;
+  const collapsed = !expanded && maxItems >= 2 && items.length > maxItems;
   const tailCount = Math.max(1, maxItems - 2);
   const tailStart = Math.max(1, items.length - tailCount);
   const visible: number[] = collapsed

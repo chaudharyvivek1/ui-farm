@@ -118,10 +118,18 @@ function Combobox({
     const last = Math.max(filtered.length - 1, 0);
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setOpen(true);
+      if (!open) {
+        setOpen(true);
+        setActive(0);
+        return;
+      }
       setActive((index) => Math.min(index + 1, last));
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
+      if (!open) {
+        setOpen(true);
+        return;
+      }
       setActive((index) => Math.max(index - 1, 0));
     } else if (event.key === "Home" && open) {
       event.preventDefault();
@@ -202,15 +210,21 @@ function Combobox({
             </button>
           </span>)}
 
+        {name ? selectedList.map((selected2) => <input
+    key={selected2}
+    type="hidden"
+    name={multiple ? `${name}[]` : name}
+    value={selected2}
+  />) : null}
+
         <input
     ref={inputRef}
     id={inputId}
-    name={name}
     type="text"
     role="combobox"
     autoComplete="off"
     aria-expanded={open}
-    aria-controls={listId}
+    aria-controls={open && !loading && filtered.length > 0 ? listId : void 0}
     aria-autocomplete="list"
     aria-activedescendant={open && activeOption ? `${listId}-opt-${active}` : void 0}
     aria-invalid={invalid || void 0}
@@ -301,6 +315,7 @@ function Combobox({
       id={`${listId}-opt-${index}`}
       type="button"
       role="option"
+      tabIndex={-1}
       aria-selected={on}
       disabled={option.disabled}
       onMouseEnter={() => setActive(index)}

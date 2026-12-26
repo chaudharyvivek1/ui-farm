@@ -1824,6 +1824,21 @@ export const controls: Record<string, Control[]> = {
       ],
       "hint": "Where the media sits. 'none' hides the slot even when media is passed.",
       "group": "Content"
+    },
+    {
+      "prop": "headingLevel",
+      "label": "Heading Level",
+      "kind": "segmented",
+      "options": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hint": "Heading level for the title — use 2 when the hero sits under another h1.",
+      "group": "Content"
     }
   ],
   "input": [
@@ -2466,7 +2481,7 @@ export const controls: Record<string, Control[]> = {
       "prop": "name",
       "label": "Name",
       "kind": "text",
-      "hint": "Forwarded to the boxes so the code submits with a form.",
+      "hint": "Submitted as one hidden input holding the whole code.",
       "group": "Content"
     },
     {
@@ -2543,6 +2558,21 @@ export const controls: Record<string, Control[]> = {
       "label": "Divider",
       "kind": "switch",
       "hint": "Hairline under the header.",
+      "group": "Content"
+    },
+    {
+      "prop": "headingLevel",
+      "label": "Heading Level",
+      "kind": "segmented",
+      "options": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hint": "Heading level for the title — use 2 when the page already has an h1.",
       "group": "Content"
     }
   ],
@@ -4336,7 +4366,7 @@ export const controls: Record<string, Control[]> = {
       "prop": "name",
       "label": "Name",
       "kind": "text",
-      "hint": "Forwarded to the text input so the tags submit with a form.",
+      "hint": "Each tag is submitted as a hidden input named `<name>[]`.",
       "group": "Content"
     },
     {

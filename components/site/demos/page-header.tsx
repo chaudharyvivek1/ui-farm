@@ -63,6 +63,7 @@ export default function DemoPageHeader() {
         description="Manage your stores, tax profiles and team access."
         align="center"
         divider
+        headingLevel={2}
       />
     </div>
   );

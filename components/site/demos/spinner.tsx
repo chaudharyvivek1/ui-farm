@@ -27,7 +27,7 @@ export default function DemoSpinner() {
         <Spinner tone="primary" />
         <Spinner tone="accent" />
         <span className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-3 py-1.5 text-sm text-[var(--primary-foreground)]">
-          <Spinner tone="current" size="sm" label="Posting invoice" />
+          <Spinner tone="current" size="sm" />
           Posting invoice
         </span>
       </Row>

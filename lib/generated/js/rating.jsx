@@ -56,9 +56,16 @@ function Rating({
   const summary = count !== void 0 ? `${valueText} of ${max} - ${count.toLocaleString("en-IN")} reviews` : `${valueText} of ${max}`;
   const stars = Array.from({ length: max }, (_, index) => index + 1);
   const tabbable = Math.max(1, Math.ceil(current));
+  const groupRef = React.useRef(null);
+  const focusStar = (next) => {
+    const buttons = groupRef.current?.querySelectorAll('button[role="radio"]');
+    const target = Math.min(max, Math.max(1, Math.ceil(next)));
+    buttons?.[target - 1]?.focus();
+  };
   const nudge = (delta) => {
     const next = clamp(current + delta, 0, max);
     commit(next);
+    focusStar(next);
   };
   return <div
     className={cx("flex flex-wrap items-center gap-2", className)}
@@ -70,6 +77,7 @@ function Rating({
     {...props}
   >
       <div
+    ref={groupRef}
     role={readOnly ? "img" : "radiogroup"}
     aria-label={readOnly ? `${label}: ${summary}` : label}
     aria-disabled={disabled || void 0}
@@ -108,7 +116,7 @@ function Rating({
         }
       }}
       onMouseLeave={() => setHover(null)}
-      onClick={() => commit(shown === star && step === 1 ? 0 : star)}
+      onClick={() => commit(current === star && step === 1 ? 0 : star)}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight" || event.key === "ArrowUp") {
           event.preventDefault();

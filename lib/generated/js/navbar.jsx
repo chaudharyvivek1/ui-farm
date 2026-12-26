@@ -82,7 +82,6 @@ function Navbar({
                   <a
         href={link.href}
         aria-current={active ? "page" : void 0}
-        aria-haspopup="true"
         onClick={() => onNavigate?.(link)}
         className={cx(triggerClass, "inline-flex items-center gap-1")}
       >

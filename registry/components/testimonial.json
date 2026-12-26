@@ -5,11 +5,11 @@
   "status": "new",
   "since": "0.2.0",
   "summary": "Quote card with author, role, company, avatar and an optional rating and logo.",
-  "overview": "Social proof in the smallest honest form: a quote, who said it, where they work and a link if there is one. Card, large-quote and compact variants, a rating slot and a company logo slot. No invented testimonials — the component only renders what you pass.",
+  "overview": "Social proof in the smallest honest form: a quote, who said it, where they work and a link if there is one. Card, large-quote and compact variants, a rating slot and a company logo slot. No invented testimonials \u2014 the component only renders what you pass.",
   "whenToUse": [
     "Landing pages and pricing pages.",
     "Case study sidebars and logo strips (compact).",
-    "Not for quotes longer than about 60 words — use a case study block. An anonymous quote is worth nothing."
+    "Not for quotes longer than about 60 words \u2014 use a case study block. An anonymous quote is worth nothing."
   ],
   "client": false,
   "angularFile": "testimonial.component.ts",
@@ -83,7 +83,8 @@
   ],
   "notes": [
     "The quote is rendered verbatim; do not add quotation marks around it.",
-    "Use the compact variant only for a one-line quote in a logo strip."
+    "Use the compact variant only for a one-line quote in a logo strip.",
+    "`role` is the person's job title (as in the plan's data shape), not an ARIA role: it is destructured out of `...props`, so the root <figure> keeps its default role."
   ],
   "presets": {
     "card": {

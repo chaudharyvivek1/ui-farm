@@ -13,6 +13,14 @@ const clients: ComboboxOption[] = [
   { value: 'ganga', label: 'Ganga Cement Works', description: 'GSTIN 09AAACG2345L1Z1', group: 'Manufacturing' },
 ];
 
+const states = [
+  { value: '27', label: '27 — Maharashtra' },
+  { value: '29', label: '29 — Karnataka' },
+  { value: '33', label: '33 — Tamil Nadu' },
+  { value: '07', label: '07 — Delhi' },
+  { value: '24', label: '24 — Gujarat' },
+];
+
 const assignees: ComboboxOption[] = [
   { value: 'priya', label: 'Priya Nair' },
   { value: 'rohit', label: 'Rohit Sharma' },
@@ -50,9 +58,10 @@ export default function DemoCombobox() {
 
       <Combobox
         label="GST state code"
-        options={clients.slice(0, 3)}
+        options={states}
         invalid
         placeholder="Pick a state"
+        emptyText="No state matches that code."
       />
     </div>
   );

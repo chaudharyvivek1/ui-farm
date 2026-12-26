@@ -26,6 +26,7 @@ function TagInput({
   allowDuplicates = false,
   delimiters = [",", "Enter"],
   label,
+  hint,
   size = "md",
   invalid = false,
   disabled = false,
@@ -146,7 +147,6 @@ function TagInput({
         <input
     ref={inputRef}
     type="text"
-    name={name}
     autoComplete="off"
     disabled={disabled}
     value={query}
@@ -173,7 +173,9 @@ function TagInput({
       }
       if (event.key === "Escape") setFocused(false);
     }}
-    onBlur={() => {
+    onBlur={(event) => {
+      const next = event.relatedTarget;
+      if (next && rootRef.current?.contains(next)) return;
       if (query.trim()) add(query);
     }}
     onFocus={() => setFocused(true)}
@@ -205,9 +207,11 @@ function TagInput({
             </button>)}
         </div> : null}
 
+      {name ? tags.map((tag) => <input key={`${tag}-${tag.length}`} type="hidden" name={`${name}[]`} value={tag} />) : null}
+
       {notice ? <p role="status" className="mt-1 text-xs text-[var(--muted)]">
           {notice}
-        </p> : null}
+        </p> : hint ? <p className="mt-1 text-xs text-[var(--muted)]">{hint}</p> : null}
     </div>;
 }
 var stdin_default = TagInput;

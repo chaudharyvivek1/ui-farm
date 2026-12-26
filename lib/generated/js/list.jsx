@@ -34,7 +34,7 @@ function List({
     cards && "rounded-[var(--ls-radius)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]",
     cards && "hover:border-[var(--primary)]/40",
     !cards && "hover:bg-[var(--surface-muted)]",
-    selectable && "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]",
     selectedId === item.id && "bg-[var(--primary)]/10",
     item.disabled && "pointer-events-none opacity-50"
   );
@@ -81,6 +81,7 @@ function List({
       "--ls-gap": gapOf(gap),
       ...style
     })}
+    aria-busy={loading || void 0}
     {...props}
   >
       {header ? <div className="mb-2 flex items-center justify-between gap-3">{header}</div> : null}
@@ -100,6 +101,10 @@ function List({
     className={rowClass(item)}
     aria-current={selectedId === item.id ? "true" : void 0}
     aria-disabled={item.disabled || void 0}
+    tabIndex={item.disabled ? -1 : void 0}
+    onClick={(event) => {
+      if (item.disabled) event.preventDefault();
+    }}
   >
                   {renderItem ? renderItem(item) : rowBody(item)}
                 </a> : <div className={rowClass(item)} aria-disabled={item.disabled || void 0}>

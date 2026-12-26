@@ -72,7 +72,7 @@ function MessageBubble({
             {time}
             {status === "sending" ? <span>sending</span> : null}
             {status === "sent" ? <span>sent</span> : null}
-            {status === "failed" ? <span className="text-[var(--danger)]">failed, retry</span> : null}
+            {status === "failed" ? <span className="text-[var(--danger)]">not delivered</span> : null}
           </p> : null}
       </div>
     </div>;

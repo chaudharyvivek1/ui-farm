@@ -88,7 +88,6 @@ export function Stepper({
       {steps.map((step, index) => {
         const status = statusOf(step, index, current);
         const last = index === steps.length - 1;
-        const done = status === 'complete' || status === 'error';
         const interactive = clickable && status === 'complete' && !step.disabled && !!onStepClick;
 
         const marker = (

@@ -106,12 +106,16 @@ export function Timeline({
                   {item.title}
                 </p>
                 {item.time ? (
-                  <time
-                    dateTime={item.dateTime}
-                    className="shrink-0 text-xs text-[var(--muted)]"
-                  >
-                    {item.time}
-                  </time>
+                  item.dateTime ? (
+                    <time
+                      dateTime={item.dateTime}
+                      className="shrink-0 text-xs text-[var(--muted)]"
+                    >
+                      {item.time}
+                    </time>
+                  ) : (
+                    <span className="shrink-0 text-xs text-[var(--muted)]">{item.time}</span>
+                  )
                 ) : null}
               </div>
               {item.description ? (

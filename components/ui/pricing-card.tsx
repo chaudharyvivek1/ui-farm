@@ -10,9 +10,6 @@ export type PricingFeature = {
   note?: string;
 };
 
-/** Alias kept for the name the plan gives the feature shape. */
-export type Feature = PricingFeature;
-
 export type PricingCardRadius = Extract<Radius, 'none' | 'md' | 'lg' | 'xl'>;
 
 export type PricingCardProps = React.HTMLAttributes<HTMLDivElement> & {
@@ -162,6 +159,7 @@ export function PricingCard({
                   {missing ? <CrossIcon /> : <CheckIcon />}
                 </span>
                 <span className="min-w-0">
+                  {missing ? <span className="sr-only">Not included: </span> : null}
                   {f.label}
                   {f.note ? (
                     <span className="block text-xs text-[var(--muted)]">{f.note}</span>

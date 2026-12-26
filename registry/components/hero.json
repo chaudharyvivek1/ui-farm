@@ -8,7 +8,7 @@
   "overview": "The top of a landing page in one component with slots: an eyebrow, an h1, a subline, a primary and a secondary action, a media slot and a row of logos or avatars as proof. Alignment, media position, background treatment and size are props, so the same block covers a split launch page and a centred announcement. `mediaPosition=\"none\"` hides the media slot even when `media` is passed.",
   "whenToUse": [
     "The top of a marketing page, a product launch or a feature landing page.",
-    "One hero per page — it owns the page's only h1.",
+    "One hero per page \u2014 it owns the page's only h1.",
     "Not inside an app; that is a Page Header."
   ],
   "client": false,
@@ -85,12 +85,18 @@
     {
       "name": "...props",
       "type": "HTMLAttributes<HTMLElement>",
-      "description": "Everything else goes to the root <section> — id, aria-*, data-*."
+      "description": "Everything else goes to the root <section> \u2014 id, aria-*, data-*."
+    },
+    {
+      "name": "headingLevel",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "defaultValue": "1",
+      "description": "Heading level for the title \u2014 use 2 when the hero sits under another h1."
     }
   ],
   "accessibility": [
     "One h1 per page and this is it; the eyebrow is a paragraph, not a heading.",
-    "Text stays left-aligned by default — centred paragraphs over three lines are hard to read.",
+    "Text stays left-aligned by default \u2014 centred paragraphs over three lines are hard to read.",
     "The media slot needs real alt text, or aria-hidden when it is decorative.",
     "Buttons in the action row are in reading order: primary first."
   ],

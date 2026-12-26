@@ -30,6 +30,8 @@ export type HeroProps = React.HTMLAttributes<HTMLElement> & {
   tone?: HeroTone;
   /** Vertical padding and headline scale. */
   size?: HeroSize;
+  /** Heading level for the title — use 2 when the hero sits under another h1. */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
 const sizeMap: Record<HeroSize, { pad: string; title: string; gap: string }> = {
@@ -58,6 +60,7 @@ export function Hero({
   mediaPosition = 'right',
   tone = 'background',
   size = 'md',
+  headingLevel = 1,
   className = '',
   style,
   ...props
@@ -92,9 +95,14 @@ export function Hero({
             </p>
           ) : null}
 
-          <h1 className="text-[length:var(--hero-title)] font-bold leading-[1.05] tracking-tight text-balance text-[var(--foreground)]">
-            {title}
-          </h1>
+          {React.createElement(
+            `h${headingLevel}`,
+            {
+              className:
+                'text-[length:var(--hero-title)] font-bold leading-[1.05] tracking-tight text-balance text-[var(--foreground)]',
+            },
+            title,
+          )}
 
           {description ? (
             <p

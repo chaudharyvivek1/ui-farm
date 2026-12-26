@@ -191,6 +191,9 @@ export function TreeView({
             onClick={() => {
               if (node.disabled) return;
               setFocusedId(node.id);
+              /* Clicking should also move focus to the row, so the arrow keys
+                 work straight away. */
+              refs.current.get(node.id)?.focus();
               onSelect?.(node);
               if (hasKids) toggle(entry);
             }}

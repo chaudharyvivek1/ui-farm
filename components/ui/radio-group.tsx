@@ -94,7 +94,6 @@ export function RadioGroup({
         ...(style as Record<string, string>),
       })}
       aria-describedby={error || hint ? messageId : undefined}
-      aria-invalid={error ? true : undefined}
       disabled={disabled}
       {...props}
     >
@@ -105,7 +104,7 @@ export function RadioGroup({
         </legend>
       ) : null}
       {hint ? (
-        <p id={error ? undefined : messageId} className="text-xs text-[var(--muted)]">
+        <p id={messageId} className="text-xs text-[var(--muted)]">
           {hint}
         </p>
       ) : null}
@@ -154,6 +153,7 @@ export function RadioGroup({
                     checked={checked}
                     disabled={optionDisabled}
                     required={required}
+                    aria-invalid={error ? true : undefined}
                     onChange={() => select(option.value)}
                     className="mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-[var(--border-strong)] bg-[var(--surface)] transition-colors checked:border-[var(--primary)] checked:bg-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:cursor-not-allowed"
                   />
@@ -188,6 +188,7 @@ export function RadioGroup({
                   checked={checked}
                   disabled={optionDisabled}
                   required={required}
+                  aria-invalid={error ? true : undefined}
                   onChange={() => select(option.value)}
                   className="mt-0.5 size-4 shrink-0 cursor-pointer appearance-none rounded-full border border-[var(--border-strong)] bg-[var(--surface)] transition-colors checked:border-[var(--primary)] checked:bg-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:cursor-not-allowed"
                 />

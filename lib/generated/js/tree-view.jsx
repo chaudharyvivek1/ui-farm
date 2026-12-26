@@ -131,6 +131,7 @@ function TreeView({
       onClick={() => {
         if (node.disabled) return;
         setFocusedId(node.id);
+        refs.current.get(node.id)?.focus();
         onSelect?.(node);
         if (hasKids) toggle(entry);
       }}

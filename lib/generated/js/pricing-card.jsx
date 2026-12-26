@@ -102,6 +102,7 @@ function PricingCard({
                   {missing ? <CrossIcon /> : <CheckIcon />}
                 </span>
                 <span className="min-w-0">
+                  {missing ? <span className="sr-only">Not included: </span> : null}
                   {f.label}
                   {f.note ? <span className="block text-xs text-[var(--muted)]">{f.note}</span> : null}
                 </span>

@@ -2,6 +2,7 @@
  * page-header — JavaScript version.
  * Generated from the TypeScript source by scripts/build-snippets.mjs.
  */
+import * as React from "react";
 import { cx } from "@/lib/ui/props";
 import { Breadcrumbs } from "./breadcrumbs";
 function PageHeader({
@@ -12,6 +13,7 @@ function PageHeader({
   align = "start",
   divider = false,
   sticky = false,
+  headingLevel = 1,
   className = "",
   children,
   ...props
@@ -37,9 +39,13 @@ function PageHeader({
     )}
   >
         <div className="min-w-0 space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
-            {title}
-          </h1>
+          {React.createElement(
+    `h${headingLevel}`,
+    {
+      className: "text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl"
+    },
+    title
+  )}
           {description ? <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{description}</p> : null}
         </div>
         {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}

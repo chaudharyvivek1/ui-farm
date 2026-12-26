@@ -78,8 +78,7 @@ export function List({
         'rounded-[var(--ls-radius)] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)]',
       cards && 'hover:border-[var(--primary)]/40',
       !cards && 'hover:bg-[var(--surface-muted)]',
-      selectable &&
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]',
       selectedId === item.id && 'bg-[var(--primary)]/10',
       item.disabled && 'pointer-events-none opacity-50',
     );
@@ -149,6 +148,7 @@ export function List({
         '--ls-gap': gapOf(gap),
         ...(style as Record<string, string>),
       })}
+      aria-busy={loading || undefined}
       {...props}
     >
       {header ? (
@@ -179,6 +179,10 @@ export function List({
                   className={rowClass(item)}
                   aria-current={selectedId === item.id ? 'true' : undefined}
                   aria-disabled={item.disabled || undefined}
+                  tabIndex={item.disabled ? -1 : undefined}
+                  onClick={(event) => {
+                    if (item.disabled) event.preventDefault();
+                  }}
                 >
                   {renderItem ? renderItem(item) : rowBody(item)}
                 </a>

@@ -5,7 +5,7 @@
   "status": "new",
   "since": "0.2.0",
   "summary": "Chips inside a text field: type, press Enter or comma, backspace to remove, suggestions optional.",
-  "overview": "For keywords, labels and recipients — any free-form list. The component owns the chip list, the dedupe rule, the `max` and `maxLength` caps and the backspace rule that removes the last chip only when the input is empty. Suggestions are filtered as you type and shown under the field; text left in the input is added on blur.",
+  "overview": "For keywords, labels and recipients \u2014 any free-form list. The component owns the chip list, the dedupe rule, the `max` and `maxLength` caps and the backspace rule that removes the last chip only when the input is empty. Suggestions are filtered as you type and shown under the field; text left in the input is added on blur.",
   "whenToUse": [
     "Free-form lists the user invents: labels, keywords, emails.",
     "When the list is short enough to see.",
@@ -97,7 +97,7 @@
     {
       "name": "name",
       "type": "string",
-      "description": "Forwarded to the text input so the tags submit with a form."
+      "description": "Each tag is submitted as a hidden input named `<name>[]`."
     },
     {
       "name": "radius",
@@ -114,7 +114,7 @@
     {
       "name": "...props",
       "type": "HTMLAttributes<HTMLDivElement>",
-      "description": "Everything else goes to the root <div> — style, id, aria-*."
+      "description": "Everything else goes to the root <div> \u2014 style, id, aria-*."
     }
   ],
   "accessibility": [

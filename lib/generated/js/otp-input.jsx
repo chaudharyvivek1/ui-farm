@@ -86,6 +86,8 @@ function OtpInput({
     })}
     {...props}
   >
+      {name ? <input type="hidden" name={name} value={current} /> : null}
+
       {chars.map((char, index) => <React.Fragment key={index}>
           <input
     ref={(node) => {
@@ -94,7 +96,6 @@ function OtpInput({
     type={mask ? "password" : "text"}
     inputMode={type === "numeric" ? "numeric" : "text"}
     autoComplete={index === 0 ? "one-time-code" : "off"}
-    name={name ? `${name}-${index + 1}` : void 0}
     value={char}
     maxLength={1}
     disabled={disabled}

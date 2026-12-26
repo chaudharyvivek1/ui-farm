@@ -30,7 +30,8 @@ export default function DemoChatWidget() {
   return (
     <div className="relative min-h-[420px] rounded-[var(--radius-lg)] border border-dashed border-[var(--border)] p-6">
       <p className="text-sm text-[var(--muted)]">
-        The widget sits in the corner of the page. This dashed box is the viewport for the demo.
+        The widget pins itself to the bottom-right corner of the viewport, so it floats over this
+        page — use the launcher to open it, Escape to close.
       </p>
 
       <ChatWidget

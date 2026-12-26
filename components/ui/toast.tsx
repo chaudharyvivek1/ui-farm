@@ -170,11 +170,16 @@ export function Toast({
   const [paused, setPaused] = React.useState(false);
   const timed = duration > 0 && tone !== 'loading';
 
+  /* Keep the latest onClose in a ref: the provider passes a fresh closure on
+     every render, and a new dependency would restart the timer each time. */
+  const closeRef = React.useRef(onClose);
+  closeRef.current = onClose;
+
   React.useEffect(() => {
     if (!timed || paused) return;
-    const timer = window.setTimeout(() => onClose?.(), duration);
+    const timer = window.setTimeout(() => closeRef.current?.(), duration);
     return () => window.clearTimeout(timer);
-  }, [timed, paused, duration, onClose]);
+  }, [timed, paused, duration]);
 
   return (
     <div

@@ -26,7 +26,7 @@ const seed: ChatMessage[] = [
     time: '10:44',
     status: 'sent',
     content: 'Sent, with the signed PO attached.',
-    attachments: [{ name: 'PO-2041-meridian.pdf', url: '/files/po-2041.pdf', size: 248320 }],
+    attachments: [{ name: 'PO-2041-meridian.pdf', url: 'https://example.com/po-2041.pdf', size: 248320 }],
   },
 ];
 

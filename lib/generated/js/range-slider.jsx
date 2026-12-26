@@ -34,6 +34,7 @@ const rangeInput = cx(
   "[&::-moz-range-thumb]:bg-[var(--surface)] [&::-moz-range-thumb]:shadow-[var(--shadow-sm)]",
   "[&::-moz-range-thumb]:ring-2 [&::-moz-range-thumb]:ring-[var(--rsl-fill)]",
   "focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-moz-range-thumb]:ring-4",
+  "focus-visible:[&::-webkit-slider-thumb]:ring-[var(--ring)] focus-visible:[&::-moz-range-thumb]:ring-[var(--ring)]",
   "disabled:cursor-not-allowed disabled:opacity-60"
 );
 function RangeSlider({
@@ -109,8 +110,8 @@ function RangeSlider({
       aria-valuetext={text(current)}
       onChange={(event) => {
         const next = Number(event.target.value);
-        if (which === "low") set([Math.min(next, high - minGap), high]);
-        else set([low, Math.max(next, low + minGap)]);
+        if (which === "low") set([Math.max(min, Math.min(next, high - minGap)), high]);
+        else set([low, Math.min(max, Math.max(next, low + minGap))]);
       }}
       className={rangeInput}
     />;

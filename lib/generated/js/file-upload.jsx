@@ -37,12 +37,29 @@ function FileUpload({
   const list = files ?? innerFiles;
   const shownError = error ?? rejection;
   const hasRoom = maxFiles === void 0 || list.length < maxFiles;
+  const matchesAccept = (file) => {
+    if (!accept) return true;
+    const rules = accept.split(",").map((rule) => rule.trim().toLowerCase()).filter(Boolean);
+    if (rules.length === 0) return true;
+    const name = file.name.toLowerCase();
+    const type = file.type.toLowerCase();
+    return rules.some((rule) => {
+      if (rule.startsWith(".")) return name.endsWith(rule);
+      if (rule.endsWith("/*")) return type.startsWith(rule.slice(0, -1));
+      return type === rule;
+    });
+  };
   const take = (picked) => {
     if (!picked || disabled) return;
     const incoming = Array.from(picked);
     const tooBig = [];
+    const wrongType = [];
     const accepted = [];
     for (const file of incoming) {
+      if (!matchesAccept(file)) {
+        wrongType.push(file.name);
+        continue;
+      }
       if (maxSize !== void 0 && file.size > maxSize) {
         tooBig.push(`${file.name} is ${sizeText(file.size)} (limit ${sizeText(maxSize)})`);
         continue;
@@ -51,7 +68,7 @@ function FileUpload({
     }
     const room = maxFiles === void 0 ? accepted : accepted.slice(0, Math.max(0, maxFiles - list.length));
     setRejection(
-      tooBig.length > 0 ? `Not added: ${tooBig.join(", ")}.` : maxFiles !== void 0 && accepted.length > room.length ? `Only ${maxFiles} file${maxFiles === 1 ? "" : "s"} allowed.` : ""
+      tooBig.length > 0 ? `Not added: ${tooBig.join(", ")}.` : wrongType.length > 0 ? `Not added: ${wrongType.join(", ")} \u2014 this field accepts ${accept}.` : maxFiles !== void 0 && accepted.length > room.length ? `Only ${maxFiles} file${maxFiles === 1 ? "" : "s"} allowed.` : ""
     );
     if (room.length === 0) return;
     if (files === void 0) {
@@ -92,8 +109,8 @@ function FileUpload({
       }
     }}
     onDragOver={(event) => {
-      if (disabled) return;
       event.preventDefault();
+      if (disabled) return;
       setOver(true);
     }}
     onDragLeave={() => setOver(false)}

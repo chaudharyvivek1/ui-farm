@@ -64,9 +64,17 @@ function Brand() {
 }
 
 function Newsletter() {
+  const [done, setDone] = React.useState(false);
+
   return (
     <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-muted)] p-5 sm:p-6">
-      <form className="flex flex-col gap-3 sm:flex-row sm:items-end">
+      <form
+        className="flex flex-col gap-3 sm:flex-row sm:items-end"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setDone(true);
+        }}
+      >
         <div className="min-w-0 flex-1 space-y-1.5">
           <label
             htmlFor="footer-newsletter-email"
@@ -82,12 +90,17 @@ function Newsletter() {
           />
         </div>
         <button
-          type="button"
+          type="submit"
           className="h-10 shrink-0 rounded-full bg-[var(--primary)] px-5 text-sm font-medium text-[var(--primary-foreground)] transition-colors hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-muted)]"
         >
-          Subscribe
+          {done ? 'Subscribed' : 'Subscribe'}
         </button>
       </form>
+      {done ? (
+        <p role="status" className="mt-2 text-xs text-[var(--success)]">
+          Thanks — the next issue lands on the 1st.
+        </p>
+      ) : null}
     </div>
   );
 }

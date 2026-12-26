@@ -10,7 +10,7 @@
     "Every page below the top level of an app.",
     "Detail pages, settings pages and list pages with filters.",
     "Not when it would repeat the page name the navbar already shows as current.",
-    "Not as a hero — marketing needs a Hero, not a page header."
+    "Not as a hero \u2014 marketing needs a Hero, not a page header."
   ],
   "client": false,
   "angularFile": "page-header.component.ts",
@@ -71,7 +71,13 @@
     {
       "name": "...props",
       "type": "HTMLAttributes<HTMLDivElement>",
-      "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+      "description": "Everything else goes to the root <div> \u2014 id, aria-*, data-*."
+    },
+    {
+      "name": "headingLevel",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "defaultValue": "1",
+      "description": "Heading level for the title \u2014 use 2 when the page already has an h1."
     }
   ],
   "accessibility": [

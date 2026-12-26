@@ -120,6 +120,9 @@ function CommandPalette({
           </svg>
           <input
     autoFocus
+    role="combobox"
+    aria-expanded="true"
+    aria-autocomplete="list"
     value={query}
     onChange={(event) => {
       setQuery(event.target.value);

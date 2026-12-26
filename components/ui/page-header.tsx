@@ -22,6 +22,8 @@ export type PageHeaderProps = React.HTMLAttributes<HTMLDivElement> & {
   divider?: boolean;
   /** Pins the header under the navbar. */
   sticky?: boolean;
+  /** Heading level for the title — use 2 when the page already has an h1. */
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
 export function PageHeader({
@@ -32,6 +34,7 @@ export function PageHeader({
   align = 'start',
   divider = false,
   sticky = false,
+  headingLevel = 1,
   className = '',
   children,
   ...props
@@ -60,9 +63,14 @@ export function PageHeader({
         )}
       >
         <div className="min-w-0 space-y-1.5">
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl">
-            {title}
-          </h1>
+          {React.createElement(
+            `h${headingLevel}`,
+            {
+              className:
+                'text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl',
+            },
+            title,
+          )}
           {description ? (
             <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)]">{description}</p>
           ) : null}

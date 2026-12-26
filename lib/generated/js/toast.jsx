@@ -112,11 +112,13 @@ function Toast({
 }) {
   const [paused, setPaused] = React.useState(false);
   const timed = duration > 0 && tone !== "loading";
+  const closeRef = React.useRef(onClose);
+  closeRef.current = onClose;
   React.useEffect(() => {
     if (!timed || paused) return;
-    const timer = window.setTimeout(() => onClose?.(), duration);
+    const timer = window.setTimeout(() => closeRef.current?.(), duration);
     return () => window.clearTimeout(timer);
-  }, [timed, paused, duration, onClose]);
+  }, [timed, paused, duration]);
   return <div
     role={tone === "danger" ? "alert" : "status"}
     aria-live={tone === "danger" ? "assertive" : "polite"}

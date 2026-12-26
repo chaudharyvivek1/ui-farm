@@ -125,7 +125,7 @@ export function Pagination({
         <label className="flex items-center gap-2 text-sm text-[var(--muted)]">
           <span className="whitespace-nowrap">Rows per page</span>
           <select
-            value={pageSize}
+            value={pageSize ?? pageSizeOptions[0]}
             disabled={disabled}
             onChange={(event) => onPageSizeChange?.(Number(event.target.value))}
             className="h-[var(--pg-h)] rounded-[var(--pg-radius)] border border-[var(--border-strong)] bg-[var(--surface)] px-2 text-sm text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
@@ -161,7 +161,13 @@ export function Pagination({
 
         {cells.map((cell, index) => {
           if (cell === 'gap') {
-            const backwards = index < cells.indexOf(current);
+            /* Compare with the nearest page number before this gap — when the
+               current page is the last one it is not in `cells` at all. */
+            const before = cells
+              .slice(0, index)
+              .reverse()
+              .find((entry): entry is number => typeof entry === 'number');
+            const backwards = before !== undefined && before < current;
             const target = backwards ? current - 5 : current + 5;
             const clamped = Math.min(Math.max(target, 1), pages);
             return (

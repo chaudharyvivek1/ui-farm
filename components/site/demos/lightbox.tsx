@@ -90,5 +90,17 @@ export default function DemoLightbox() {
 
 /** Rendered by the Studio canvas with the props from the control panel. */
 export function Preview(props: Record<string, unknown>) {
-  return <Lightbox {...({ open: true, ...props } as unknown as LightboxProps)} />;
+  /* The canvas opens the gallery; Escape or the close button must be able to
+     close it, so `open` is local state that follows the control. */
+  const propOpen = typeof props.open === 'boolean' ? props.open : true;
+  const [open, setOpen] = React.useState(propOpen);
+  React.useEffect(() => setOpen(propOpen), [propOpen]);
+
+  return (
+    <Lightbox
+      {...(props as unknown as LightboxProps)}
+      open={open}
+      onOpenChange={setOpen}
+    />
+  );
 }
