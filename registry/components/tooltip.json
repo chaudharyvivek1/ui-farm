@@ -17,7 +17,7 @@
     {
       "name": "label",
       "type": "string",
-      "description": "Tooltip text. Keep it to one line."
+      "description": "Tooltip text. Keep it short — one line."
     },
     {
       "name": "side",
@@ -27,8 +27,14 @@
     },
     {
       "name": "children",
-      "type": "ReactElement",
-      "description": "A single focusable element."
+      "type": "React.ReactElement",
+      "description": "The single focusable element the tooltip describes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Extra classes on the wrapper span."
     }
   ],
   "accessibility": [

@@ -3,8 +3,8 @@
   "name": "Dropdown Menu",
   "category": "Navigation",
   "status": "existing",
-  "summary": "Action menu with sections, shortcuts, destructive items and keyboard support.",
-  "overview": "A small menu anchored to a trigger: row actions in a table, an account menu, a \"more\" button. Items can be plain actions, links or destructive actions, and can be grouped under headings with dividers. Escape closes it, arrow keys move between items, and a click outside dismisses it.",
+  "summary": "Action menu with sections, shortcuts, checkbox items, submenus, destructive items and keyboard support.",
+  "overview": "A small menu anchored to a trigger: row actions in a table, an account menu, a \"more\" button. Items can be plain actions, links, destructive actions or checkbox items, and can be grouped under headings with dividers or nested into submenus up to `maxDepth`. Escape closes it and returns focus to the trigger, arrow keys move between items, and a click outside dismisses it.",
   "whenToUse": [
     "Row actions in a table when there are more than two.",
     "Account and settings menus in a header.",
@@ -18,13 +18,13 @@
   "props": [
     {
       "name": "trigger",
-      "type": "ReactElement",
-      "description": "The element that opens the menu. Receives the click handler and ARIA attributes."
+      "type": "React.ReactElement",
+      "description": "The element that opens the menu. Receives the click handler and ARIA."
     },
     {
       "name": "items",
       "type": "DropdownItem[]",
-      "description": "Flat list: label, onClick, href, icon, danger, disabled, separatorBefore, shortcut."
+      "description": "Flat list: label, onClick, href, icon, danger, disabled, separatorBefore, shortcut, checked, items (nested)."
     },
     {
       "name": "sections",
@@ -41,12 +41,30 @@
       "name": "width",
       "type": "string",
       "defaultValue": "'w-52'",
-      "description": "Tailwind width class for the panel."
+      "description": "Menu width, e.g. \"w-56\"."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Item height and text size."
+    },
+    {
+      "name": "maxDepth",
+      "type": "number",
+      "defaultValue": "2",
+      "description": "How many levels of menu may render. 1 flattens submenus, 2 allows one."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Merged onto the wrapper."
     }
   ],
   "accessibility": [
     "role=\"menu\" / role=\"menuitem\" with aria-haspopup and aria-expanded on the trigger.",
-    "Escape closes the menu; Arrow Up and Arrow Down cycle through the enabled items.",
+    "Escape closes the menu and returns focus to the trigger instead of dropping it on <body>; Arrow Up and Arrow Down cycle through the enabled items.",
+    "Checkbox items are role=\"menuitemcheckbox\" with aria-checked; submenu parents carry aria-haspopup=\"menu\" and aria-expanded.",
     "Disabled items stay in the DOM with aria-disabled so the menu does not reflow."
   ]
 }

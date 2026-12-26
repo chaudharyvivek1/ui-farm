@@ -3,8 +3,8 @@
   "name": "Currency Input",
   "category": "Forms",
   "status": "existing",
-  "summary": "Money field — two decimals, grouped thousands and a currency symbol.",
-  "overview": "A NumberInput with the settings that are almost always right for money: two decimals, Indian grouping, no negatives, and the symbol rendered inside the field. Pass `symbol` for a different currency and `allowNegative` for refunds or adjustments.",
+  "summary": "Money field — two decimals, grouped thousands and a currency symbol resolved from the locale.",
+  "overview": "A NumberInput with the settings that are almost always right for money: two decimals, grouped thousands, no negatives and the currency's own symbol rendered inside the field. The symbol comes from `Intl.NumberFormat` for the `currency` and `locale` you pass (INR + en-IN → ₹), and a locale ending in -IN switches the grouping to Indian (1,24,000). Pass `symbol` to override the resolved one and `allowNegative` for refunds or adjustments.",
   "whenToUse": [
     "Invoice amounts, salaries, budgets and expense lines.",
     "Anywhere a plain number field would let someone type three decimals or a stray letter."
@@ -18,8 +18,19 @@
     {
       "name": "symbol",
       "type": "string",
-      "defaultValue": "'₹'",
-      "description": "Currency symbol shown inside the field."
+      "description": "Symbol shown inside the field. Defaults to the one `currency` implies."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "defaultValue": "'INR'",
+      "description": "ISO 4217 code, e.g. \"INR\", \"USD\"."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "defaultValue": "'en-IN'",
+      "description": "BCP 47 locale; decides the symbol and the grouping rule."
     },
     {
       "name": "decimals",
@@ -31,21 +42,17 @@
       "name": "allowNegative",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Allows a minus for refunds and adjustments."
+      "description": "Allow a leading minus for refunds and adjustments."
     },
     {
-      "name": "label / hint / error",
-      "type": "string",
-      "description": "Inherited from NumberInput."
-    },
-    {
-      "name": "onValueChange",
-      "type": "(value: number | null) => void",
-      "description": "Receives the parsed amount."
+      "name": "...props",
+      "type": "NumberInputProps",
+      "description": "Every other NumberInput prop — label, hint, error, min, max, size, radius, stepper, onValueChange — passes straight through."
     }
   ],
   "accessibility": [
-    "The symbol is decorative; the accessible name comes from the label.",
-    "Grouped thousands are only shown while the field is blurred, so the caret never jumps mid-typing."
+    "The symbol is decorative text inside the field; the accessible name comes from the label.",
+    "Grouped thousands are only shown while the field is blurred, so the caret never jumps mid-typing.",
+    "An unknown currency code or locale falls back to the code itself instead of breaking the field."
   ]
 }

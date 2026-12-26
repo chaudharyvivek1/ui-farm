@@ -3,8 +3,8 @@
   "name": "Tabs",
   "category": "Navigation",
   "status": "existing",
-  "summary": "Segmented control that swaps one panel of content for another.",
-  "overview": "Built on the tablist / tab / tabpanel pattern with roving tabindex: only the active tab is in the tab order, and inactive panels are not rendered at all.",
+  "summary": "Segmented control in pill, underline or enclosed style that swaps one panel of content for another.",
+  "overview": "Built on the tablist / tab / tabpanel pattern with roving tabindex: only the active tab is in the tab order, and inactive panels are not rendered at all. `variant` picks the shape, `size` the height and text size, `radius` rounds the enclosed list and its tabs, and `scrollable` turns the list into a horizontal scroller instead of wrapping. Arrow keys, Home and End move between the tabs.",
   "whenToUse": [
     "Two to five views of the same object (Overview, Billing, Team).",
     "Switching code samples by language."
@@ -24,19 +24,53 @@
       "description": "Active tab on first render."
     },
     {
-      "name": "value / onValueChange",
-      "type": "string / (value: string) => void",
-      "description": "Controlled mode."
+      "name": "value",
+      "type": "string",
+      "description": "Controlled active tab."
     },
     {
-      "name": "value",
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Called with the tab that was chosen."
+    },
+    {
+      "name": "variant",
+      "type": "'underline' | 'pill' | 'enclosed'",
+      "defaultValue": "'pill'",
+      "description": "Tab shape."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Tab height and text size."
+    },
+    {
+      "name": "scrollable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Scrolls the tab list sideways instead of wrapping."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'full'",
+      "description": "Corner rounding of the list and the enclosed tabs."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Passed to the root div — id, aria-* and data attributes."
+    },
+    {
+      "name": "value (trigger)",
       "type": "string",
       "description": "TabsTrigger / TabsContent: the tab this element belongs to."
     }
   ],
   "accessibility": [
-    "role=\"tablist\" / \"tab\" / \"tabpanel\" with aria-selected and aria-controls.",
+    "role=\"tablist\" / \"tab\" / \"tabpanel\" with aria-selected, aria-controls and aria-labelledby.",
     "Roving tabindex keeps Tab moving between groups, not between tabs.",
-    "Add arrow-key handling if your tabs are the main navigation of a page."
+    "Arrow Left, Arrow Right, Home and End move and activate tabs from the list; the inactive tabs are reachable no other way."
   ]
 }

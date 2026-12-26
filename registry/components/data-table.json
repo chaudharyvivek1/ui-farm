@@ -3,8 +3,8 @@
   "name": "Data Table",
   "category": "Data",
   "status": "existing",
-  "summary": "Table driven by columns and rows, with sorting, paging, loading rows and a row-action menu.",
-  "overview": "Pass `columns` and `data` and you get a table: headers, alignment, currency and date formatting, badges, click-to-sort, client-side paging, skeleton rows while loading and an empty state. Add `actions` and the last column is built for you — inline buttons for one or two actions, a dropdown menu for more. When you need markup the props cannot express, `render` per column or the plain Table primitives are still there.",
+  "summary": "Table driven by columns and rows, with sorting, paging, column visibility, loading rows and a row-action menu.",
+  "overview": "Pass `columns` and `data` and you get a table: headers, alignment, currency and date formatting, badges, click-to-sort, client-side paging, skeleton rows while loading and an empty state. Add `actions` and the last column is built for you — inline buttons for one or two actions, a dropdown menu for more. `showColumnControl` adds a Columns button that toggles columns on and off, `density` and `radius` come from the shared Table scale. When you need markup the props cannot express, `render` per column or the plain Table primitives are still there.",
   "whenToUse": [
     "Any list of records with more than three comparable fields.",
     "Admin screens where rows need edit, view and delete actions.",
@@ -18,8 +18,8 @@
   "props": [
     {
       "name": "columns",
-      "type": "DataTableColumn[]",
-      "description": "key, header, align, width, sortable, type (text | number | currency | date | badge), render, badgeTones, hideBelow."
+      "type": "DataTableColumn<T>[]",
+      "description": "key, header, align, width, sortable, type (text | number | currency | date | badge), render, badgeTones, hideBelow, className."
     },
     {
       "name": "data",
@@ -28,44 +28,125 @@
     },
     {
       "name": "rowKey",
-      "type": "string | (row: T) => string | number",
-      "description": "Stable key per row; falls back to the index."
+      "type": "Extract<keyof T, string> | ((row: T) => string | number)",
+      "description": "Property name or function that returns a stable key per row."
     },
     {
       "name": "actions",
-      "type": "DataTableAction[]",
+      "type": "DataTableAction<T>[]",
       "description": "label, onClick(row), icon, danger, disabled(row), hidden(row)."
+    },
+    {
+      "name": "actionsHeader",
+      "type": "string",
+      "defaultValue": "'Actions'",
+      "description": "Heading of the actions column."
     },
     {
       "name": "actionsVariant",
       "type": "'auto' | 'inline' | 'menu'",
       "defaultValue": "'auto'",
-      "description": "Buttons for 1–2 actions, a menu beyond that."
+      "description": "\"auto\" shows buttons for 1–2 actions and a menu beyond that."
     },
     {
       "name": "renderActions",
-      "type": "(row: T) => ReactNode",
+      "type": "(row: T) => React.ReactNode",
       "description": "Replaces the whole actions cell."
     },
     {
-      "name": "sortable / defaultSort",
-      "type": "boolean / { key, direction }",
+      "name": "caption",
+      "type": "string",
+      "description": "Table caption."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Renders skeleton rows instead of data."
+    },
+    {
+      "name": "loadingRows",
+      "type": "number",
+      "defaultValue": "5",
+      "description": "How many skeleton rows to show while loading."
+    },
+    {
+      "name": "empty",
+      "type": "React.ReactNode",
+      "defaultValue": "'No records yet.'",
+      "description": "What to show when there are no records."
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shades every second row."
+    },
+    {
+      "name": "dense",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shorthand for density=\"sm\"."
+    },
+    {
+      "name": "hoverable",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Row hover highlight."
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Pins the header row while the body scrolls."
+    },
+    {
+      "name": "density",
+      "type": "TableDensity",
+      "description": "Row height and text size. Defaults to \"sm\" when `dense` is set."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding of the frame: a token name or a number of pixels."
+    },
+    {
+      "name": "columnVisibility",
+      "type": "Record<string, boolean>",
+      "description": "Which columns are visible, keyed by `column.key`. Missing means visible."
+    },
+    {
+      "name": "defaultColumnVisibility",
+      "type": "Record<string, boolean>",
+      "description": "Initial visibility when the table owns the state."
+    },
+    {
+      "name": "onColumnVisibilityChange",
+      "type": "(next: Record<string, boolean>) => void",
+      "description": "Called with the next visibility map."
+    },
+    {
+      "name": "showColumnControl",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the Columns button that toggles columns on and off."
+    },
+    {
+      "name": "sortable",
+      "type": "boolean",
+      "defaultValue": "false",
       "description": "Enables click-to-sort on columns marked sortable."
+    },
+    {
+      "name": "defaultSort",
+      "type": "{ key: string; direction: 'asc' | 'desc' }",
+      "description": "Sort applied on first render."
     },
     {
       "name": "pageSize",
       "type": "number",
-      "description": "Client-side paging with a \"showing x–y of n\" footer."
-    },
-    {
-      "name": "loading / loadingRows / empty",
-      "type": "boolean / number / ReactNode",
-      "description": "Skeleton rows, and what to show when there are no records."
-    },
-    {
-      "name": "striped / dense / hoverable / stickyHeader",
-      "type": "boolean",
-      "description": "Density and emphasis options."
+      "description": "Client-side pagination. Omit to render every row."
     },
     {
       "name": "onRowClick",
@@ -73,17 +154,25 @@
       "description": "Makes the whole row clickable."
     },
     {
-      "name": "caption / footer",
-      "type": "string / ReactNode",
-      "description": "Table caption and a line under the table."
+      "name": "footer",
+      "type": "React.ReactNode",
+      "description": "A line under the table."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Merged onto the outer wrapper."
     }
   ],
   "accessibility": [
     "Real table semantics: <th scope=\"col\">, aria-sort on the sorted column, and a caption.",
     "Sorting is a real button inside the header cell, so it is keyboard operable.",
-    "Loading rows are skeletons marked aria-hidden, so a screen reader is not read a table of empty cells."
+    "Loading rows are skeletons marked aria-hidden, so a screen reader is not read a table of empty cells.",
+    "A clickable row is focusable and answers Enter and Space, but only when the row itself has focus — Enter on an inner button belongs to that button.",
+    "The column-visibility panel is a labelled group that closes on Escape or a click outside."
   ],
   "notes": [
-    "Paging and sorting are client-side — correct for a few thousand rows. For larger datasets, sort and page on the server and pass the page of rows in."
+    "Paging and sorting are client-side — correct for a few thousand rows. For larger datasets, sort and page on the server and pass the page of rows in.",
+    "Column visibility keeps at least one column on screen; the last visible column's checkbox is disabled."
   ]
 }

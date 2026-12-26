@@ -3,11 +3,12 @@
   "name": "Progress",
   "category": "Feedback",
   "status": "existing",
-  "summary": "Determinate bar with five tones and an optional value label.",
-  "overview": "Shows how far along a known-length task is: uploads, onboarding, quota usage. For unknown duration, use Skeleton or a spinner instead.",
+  "summary": "Determinate or indeterminate bar with five tones, an optional value label and configurable rounding.",
+  "overview": "Shows how far along a known-length task is: uploads, onboarding, quota usage. Set `indeterminate` when the total is unknown and the bar becomes a moving placeholder with no aria-valuenow. The bar height and corner rounding come from the CSS-variable bridge, so one class string covers both sizes.",
   "whenToUse": [
     "File uploads and multi-step wizards.",
-    "Quota and usage meters."
+    "Quota and usage meters.",
+    "A slow request whose length is unknown, where a determinate bar would be a lie."
   ],
   "angularFile": "progress.component.ts",
   "exports": [
@@ -17,7 +18,8 @@
     {
       "name": "value",
       "type": "number",
-      "description": "Current value, clamped to 0…max."
+      "defaultValue": "0",
+      "description": "Current value, clamped between 0 and max. Ignored when indeterminate."
     },
     {
       "name": "max",
@@ -35,22 +37,40 @@
       "name": "showValue",
       "type": "boolean",
       "defaultValue": "false",
-      "description": "Shows the percentage on the right."
+      "description": "Shows \"value%\" on the right."
     },
     {
       "name": "label",
       "type": "string",
-      "description": "Visible label and accessible name."
+      "description": "Accessible label; falls back to the value."
     },
     {
       "name": "size",
       "type": "'sm' | 'md'",
       "defaultValue": "'md'",
       "description": "Bar height."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'full'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "The total is unknown: a moving bar with no aria-valuenow."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Passed to the root div — id, aria-* and data attributes."
     }
   ],
   "accessibility": [
-    "role=\"progressbar\" with aria-valuenow / valuemin / valuemax.",
-    "Give it a label — a bare bar tells a screen reader user nothing."
+    "role=\"progressbar\" with aria-valuenow / valuemin / valuemax; while indeterminate aria-valuenow is omitted and aria-busy is set instead.",
+    "Give it a label — a bare bar tells a screen reader user nothing.",
+    "The fill animates with motion-reduce:animate-none and motion-reduce:transition-none, so it holds still when reduced motion is requested."
   ]
 }

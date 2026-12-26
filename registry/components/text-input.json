@@ -4,7 +4,7 @@
   "category": "Forms",
   "status": "existing",
   "summary": "Text field with character filtering, casing transforms, a counter and a clear button.",
-  "overview": "The field you reach for most often. `allowed` drops characters that should never reach your state (letters only for a name, digits only for a PIN), and `transform` fixes casing as the user types — so \"vivek chaudhary\" becomes \"Vivek Chaudhary\" without a separate cleanup pass. Everything else is the same visual language as Input, with label, hint and error built in.",
+  "overview": "The field you reach for most often. `allowed` drops characters that should never reach your state (letters only for a name, digits only for a PIN), and `transform` fixes casing as the user types — so \"vivek chaudhary\" becomes \"Vivek Chaudhary\" without a separate cleanup pass. Everything else is the same visual language as Input, with label, hint and error built in. A `defaultValue` is cleaned once on mount, so a prefilled value never contradicts the transform.",
   "whenToUse": [
     "Names and places: allowed=\"alpha\" with transform=\"capitalize-words\".",
     "Codes, PINs and OTPs: allowed=\"digits\" with maxLength and showCount.",
@@ -17,31 +17,70 @@
   ],
   "props": [
     {
-      "name": "label / hint / error",
+      "name": "label",
       "type": "string",
-      "description": "Built-in field chrome. Error also switches the control to its invalid style."
+      "description": "Label above the control, tied to the input with a generated id."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Muted helper line under the control; hidden while an error is shown."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error message; also switches the control to its invalid style."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the error styling and sets aria-invalid without a message."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Initial value for the uncontrolled field; cleaned once on mount."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "description": "Receives the cleaned, transformed value on every keystroke."
     },
     {
       "name": "allowed",
       "type": "'any' | 'alpha' | 'alphanumeric' | 'digits'",
       "defaultValue": "'any'",
-      "description": "Characters kept while typing."
+      "description": "Drops characters that are not allowed as the user types."
+    },
+    {
+      "name": "allowSpaces",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Keeps spaces when `allowed` is \"alpha\" or \"alphanumeric\"."
     },
     {
       "name": "transform",
       "type": "'none' | 'upper' | 'lower' | 'capitalize-words' | 'trim'",
       "defaultValue": "'none'",
-      "description": "Casing applied on every keystroke."
+      "description": "Casing applied on every keystroke, e.g. \"capitalize-words\" for names."
     },
     {
-      "name": "value / defaultValue / onValueChange",
-      "type": "string / string / (value: string) => void",
-      "description": "Controlled or uncontrolled. The callback always receives the cleaned value."
+      "name": "maxLength",
+      "type": "number",
+      "description": "Hard character limit; also slices a pasted value."
     },
     {
-      "name": "maxLength / showCount",
-      "type": "number / boolean",
-      "description": "Hard limit, and an optional \"12 / 60\" counter."
+      "name": "showCount",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows \"12 / 60\" under the field when `maxLength` is set."
     },
     {
       "name": "clearable",
@@ -50,15 +89,32 @@
       "description": "Adds a clear button once there is a value."
     },
     {
+      "name": "startIcon",
+      "type": "React.ReactNode",
+      "description": "Node shown inside the left edge; the input gets pl-10."
+    },
+    {
+      "name": "endIcon",
+      "type": "React.ReactNode",
+      "description": "Node shown inside the right edge; the input gets pr-10."
+    },
+    {
       "name": "size",
       "type": "'sm' | 'md' | 'lg'",
       "defaultValue": "'md'",
-      "description": "Control height and text size."
+      "description": "Control padding and text size (FieldSize)."
+    },
+    {
+      "name": "...props",
+      "type": "InputHTMLAttributes<HTMLInputElement>",
+      "description": "Everything else goes to the underlying <input> — placeholder, name, autoComplete, aria-*."
     }
   ],
   "accessibility": [
     "The label is tied to the input with a generated id; the error line is announced with role=\"alert\".",
     "aria-invalid is set from `error` or `invalid` — no need to remember it separately.",
+    "The message line has an id and the input points aria-describedby at it.",
+    "The clear button is a real <button> with aria-label=\"Clear\".",
     "Filtering happens on input, so the value never briefly contains characters you would have to reject later."
   ]
 }

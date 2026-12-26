@@ -3,11 +3,12 @@
   "name": "Phone Input",
   "category": "Forms",
   "status": "existing",
-  "summary": "Ten-digit mobile field with a country code and live grouping.",
-  "overview": "Digits only, capped at ten, shown as 98765 43210 while typing, with the country code as a fixed prefix. The value handed back is the raw ten digits — what a backend usually stores — while the display stays readable.",
+  "summary": "Ten-digit mobile field with a country code, live grouping and an optional country picker.",
+  "overview": "Digits only, capped at the country's length, shown as 98765 43210 while typing. By default the prefix is the fixed `countryCode`; pass `countries` and it becomes a picker, and the dialling prefix, length and placeholder follow the selected country. The value handed back is the raw digits — what a backend usually stores — while the display stays readable. The caret is put back after re-formatting, and Backspace over a formatting space deletes the digit next to it.",
   "whenToUse": [
     "Sign-up, OTP and enquiry forms for Indian numbers.",
-    "Anywhere a phone number is captured and later used for SMS."
+    "Anywhere a phone number is captured and later used for SMS.",
+    "International forms where the visitor picks the country first."
   ],
   "client": true,
   "angularFile": "phone-input.component.ts",
@@ -16,30 +17,118 @@
   ],
   "props": [
     {
+      "name": "label",
+      "type": "string",
+      "description": "Label above the control, tied to the input with a generated id."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Muted helper line under the control; hidden while an error is shown."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error message; also switches the control to its invalid style."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the error styling and sets aria-invalid without a message."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Initial value for the uncontrolled field."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(digits: string) => void",
+      "description": "Receives the digits without spaces or the country code."
+    },
+    {
       "name": "countryCode",
       "type": "string",
       "defaultValue": "'+91'",
-      "description": "Prefix shown on the left."
+      "description": "Country code shown as a fixed prefix."
+    },
+    {
+      "name": "countries",
+      "type": "PhoneCountry[]",
+      "description": "Countries offered in the prefix picker. Without it the prefix is fixed."
+    },
+    {
+      "name": "defaultCountry",
+      "type": "string",
+      "defaultValue": "'IN'",
+      "description": "Country selected first: an ISO code or a dialling prefix."
     },
     {
       "name": "length",
       "type": "number",
       "defaultValue": "10",
-      "description": "Digits accepted after the prefix."
+      "description": "Digits allowed after the country code."
     },
     {
-      "name": "value / defaultValue / onValueChange",
-      "type": "string / string / (digits: string) => void",
-      "description": "The callback receives ten raw digits."
-    },
-    {
-      "name": "label / hint / error",
+      "name": "placeholder",
       "type": "string",
-      "description": "Built-in field chrome."
+      "defaultValue": "'98765 43210'",
+      "description": "Placeholder text for the empty field."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Control padding and text size (FieldSize)."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'xl'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Native disabled state, dimmed to 60%."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Id of the input; generated when omitted."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Extra classes appended to the input."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Name for native form posts; the raw digits travel in a hidden input."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Marks the field required and shows the asterisk on the label."
     }
   ],
   "accessibility": [
     "type=\"tel\" and inputMode=\"numeric\" give the phone keypad and the right autofill.",
-    "The country code is plain text next to the field, so screen readers read it once."
+    "With `countries` the prefix is a real <select> labelled \"Country code\"; without it the prefix is plain text, read once.",
+    "The value is re-formatted on every keystroke, so the caret is restored to the same digit."
+  ],
+  "notes": [
+    "Padding, text size and radius are bridged through --phone-pad-x, --phone-pad-y, --phone-text and --phone-radius so the prefix and the input line up at every size."
   ]
 }

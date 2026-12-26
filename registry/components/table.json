@@ -3,8 +3,8 @@
   "name": "Table",
   "category": "Data",
   "status": "existing",
-  "summary": "Semantic table with sticky-looking header, row hover and horizontal scroll.",
-  "overview": "Thin wrappers over the real table elements so headers, captions and row semantics survive. The outer div scrolls horizontally on small screens instead of squashing the columns.",
+  "summary": "Semantic table with a density scale, rounded frame, optional sticky header and horizontal scroll.",
+  "overview": "Thin wrappers over the real table elements so headers, captions and row semantics survive. The outer div scrolls horizontally on small screens instead of squashing the columns. `density` writes the padding and text-size custom properties the header and cell parts read, `radius` rounds the frame, and `stickyHeader` pins the header row while the body scrolls. The density map and the alignment / hide-below maps are exported so DataTable uses the same scale.",
   "whenToUse": [
     "Comparable records: invoices, users, plans, runs.",
     "Anything with more than three columns of the same type."
@@ -17,9 +17,31 @@
     "TableRow",
     "TableHead",
     "TableCell",
-    "TableCaption"
+    "TableCaption",
+    "tableDensity",
+    "tableDensityVars",
+    "tableAlign",
+    "tableHideBelow"
   ],
   "props": [
+    {
+      "name": "density",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Row height and text size."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding of the frame: a token name or a number of pixels."
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Keeps the header row pinned while the body scrolls."
+    },
     {
       "name": "className",
       "type": "string",
@@ -27,7 +49,7 @@
     },
     {
       "name": "...props",
-      "type": "HTMLAttributes",
+      "type": "TableHTMLAttributes<HTMLTableElement>",
       "description": "Standard table attributes."
     }
   ],

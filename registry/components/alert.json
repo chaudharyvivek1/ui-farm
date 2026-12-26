@@ -3,12 +3,14 @@
   "name": "Alert",
   "category": "Feedback",
   "status": "existing",
-  "summary": "Inline message with info, success, warning and danger tones.",
-  "overview": "For messages that belong in the flow of the page: form-level errors, billing warnings, empty-state explanations. For anything that interrupts, use Dialog instead.",
+  "summary": "Inline message with info, success, warning and danger tones, a built-in icon and an optional dismiss button.",
+  "overview": "For messages that belong in the flow of the page: form-level errors, billing warnings, empty-state explanations. `tone` overrides the colour family the variant implies, `radius` goes through the `--alert-radius` bridge and `dismissible` adds a close button that hides the alert and calls `onDismiss`. For anything that interrupts, use Dialog instead.",
   "whenToUse": [
     "Validation summary at the top of a form.",
-    "A short, persistent note next to the thing it is about."
+    "A short, persistent note next to the thing it is about.",
+    "A banner the reader can dismiss once they have acted on it."
   ],
+  "client": true,
   "angularFile": "alert.component.ts",
   "exports": [
     "Alert",
@@ -20,17 +22,45 @@
       "name": "variant",
       "type": "'info' | 'success' | 'warning' | 'danger'",
       "defaultValue": "'info'",
-      "description": "Tone and icon."
+      "description": "Tone, icon and default title colour."
     },
     {
       "name": "icon",
-      "type": "boolean",
+      "type": "boolean | React.ReactNode",
       "defaultValue": "true",
-      "description": "Set to false to hide the leading icon."
+      "description": "`true` shows the built-in status icon, `false` hides it, or pass a node to replace it."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'xl'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "tone",
+      "type": "Tone",
+      "description": "Colour family; overrides the one the variant implies."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Adds a close button that hides the alert and calls `onDismiss`."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "description": "Called when the dismiss button is pressed."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root element — role, id, aria-*, data-*."
     }
   ],
   "accessibility": [
     "Danger alerts get role=\"alert\" and are announced immediately; the other tones use role=\"status\" (polite).",
-    "The icon is aria-hidden — the title text must say what happened."
+    "The icon is aria-hidden — the title text must say what happened.",
+    "The dismiss button is a real <button> with aria-label=\"Dismiss\" and a focus-visible ring."
   ]
 }

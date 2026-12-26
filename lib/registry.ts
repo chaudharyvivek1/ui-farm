@@ -1548,7 +1548,7 @@ export const components: ComponentMeta[] = [
     "category": "Forms",
     "status": "existing",
     "summary": "Text field with character filtering, casing transforms, a counter and a clear button.",
-    "overview": "The field you reach for most often. `allowed` drops characters that should never reach your state (letters only for a name, digits only for a PIN), and `transform` fixes casing as the user types — so \"vivek chaudhary\" becomes \"Vivek Chaudhary\" without a separate cleanup pass. Everything else is the same visual language as Input, with label, hint and error built in.",
+    "overview": "The field you reach for most often. `allowed` drops characters that should never reach your state (letters only for a name, digits only for a PIN), and `transform` fixes casing as the user types — so \"vivek chaudhary\" becomes \"Vivek Chaudhary\" without a separate cleanup pass. Everything else is the same visual language as Input, with label, hint and error built in. A `defaultValue` is cleaned once on mount, so a prefilled value never contradicts the transform.",
     "whenToUse": [
       "Names and places: allowed=\"alpha\" with transform=\"capitalize-words\".",
       "Codes, PINs and OTPs: allowed=\"digits\" with maxLength and showCount.",
@@ -1561,31 +1561,70 @@ export const components: ComponentMeta[] = [
     ],
     "props": [
       {
-        "name": "label / hint / error",
+        "name": "label",
         "type": "string",
-        "description": "Built-in field chrome. Error also switches the control to its invalid style."
+        "description": "Label above the control, tied to the input with a generated id."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Muted helper line under the control; hidden while an error is shown."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error message; also switches the control to its invalid style."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows the error styling and sets aria-invalid without a message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Initial value for the uncontrolled field; cleaned once on mount."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Receives the cleaned, transformed value on every keystroke."
       },
       {
         "name": "allowed",
         "type": "'any' | 'alpha' | 'alphanumeric' | 'digits'",
         "defaultValue": "'any'",
-        "description": "Characters kept while typing."
+        "description": "Drops characters that are not allowed as the user types."
+      },
+      {
+        "name": "allowSpaces",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Keeps spaces when `allowed` is \"alpha\" or \"alphanumeric\"."
       },
       {
         "name": "transform",
         "type": "'none' | 'upper' | 'lower' | 'capitalize-words' | 'trim'",
         "defaultValue": "'none'",
-        "description": "Casing applied on every keystroke."
+        "description": "Casing applied on every keystroke, e.g. \"capitalize-words\" for names."
       },
       {
-        "name": "value / defaultValue / onValueChange",
-        "type": "string / string / (value: string) => void",
-        "description": "Controlled or uncontrolled. The callback always receives the cleaned value."
+        "name": "maxLength",
+        "type": "number",
+        "description": "Hard character limit; also slices a pasted value."
       },
       {
-        "name": "maxLength / showCount",
-        "type": "number / boolean",
-        "description": "Hard limit, and an optional \"12 / 60\" counter."
+        "name": "showCount",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows \"12 / 60\" under the field when `maxLength` is set."
       },
       {
         "name": "clearable",
@@ -1594,15 +1633,32 @@ export const components: ComponentMeta[] = [
         "description": "Adds a clear button once there is a value."
       },
       {
+        "name": "startIcon",
+        "type": "React.ReactNode",
+        "description": "Node shown inside the left edge; the input gets pl-10."
+      },
+      {
+        "name": "endIcon",
+        "type": "React.ReactNode",
+        "description": "Node shown inside the right edge; the input gets pr-10."
+      },
+      {
         "name": "size",
         "type": "'sm' | 'md' | 'lg'",
         "defaultValue": "'md'",
-        "description": "Control height and text size."
+        "description": "Control padding and text size (FieldSize)."
+      },
+      {
+        "name": "...props",
+        "type": "InputHTMLAttributes<HTMLInputElement>",
+        "description": "Everything else goes to the underlying <input> — placeholder, name, autoComplete, aria-*."
       }
     ],
     "accessibility": [
       "The label is tied to the input with a generated id; the error line is announced with role=\"alert\".",
       "aria-invalid is set from `error` or `invalid` — no need to remember it separately.",
+      "The message line has an id and the input points aria-describedby at it.",
+      "The clear button is a real <button> with aria-label=\"Clear\".",
       "Filtering happens on input, so the value never briefly contains characters you would have to reject later."
     ]
   },
@@ -1612,7 +1668,7 @@ export const components: ComponentMeta[] = [
     "category": "Forms",
     "status": "existing",
     "summary": "Integer or float field with min/max clamping, decimals, steppers and grouped thousands.",
-    "overview": "Keeps the raw string while you type — so \"12.\", \"-\" and \"0.5\" are all typeable — then normalises on blur: clamps to min/max, rounds to the number of decimals you asked for, and re-groups thousands. `decimals={0}` is an integer field, `decimals={2}` a float field. Arrow keys and the optional stepper buttons move by `step`.",
+    "overview": "Keeps the raw string while you type — so \"12.\", \"-\" and \"0.5\" are all typeable — then normalises on blur: clamps to min/max, rounds to the number of decimals you asked for, and re-groups thousands. `decimals={0}` is an integer field, `decimals={2}` a float field. Arrow keys and the optional stepper buttons move by `step`. Rounding and the corner radius go through the `--ni-radius` bridge, and `grouping` picks Indian (1,24,000) or Western (124,000) grouping.",
     "whenToUse": [
       "Quantities and counts: decimals={0}, min={0}, stepper.",
       "Rates, weights and measurements: decimals={2} or {3}.",
@@ -1625,21 +1681,63 @@ export const components: ComponentMeta[] = [
     ],
     "props": [
       {
-        "name": "decimals",
-        "type": "number",
-        "defaultValue": "0",
-        "description": "Digits after the point. 0 makes it an integer field."
+        "name": "label",
+        "type": "string",
+        "description": "Label above the control, tied to the input with a generated id."
       },
       {
-        "name": "min / max",
+        "name": "hint",
+        "type": "string",
+        "description": "Muted helper line under the control; hidden while an error is shown."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error message; also switches the control to its invalid style."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows the error styling and sets aria-invalid without a message."
+      },
+      {
+        "name": "value",
+        "type": "number | null",
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "number | null",
+        "defaultValue": "null",
+        "description": "Initial value for the uncontrolled field."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: number | null) => void",
+        "description": "Fires with a number, or null when the field is empty."
+      },
+      {
+        "name": "min",
         "type": "number",
-        "description": "Bounds applied on blur and to the stepper."
+        "description": "Lower bound, applied on blur and to the stepper."
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "Upper bound, applied on blur and to the stepper."
       },
       {
         "name": "step",
         "type": "number",
         "defaultValue": "1",
-        "description": "Amount added by the stepper buttons and arrow keys."
+        "description": "Amount added or removed by the stepper buttons and arrow keys."
+      },
+      {
+        "name": "decimals",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Digits after the decimal point. 0 makes it an integer field."
       },
       {
         "name": "allowNegative",
@@ -1648,10 +1746,21 @@ export const components: ComponentMeta[] = [
         "description": "Allows a leading minus."
       },
       {
-        "name": "thousandSeparator / indianGrouping",
-        "type": "boolean / boolean",
-        "defaultValue": "false / true",
-        "description": "Groups digits while the field is not focused."
+        "name": "thousandSeparator",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Groups thousands while the field is not focused: 1,24,000."
+      },
+      {
+        "name": "indianGrouping",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Indian grouping (1,24,000) instead of Western (124,000)."
+      },
+      {
+        "name": "grouping",
+        "type": "'indian' | 'western'",
+        "description": "Grouping rule; takes precedence over `indianGrouping`."
       },
       {
         "name": "stepper",
@@ -1660,23 +1769,75 @@ export const components: ComponentMeta[] = [
         "description": "Shows − and + buttons."
       },
       {
-        "name": "prefix / suffix",
+        "name": "prefix",
         "type": "string",
-        "description": "Unit shown inside the field, e.g. \"kg\" or \"%\"."
+        "description": "Unit shown inside the left edge, e.g. \"₹\" or \"kg\"."
       },
       {
-        "name": "onValueChange",
-        "type": "(value: number | null) => void",
-        "description": "Receives a number, or null when the field is empty."
+        "name": "suffix",
+        "type": "string",
+        "description": "Unit shown inside the right edge, e.g. \"%\"."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "description": "Placeholder text for the empty field."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Control padding and text size (FieldSize)."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'xl'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Native disabled state, dimmed to 60%."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Id of the input; generated when omitted."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Extra classes appended to the input."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name for native form posts; the plain number travels in a hidden input."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Marks the field required and shows the asterisk on the label."
+      },
+      {
+        "name": "onBlur",
+        "type": "() => void",
+        "description": "Called when the field loses focus, after the value is normalised."
       }
     ],
     "accessibility": [
-      "inputMode=\"numeric\" or \"decimal\" opens the right keypad on mobile.",
+      "inputMode is \"numeric\" for integer fields and \"decimal\" when decimals > 0, so the right keypad opens on mobile.",
       "Arrow Up and Arrow Down step the value, matching native number inputs.",
-      "Stepper buttons are tabindex=\"-1\" so they do not add two stops to the tab order."
+      "Stepper buttons are tabindex=\"-1\" so they do not add two stops to the tab order.",
+      "The grouped display is only visual: a hidden input posts the plain number under `name`."
     ],
     "notes": [
-      "The value is only clamped on blur, so typing \"150\" into a max-100 field is not fought keystroke by keystroke."
+      "The value is only clamped on blur, so typing \"150\" into a max-100 field is not fought keystroke by keystroke.",
+      "While the field is focused the raw text is shown, so the caret never jumps as thousands are re-grouped."
     ]
   },
   {
@@ -1684,8 +1845,8 @@ export const components: ComponentMeta[] = [
     "name": "Currency Input",
     "category": "Forms",
     "status": "existing",
-    "summary": "Money field — two decimals, grouped thousands and a currency symbol.",
-    "overview": "A NumberInput with the settings that are almost always right for money: two decimals, Indian grouping, no negatives, and the symbol rendered inside the field. Pass `symbol` for a different currency and `allowNegative` for refunds or adjustments.",
+    "summary": "Money field — two decimals, grouped thousands and a currency symbol resolved from the locale.",
+    "overview": "A NumberInput with the settings that are almost always right for money: two decimals, grouped thousands, no negatives and the currency's own symbol rendered inside the field. The symbol comes from `Intl.NumberFormat` for the `currency` and `locale` you pass (INR + en-IN → ₹), and a locale ending in -IN switches the grouping to Indian (1,24,000). Pass `symbol` to override the resolved one and `allowNegative` for refunds or adjustments.",
     "whenToUse": [
       "Invoice amounts, salaries, budgets and expense lines.",
       "Anywhere a plain number field would let someone type three decimals or a stray letter."
@@ -1699,8 +1860,19 @@ export const components: ComponentMeta[] = [
       {
         "name": "symbol",
         "type": "string",
-        "defaultValue": "'₹'",
-        "description": "Currency symbol shown inside the field."
+        "description": "Symbol shown inside the field. Defaults to the one `currency` implies."
+      },
+      {
+        "name": "currency",
+        "type": "string",
+        "defaultValue": "'INR'",
+        "description": "ISO 4217 code, e.g. \"INR\", \"USD\"."
+      },
+      {
+        "name": "locale",
+        "type": "string",
+        "defaultValue": "'en-IN'",
+        "description": "BCP 47 locale; decides the symbol and the grouping rule."
       },
       {
         "name": "decimals",
@@ -1712,22 +1884,18 @@ export const components: ComponentMeta[] = [
         "name": "allowNegative",
         "type": "boolean",
         "defaultValue": "false",
-        "description": "Allows a minus for refunds and adjustments."
+        "description": "Allow a leading minus for refunds and adjustments."
       },
       {
-        "name": "label / hint / error",
-        "type": "string",
-        "description": "Inherited from NumberInput."
-      },
-      {
-        "name": "onValueChange",
-        "type": "(value: number | null) => void",
-        "description": "Receives the parsed amount."
+        "name": "...props",
+        "type": "NumberInputProps",
+        "description": "Every other NumberInput prop — label, hint, error, min, max, size, radius, stepper, onValueChange — passes straight through."
       }
     ],
     "accessibility": [
-      "The symbol is decorative; the accessible name comes from the label.",
-      "Grouped thousands are only shown while the field is blurred, so the caret never jumps mid-typing."
+      "The symbol is decorative text inside the field; the accessible name comes from the label.",
+      "Grouped thousands are only shown while the field is blurred, so the caret never jumps mid-typing.",
+      "An unknown currency code or locale falls back to the code itself instead of breaking the field."
     ]
   },
   {
@@ -1735,11 +1903,12 @@ export const components: ComponentMeta[] = [
     "name": "Phone Input",
     "category": "Forms",
     "status": "existing",
-    "summary": "Ten-digit mobile field with a country code and live grouping.",
-    "overview": "Digits only, capped at ten, shown as 98765 43210 while typing, with the country code as a fixed prefix. The value handed back is the raw ten digits — what a backend usually stores — while the display stays readable.",
+    "summary": "Ten-digit mobile field with a country code, live grouping and an optional country picker.",
+    "overview": "Digits only, capped at the country's length, shown as 98765 43210 while typing. By default the prefix is the fixed `countryCode`; pass `countries` and it becomes a picker, and the dialling prefix, length and placeholder follow the selected country. The value handed back is the raw digits — what a backend usually stores — while the display stays readable. The caret is put back after re-formatting, and Backspace over a formatting space deletes the digit next to it.",
     "whenToUse": [
       "Sign-up, OTP and enquiry forms for Indian numbers.",
-      "Anywhere a phone number is captured and later used for SMS."
+      "Anywhere a phone number is captured and later used for SMS.",
+      "International forms where the visitor picks the country first."
     ],
     "client": true,
     "angularFile": "phone-input.component.ts",
@@ -1748,31 +1917,119 @@ export const components: ComponentMeta[] = [
     ],
     "props": [
       {
+        "name": "label",
+        "type": "string",
+        "description": "Label above the control, tied to the input with a generated id."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Muted helper line under the control; hidden while an error is shown."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error message; also switches the control to its invalid style."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows the error styling and sets aria-invalid without a message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Initial value for the uncontrolled field."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(digits: string) => void",
+        "description": "Receives the digits without spaces or the country code."
+      },
+      {
         "name": "countryCode",
         "type": "string",
         "defaultValue": "'+91'",
-        "description": "Prefix shown on the left."
+        "description": "Country code shown as a fixed prefix."
+      },
+      {
+        "name": "countries",
+        "type": "PhoneCountry[]",
+        "description": "Countries offered in the prefix picker. Without it the prefix is fixed."
+      },
+      {
+        "name": "defaultCountry",
+        "type": "string",
+        "defaultValue": "'IN'",
+        "description": "Country selected first: an ISO code or a dialling prefix."
       },
       {
         "name": "length",
         "type": "number",
         "defaultValue": "10",
-        "description": "Digits accepted after the prefix."
+        "description": "Digits allowed after the country code."
       },
       {
-        "name": "value / defaultValue / onValueChange",
-        "type": "string / string / (digits: string) => void",
-        "description": "The callback receives ten raw digits."
-      },
-      {
-        "name": "label / hint / error",
+        "name": "placeholder",
         "type": "string",
-        "description": "Built-in field chrome."
+        "defaultValue": "'98765 43210'",
+        "description": "Placeholder text for the empty field."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Control padding and text size (FieldSize)."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'xl'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Native disabled state, dimmed to 60%."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Id of the input; generated when omitted."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Extra classes appended to the input."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name for native form posts; the raw digits travel in a hidden input."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Marks the field required and shows the asterisk on the label."
       }
     ],
     "accessibility": [
       "type=\"tel\" and inputMode=\"numeric\" give the phone keypad and the right autofill.",
-      "The country code is plain text next to the field, so screen readers read it once."
+      "With `countries` the prefix is a real <select> labelled \"Country code\"; without it the prefix is plain text, read once.",
+      "The value is re-formatted on every keystroke, so the caret is restored to the same digit."
+    ],
+    "notes": [
+      "Padding, text size and radius are bridged through --phone-pad-x, --phone-pad-y, --phone-text and --phone-radius so the prefix and the input line up at every size."
     ]
   },
   {
@@ -1780,8 +2037,8 @@ export const components: ComponentMeta[] = [
     "name": "Password Input",
     "category": "Forms",
     "status": "existing",
-    "summary": "Password field with a show/hide toggle and an optional strength meter.",
-    "overview": "A password field that lets people check what they typed, which is the single biggest cause of failed sign-ups. The strength meter is a hint computed from length and character variety — it is not a policy, and the real rules belong on the server.",
+    "summary": "Password field with a show/hide toggle, a reveal delay and an optional strength meter.",
+    "overview": "A password field that lets people check what they typed, which is the single biggest cause of failed sign-ups. The strength meter is a hint computed from length and character variety — it is not a policy, and the real rules belong on the server. `revealDelay` holds the toggle back for a moment so a stray click does not reveal the value, `strengthSlot` replaces the built-in meter, and `radius` goes through the `--pi-radius` bridge.",
     "whenToUse": [
       "Sign-in and sign-up forms.",
       "Password reset, where a visible toggle matters most."
@@ -1793,34 +2050,120 @@ export const components: ComponentMeta[] = [
     ],
     "props": [
       {
+        "name": "label",
+        "type": "string",
+        "description": "Label above the control, tied to the input with a generated id."
+      },
+      {
+        "name": "hint",
+        "type": "string",
+        "description": "Muted helper line under the control; hidden while an error is shown."
+      },
+      {
+        "name": "error",
+        "type": "string",
+        "description": "Error message; also switches the control to its invalid style."
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows the error styling and sets aria-invalid without a message."
+      },
+      {
+        "name": "value",
+        "type": "string",
+        "description": "Controlled value."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Initial value for the uncontrolled field."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Receives the value on every keystroke."
+      },
+      {
         "name": "showStrength",
         "type": "boolean",
         "defaultValue": "false",
-        "description": "Shows a five-step strength meter under the field."
+        "description": "Shows the strength meter under the field."
+      },
+      {
+        "name": "strengthSlot",
+        "type": "React.ReactNode",
+        "description": "Replaces the built-in strength meter with your own node."
+      },
+      {
+        "name": "revealDelay",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Milliseconds before the show/hide toggle takes effect. 0 is immediate."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "'••••••••'",
+        "description": "Placeholder text for the empty field."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Control padding and text size (FieldSize)."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'xl'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Native disabled state, dimmed to 60%."
+      },
+      {
+        "name": "id",
+        "type": "string",
+        "description": "Id of the input; generated when omitted."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Extra classes appended to the input."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name for native form posts."
+      },
+      {
+        "name": "required",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Marks the field required and shows the asterisk on the label."
       },
       {
         "name": "autoComplete",
         "type": "string",
         "defaultValue": "'current-password'",
         "description": "Use \"new-password\" on sign-up so managers offer a generated password."
-      },
-      {
-        "name": "value / defaultValue / onValueChange",
-        "type": "string / string / (value: string) => void",
-        "description": "Controlled or uncontrolled."
-      },
-      {
-        "name": "label / hint / error",
-        "type": "string",
-        "description": "Built-in field chrome."
       }
     ],
     "accessibility": [
       "The toggle is a button with aria-pressed and a label that changes between Show and Hide.",
-      "The strength meter is decorative; the text label carries the meaning."
+      "The strength meter is decorative; the text label carries the meaning.",
+      "aria-invalid is set from `error` or `invalid`."
     ],
     "notes": [
-      "The meter is a heuristic. Enforce length, breach checks and reuse rules on the server."
+      "The meter is a heuristic. Enforce length, breach checks and reuse rules on the server.",
+      "A pending reveal is cleared on unmount, so a delayed toggle cannot fire after the field is gone."
     ]
   },
   {
@@ -3137,12 +3480,14 @@ export const components: ComponentMeta[] = [
     "name": "Alert",
     "category": "Feedback",
     "status": "existing",
-    "summary": "Inline message with info, success, warning and danger tones.",
-    "overview": "For messages that belong in the flow of the page: form-level errors, billing warnings, empty-state explanations. For anything that interrupts, use Dialog instead.",
+    "summary": "Inline message with info, success, warning and danger tones, a built-in icon and an optional dismiss button.",
+    "overview": "For messages that belong in the flow of the page: form-level errors, billing warnings, empty-state explanations. `tone` overrides the colour family the variant implies, `radius` goes through the `--alert-radius` bridge and `dismissible` adds a close button that hides the alert and calls `onDismiss`. For anything that interrupts, use Dialog instead.",
     "whenToUse": [
       "Validation summary at the top of a form.",
-      "A short, persistent note next to the thing it is about."
+      "A short, persistent note next to the thing it is about.",
+      "A banner the reader can dismiss once they have acted on it."
     ],
+    "client": true,
     "angularFile": "alert.component.ts",
     "exports": [
       "Alert",
@@ -3154,18 +3499,46 @@ export const components: ComponentMeta[] = [
         "name": "variant",
         "type": "'info' | 'success' | 'warning' | 'danger'",
         "defaultValue": "'info'",
-        "description": "Tone and icon."
+        "description": "Tone, icon and default title colour."
       },
       {
         "name": "icon",
-        "type": "boolean",
+        "type": "boolean | React.ReactNode",
         "defaultValue": "true",
-        "description": "Set to false to hide the leading icon."
+        "description": "`true` shows the built-in status icon, `false` hides it, or pass a node to replace it."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'xl'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "tone",
+        "type": "Tone",
+        "description": "Colour family; overrides the one the variant implies."
+      },
+      {
+        "name": "dismissible",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Adds a close button that hides the alert and calls `onDismiss`."
+      },
+      {
+        "name": "onDismiss",
+        "type": "() => void",
+        "description": "Called when the dismiss button is pressed."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Everything else goes to the root element — role, id, aria-*, data-*."
       }
     ],
     "accessibility": [
       "Danger alerts get role=\"alert\" and are announced immediately; the other tones use role=\"status\" (polite).",
-      "The icon is aria-hidden — the title text must say what happened."
+      "The icon is aria-hidden — the title text must say what happened.",
+      "The dismiss button is a real <button> with aria-label=\"Dismiss\" and a focus-visible ring."
     ]
   },
   {
@@ -3173,8 +3546,8 @@ export const components: ComponentMeta[] = [
     "name": "Dialog",
     "category": "Feedback",
     "status": "existing",
-    "summary": "Modal with backdrop, Escape to close and scroll lock.",
-    "overview": "A focused interruption: confirmations, short forms, destructive actions. It locks body scroll while open, closes on Escape or backdrop click, and moves focus into the panel. For side panels use a Sheet pattern instead.",
+    "summary": "Modal on a native <dialog> — top layer, focus trap, Escape to close and scroll lock.",
+    "overview": "A focused interruption: confirmations, short forms, destructive actions. The panel is a native <dialog> opened with showModal(), so the browser puts it in the top layer, traps focus inside it, closes it on Escape and returns focus to the trigger — no hand-written backdrop, focus loop or key listener. The scrim is ::backdrop painted with --overlay, a click whose target is the dialog itself counts as a backdrop click, and body scroll is locked while it is open. For side panels use a Sheet pattern instead.",
     "whenToUse": [
       "Destructive confirmations.",
       "Short forms that should not lose the page context."
@@ -3193,9 +3566,25 @@ export const components: ComponentMeta[] = [
     ],
     "props": [
       {
-        "name": "open / defaultOpen / onOpenChange",
-        "type": "boolean / boolean / (open: boolean) => void",
-        "description": "Controlled or uncontrolled visibility."
+        "name": "open",
+        "type": "boolean",
+        "description": "Controlled visibility."
+      },
+      {
+        "name": "defaultOpen",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Initial visibility when the dialog is uncontrolled."
+      },
+      {
+        "name": "onOpenChange",
+        "type": "(open: boolean) => void",
+        "description": "Called with the next state whenever the dialog opens or closes."
+      },
+      {
+        "name": "children",
+        "type": "React.ReactNode",
+        "description": "DialogTrigger and DialogContent."
       },
       {
         "name": "dismissOnBackdrop",
@@ -3204,18 +3593,28 @@ export const components: ComponentMeta[] = [
         "description": "DialogContent: close when the backdrop is clicked."
       },
       {
-        "name": "className",
-        "type": "string",
-        "description": "Width and padding of the panel."
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'xl'",
+        "description": "DialogContent: corner rounding of the panel, bridged as --dialog-radius."
+      },
+      {
+        "name": "...props",
+        "type": "DialogHTMLAttributes<HTMLDialogElement>",
+        "description": "DialogContent: everything else goes to the native <dialog> — aria-*, id, data-*."
       }
     ],
     "notes": [
-      "This implementation focuses the panel but does not trap Tab inside it. If your dialog has many focusable elements, add a focus trap (or use <dialog> with showModal) before shipping."
+      "The panel is a native <dialog> opened with showModal(): the browser provides the top layer, the focus trap, Escape and the focus return.",
+      "The scrim is ::backdrop, painted with --overlay and a backdrop blur.",
+      "Body scroll is locked while the dialog is open and restored when it closes or unmounts."
     ],
     "accessibility": [
-      "role=\"dialog\" and aria-modal=\"true\", labelled by DialogTitle through a generated id.",
-      "Escape closes it; the close button has an aria-label.",
-      "Body scroll is restored on unmount."
+      "showModal() makes the rest of the page inert and keeps Tab inside the panel.",
+      "The panel is labelled by DialogTitle through a generated id (aria-labelledby).",
+      "Escape closes the dialog; the close button has aria-label=\"Close dialog\".",
+      "Focus moves to the panel itself, so a screen reader announces the title rather than the first button inside it.",
+      "Body scroll is restored when the dialog closes or unmounts."
     ]
   },
   {
@@ -3237,7 +3636,7 @@ export const components: ComponentMeta[] = [
       {
         "name": "label",
         "type": "string",
-        "description": "Tooltip text. Keep it to one line."
+        "description": "Tooltip text. Keep it short — one line."
       },
       {
         "name": "side",
@@ -3247,8 +3646,14 @@ export const components: ComponentMeta[] = [
       },
       {
         "name": "children",
-        "type": "ReactElement",
-        "description": "A single focusable element."
+        "type": "React.ReactElement",
+        "description": "The single focusable element the tooltip describes."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "''",
+        "description": "Extra classes on the wrapper span."
       }
     ],
     "accessibility": [
@@ -3262,11 +3667,12 @@ export const components: ComponentMeta[] = [
     "name": "Progress",
     "category": "Feedback",
     "status": "existing",
-    "summary": "Determinate bar with five tones and an optional value label.",
-    "overview": "Shows how far along a known-length task is: uploads, onboarding, quota usage. For unknown duration, use Skeleton or a spinner instead.",
+    "summary": "Determinate or indeterminate bar with five tones, an optional value label and configurable rounding.",
+    "overview": "Shows how far along a known-length task is: uploads, onboarding, quota usage. Set `indeterminate` when the total is unknown and the bar becomes a moving placeholder with no aria-valuenow. The bar height and corner rounding come from the CSS-variable bridge, so one class string covers both sizes.",
     "whenToUse": [
       "File uploads and multi-step wizards.",
-      "Quota and usage meters."
+      "Quota and usage meters.",
+      "A slow request whose length is unknown, where a determinate bar would be a lie."
     ],
     "angularFile": "progress.component.ts",
     "exports": [
@@ -3276,7 +3682,8 @@ export const components: ComponentMeta[] = [
       {
         "name": "value",
         "type": "number",
-        "description": "Current value, clamped to 0…max."
+        "defaultValue": "0",
+        "description": "Current value, clamped between 0 and max. Ignored when indeterminate."
       },
       {
         "name": "max",
@@ -3294,23 +3701,41 @@ export const components: ComponentMeta[] = [
         "name": "showValue",
         "type": "boolean",
         "defaultValue": "false",
-        "description": "Shows the percentage on the right."
+        "description": "Shows \"value%\" on the right."
       },
       {
         "name": "label",
         "type": "string",
-        "description": "Visible label and accessible name."
+        "description": "Accessible label; falls back to the value."
       },
       {
         "name": "size",
         "type": "'sm' | 'md'",
         "defaultValue": "'md'",
         "description": "Bar height."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'full'",
+        "description": "Corner rounding: a token name or a number of pixels."
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "The total is unknown: a moving bar with no aria-valuenow."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Passed to the root div — id, aria-* and data attributes."
       }
     ],
     "accessibility": [
-      "role=\"progressbar\" with aria-valuenow / valuemin / valuemax.",
-      "Give it a label — a bare bar tells a screen reader user nothing."
+      "role=\"progressbar\" with aria-valuenow / valuemin / valuemax; while indeterminate aria-valuenow is omitted and aria-busy is set instead.",
+      "Give it a label — a bare bar tells a screen reader user nothing.",
+      "The fill animates with motion-reduce:animate-none and motion-reduce:transition-none, so it holds still when reduced motion is requested."
     ]
   },
   {
@@ -3318,8 +3743,8 @@ export const components: ComponentMeta[] = [
     "name": "Skeleton",
     "category": "Feedback",
     "status": "existing",
-    "summary": "Loading placeholder with block, text, circle and card shapes.",
-    "overview": "Match the skeleton to the shape of the content that is coming, so the layout does not jump when data arrives. Prefer a skeleton over a spinner when the final layout is known.",
+    "summary": "Loading placeholder with block, text, circle and card shapes, repeatable with count.",
+    "overview": "Match the skeleton to the shape of the content that is coming, so the layout does not jump when data arrives. Prefer a skeleton over a spinner when the final layout is known. `count` repeats the shape as a stack of lines, and the corner rounding comes from the CSS-variable bridge — each shape has its own default (block and text `md`, circle `full`, card `xl`).",
     "whenToUse": [
       "First load of a card, table or profile block.",
       "Anywhere layout shift would be visible."
@@ -3334,17 +3759,34 @@ export const components: ComponentMeta[] = [
         "name": "variant",
         "type": "'block' | 'text' | 'circle' | 'card'",
         "defaultValue": "'block'",
-        "description": "Preset shape."
+        "description": "Prebuilt shapes for common layouts."
       },
       {
-        "name": "lines",
+        "name": "radius",
+        "type": "Radius | number",
+        "description": "Corner rounding: a token name or a number of pixels. Defaults per shape — block and text `md`, circle `full`, card `xl`."
+      },
+      {
+        "name": "count",
         "type": "number",
-        "description": "SkeletonText: number of text lines."
+        "defaultValue": "1",
+        "description": "Renders this many repeated lines. 1 is a single shape."
       },
       {
         "name": "className",
         "type": "string",
         "description": "Override width and height."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Passed to the placeholder — id, aria-* and data attributes."
+      },
+      {
+        "name": "lines",
+        "type": "number",
+        "defaultValue": "3",
+        "description": "SkeletonText: number of text lines."
       }
     ],
     "accessibility": [
@@ -3997,8 +4439,8 @@ export const components: ComponentMeta[] = [
     "name": "Accordion",
     "category": "Navigation",
     "status": "existing",
-    "summary": "Collapsible panels, single or multiple open, with proper ARIA wiring.",
-    "overview": "Each trigger is a real button with aria-expanded and aria-controls pointing at the panel. Panels use the `hidden` attribute rather than max-height animation, so collapsed content is genuinely removed from the accessibility tree and from find-in-page.",
+    "summary": "Collapsible panels, single or multiple open, bordered or ghost, with proper ARIA wiring.",
+    "overview": "Each trigger is a real button with aria-expanded and aria-controls pointing at the panel. Panels use the `hidden` attribute rather than max-height animation, so collapsed content is genuinely removed from the accessibility tree and from find-in-page. `variant` swaps the card shell for a bare stack of rules, `size` moves the trigger and panel padding together, and `radius` rounds the bordered shell.",
     "whenToUse": [
       "FAQ sections and long policy pages.",
       "Progressive disclosure of secondary detail inside a form."
@@ -4014,39 +4456,78 @@ export const components: ComponentMeta[] = [
         "name": "type",
         "type": "'single' | 'multiple'",
         "defaultValue": "'single'",
-        "description": "Whether several panels can stay open."
+        "description": "\"single\" closes the open panel when another opens."
       },
       {
         "name": "defaultValue",
         "type": "string | string[]",
-        "description": "Panel value(s) open on first render."
+        "description": "Values open on first render (uncontrolled)."
       },
       {
-        "name": "value / onValueChange",
-        "type": "string | string[] / (value: string[]) => void",
-        "description": "Controlled mode."
+        "name": "value",
+        "type": "string | string[]",
+        "description": "Controlled open values."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string[]) => void",
+        "description": "Called with the next open values."
+      },
+      {
+        "name": "variant",
+        "type": "'bordered' | 'ghost'",
+        "defaultValue": "'bordered'",
+        "description": "`bordered` draws the card shell; `ghost` is a bare stack of rules."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Trigger and panel padding and text size."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'lg'",
+        "description": "Corner rounding for the bordered variant."
+      },
+      {
+        "name": "chevron",
+        "type": "React.ReactNode",
+        "description": "Replaces the default chevron in every trigger."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Passed to the root div — id, aria-* and data attributes."
       },
       {
         "name": "title",
-        "type": "ReactNode",
+        "type": "React.ReactNode",
         "description": "AccordionItem: trigger text."
       },
       {
         "name": "subtitle",
         "type": "string",
-        "description": "AccordionItem: muted second line in the trigger."
+        "description": "AccordionItem: small muted line under the title in the trigger."
       },
       {
         "name": "disabled",
         "type": "boolean",
         "defaultValue": "false",
         "description": "AccordionItem: blocks the trigger."
+      },
+      {
+        "name": "chevron (item)",
+        "type": "React.ReactNode",
+        "description": "AccordionItem: replaces the chevron for this item only."
       }
     ],
     "accessibility": [
       "Trigger is a <button> with aria-expanded; panel has role=\"region\" and a generated id.",
-      "Collapsed panels are hidden, so they are skipped by screen readers and page search.",
-      "The chevron rotates but is decorative — state is conveyed by aria-expanded."
+      "Collapsed panels carry `hidden`, so they are skipped by screen readers and page search.",
+      "The chevron rotates but is decorative — state is conveyed by aria-expanded.",
+      "The focus ring is drawn inset so it is not clipped by the rounded, overflow-hidden shell."
     ]
   },
   {
@@ -4054,8 +4535,8 @@ export const components: ComponentMeta[] = [
     "name": "Tabs",
     "category": "Navigation",
     "status": "existing",
-    "summary": "Segmented control that swaps one panel of content for another.",
-    "overview": "Built on the tablist / tab / tabpanel pattern with roving tabindex: only the active tab is in the tab order, and inactive panels are not rendered at all.",
+    "summary": "Segmented control in pill, underline or enclosed style that swaps one panel of content for another.",
+    "overview": "Built on the tablist / tab / tabpanel pattern with roving tabindex: only the active tab is in the tab order, and inactive panels are not rendered at all. `variant` picks the shape, `size` the height and text size, `radius` rounds the enclosed list and its tabs, and `scrollable` turns the list into a horizontal scroller instead of wrapping. Arrow keys, Home and End move between the tabs.",
     "whenToUse": [
       "Two to five views of the same object (Overview, Billing, Team).",
       "Switching code samples by language."
@@ -4075,20 +4556,54 @@ export const components: ComponentMeta[] = [
         "description": "Active tab on first render."
       },
       {
-        "name": "value / onValueChange",
-        "type": "string / (value: string) => void",
-        "description": "Controlled mode."
+        "name": "value",
+        "type": "string",
+        "description": "Controlled active tab."
       },
       {
-        "name": "value",
+        "name": "onValueChange",
+        "type": "(value: string) => void",
+        "description": "Called with the tab that was chosen."
+      },
+      {
+        "name": "variant",
+        "type": "'underline' | 'pill' | 'enclosed'",
+        "defaultValue": "'pill'",
+        "description": "Tab shape."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Tab height and text size."
+      },
+      {
+        "name": "scrollable",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Scrolls the tab list sideways instead of wrapping."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'full'",
+        "description": "Corner rounding of the list and the enclosed tabs."
+      },
+      {
+        "name": "...props",
+        "type": "HTMLAttributes<HTMLDivElement>",
+        "description": "Passed to the root div — id, aria-* and data attributes."
+      },
+      {
+        "name": "value (trigger)",
         "type": "string",
         "description": "TabsTrigger / TabsContent: the tab this element belongs to."
       }
     ],
     "accessibility": [
-      "role=\"tablist\" / \"tab\" / \"tabpanel\" with aria-selected and aria-controls.",
+      "role=\"tablist\" / \"tab\" / \"tabpanel\" with aria-selected, aria-controls and aria-labelledby.",
       "Roving tabindex keeps Tab moving between groups, not between tabs.",
-      "Add arrow-key handling if your tabs are the main navigation of a page."
+      "Arrow Left, Arrow Right, Home and End move and activate tabs from the list; the inactive tabs are reachable no other way."
     ]
   },
   {
@@ -4096,8 +4611,8 @@ export const components: ComponentMeta[] = [
     "name": "Dropdown Menu",
     "category": "Navigation",
     "status": "existing",
-    "summary": "Action menu with sections, shortcuts, destructive items and keyboard support.",
-    "overview": "A small menu anchored to a trigger: row actions in a table, an account menu, a \"more\" button. Items can be plain actions, links or destructive actions, and can be grouped under headings with dividers. Escape closes it, arrow keys move between items, and a click outside dismisses it.",
+    "summary": "Action menu with sections, shortcuts, checkbox items, submenus, destructive items and keyboard support.",
+    "overview": "A small menu anchored to a trigger: row actions in a table, an account menu, a \"more\" button. Items can be plain actions, links, destructive actions or checkbox items, and can be grouped under headings with dividers or nested into submenus up to `maxDepth`. Escape closes it and returns focus to the trigger, arrow keys move between items, and a click outside dismisses it.",
     "whenToUse": [
       "Row actions in a table when there are more than two.",
       "Account and settings menus in a header.",
@@ -4111,13 +4626,13 @@ export const components: ComponentMeta[] = [
     "props": [
       {
         "name": "trigger",
-        "type": "ReactElement",
-        "description": "The element that opens the menu. Receives the click handler and ARIA attributes."
+        "type": "React.ReactElement",
+        "description": "The element that opens the menu. Receives the click handler and ARIA."
       },
       {
         "name": "items",
         "type": "DropdownItem[]",
-        "description": "Flat list: label, onClick, href, icon, danger, disabled, separatorBefore, shortcut."
+        "description": "Flat list: label, onClick, href, icon, danger, disabled, separatorBefore, shortcut, checked, items (nested)."
       },
       {
         "name": "sections",
@@ -4134,12 +4649,30 @@ export const components: ComponentMeta[] = [
         "name": "width",
         "type": "string",
         "defaultValue": "'w-52'",
-        "description": "Tailwind width class for the panel."
+        "description": "Menu width, e.g. \"w-56\"."
+      },
+      {
+        "name": "size",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Item height and text size."
+      },
+      {
+        "name": "maxDepth",
+        "type": "number",
+        "defaultValue": "2",
+        "description": "How many levels of menu may render. 1 flattens submenus, 2 allows one."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Merged onto the wrapper."
       }
     ],
     "accessibility": [
       "role=\"menu\" / role=\"menuitem\" with aria-haspopup and aria-expanded on the trigger.",
-      "Escape closes the menu; Arrow Up and Arrow Down cycle through the enabled items.",
+      "Escape closes the menu and returns focus to the trigger instead of dropping it on <body>; Arrow Up and Arrow Down cycle through the enabled items.",
+      "Checkbox items are role=\"menuitemcheckbox\" with aria-checked; submenu parents carry aria-haspopup=\"menu\" and aria-expanded.",
       "Disabled items stay in the DOM with aria-disabled so the menu does not reflow."
     ]
   },
@@ -4595,8 +5128,8 @@ export const components: ComponentMeta[] = [
     "name": "Table",
     "category": "Data",
     "status": "existing",
-    "summary": "Semantic table with sticky-looking header, row hover and horizontal scroll.",
-    "overview": "Thin wrappers over the real table elements so headers, captions and row semantics survive. The outer div scrolls horizontally on small screens instead of squashing the columns.",
+    "summary": "Semantic table with a density scale, rounded frame, optional sticky header and horizontal scroll.",
+    "overview": "Thin wrappers over the real table elements so headers, captions and row semantics survive. The outer div scrolls horizontally on small screens instead of squashing the columns. `density` writes the padding and text-size custom properties the header and cell parts read, `radius` rounds the frame, and `stickyHeader` pins the header row while the body scrolls. The density map and the alignment / hide-below maps are exported so DataTable uses the same scale.",
     "whenToUse": [
       "Comparable records: invoices, users, plans, runs.",
       "Anything with more than three columns of the same type."
@@ -4609,9 +5142,31 @@ export const components: ComponentMeta[] = [
       "TableRow",
       "TableHead",
       "TableCell",
-      "TableCaption"
+      "TableCaption",
+      "tableDensity",
+      "tableDensityVars",
+      "tableAlign",
+      "tableHideBelow"
     ],
     "props": [
+      {
+        "name": "density",
+        "type": "'sm' | 'md' | 'lg'",
+        "defaultValue": "'md'",
+        "description": "Row height and text size."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'lg'",
+        "description": "Corner rounding of the frame: a token name or a number of pixels."
+      },
+      {
+        "name": "stickyHeader",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Keeps the header row pinned while the body scrolls."
+      },
       {
         "name": "className",
         "type": "string",
@@ -4619,7 +5174,7 @@ export const components: ComponentMeta[] = [
       },
       {
         "name": "...props",
-        "type": "HTMLAttributes",
+        "type": "TableHTMLAttributes<HTMLTableElement>",
         "description": "Standard table attributes."
       }
     ],
@@ -4634,8 +5189,8 @@ export const components: ComponentMeta[] = [
     "name": "Data Table",
     "category": "Data",
     "status": "existing",
-    "summary": "Table driven by columns and rows, with sorting, paging, loading rows and a row-action menu.",
-    "overview": "Pass `columns` and `data` and you get a table: headers, alignment, currency and date formatting, badges, click-to-sort, client-side paging, skeleton rows while loading and an empty state. Add `actions` and the last column is built for you — inline buttons for one or two actions, a dropdown menu for more. When you need markup the props cannot express, `render` per column or the plain Table primitives are still there.",
+    "summary": "Table driven by columns and rows, with sorting, paging, column visibility, loading rows and a row-action menu.",
+    "overview": "Pass `columns` and `data` and you get a table: headers, alignment, currency and date formatting, badges, click-to-sort, client-side paging, skeleton rows while loading and an empty state. Add `actions` and the last column is built for you — inline buttons for one or two actions, a dropdown menu for more. `showColumnControl` adds a Columns button that toggles columns on and off, `density` and `radius` come from the shared Table scale. When you need markup the props cannot express, `render` per column or the plain Table primitives are still there.",
     "whenToUse": [
       "Any list of records with more than three comparable fields.",
       "Admin screens where rows need edit, view and delete actions.",
@@ -4649,8 +5204,8 @@ export const components: ComponentMeta[] = [
     "props": [
       {
         "name": "columns",
-        "type": "DataTableColumn[]",
-        "description": "key, header, align, width, sortable, type (text | number | currency | date | badge), render, badgeTones, hideBelow."
+        "type": "DataTableColumn<T>[]",
+        "description": "key, header, align, width, sortable, type (text | number | currency | date | badge), render, badgeTones, hideBelow, className."
       },
       {
         "name": "data",
@@ -4659,44 +5214,125 @@ export const components: ComponentMeta[] = [
       },
       {
         "name": "rowKey",
-        "type": "string | (row: T) => string | number",
-        "description": "Stable key per row; falls back to the index."
+        "type": "Extract<keyof T, string> | ((row: T) => string | number)",
+        "description": "Property name or function that returns a stable key per row."
       },
       {
         "name": "actions",
-        "type": "DataTableAction[]",
+        "type": "DataTableAction<T>[]",
         "description": "label, onClick(row), icon, danger, disabled(row), hidden(row)."
+      },
+      {
+        "name": "actionsHeader",
+        "type": "string",
+        "defaultValue": "'Actions'",
+        "description": "Heading of the actions column."
       },
       {
         "name": "actionsVariant",
         "type": "'auto' | 'inline' | 'menu'",
         "defaultValue": "'auto'",
-        "description": "Buttons for 1–2 actions, a menu beyond that."
+        "description": "\"auto\" shows buttons for 1–2 actions and a menu beyond that."
       },
       {
         "name": "renderActions",
-        "type": "(row: T) => ReactNode",
+        "type": "(row: T) => React.ReactNode",
         "description": "Replaces the whole actions cell."
       },
       {
-        "name": "sortable / defaultSort",
-        "type": "boolean / { key, direction }",
+        "name": "caption",
+        "type": "string",
+        "description": "Table caption."
+      },
+      {
+        "name": "loading",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Renders skeleton rows instead of data."
+      },
+      {
+        "name": "loadingRows",
+        "type": "number",
+        "defaultValue": "5",
+        "description": "How many skeleton rows to show while loading."
+      },
+      {
+        "name": "empty",
+        "type": "React.ReactNode",
+        "defaultValue": "'No records yet.'",
+        "description": "What to show when there are no records."
+      },
+      {
+        "name": "striped",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shades every second row."
+      },
+      {
+        "name": "dense",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shorthand for density=\"sm\"."
+      },
+      {
+        "name": "hoverable",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Row hover highlight."
+      },
+      {
+        "name": "stickyHeader",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Pins the header row while the body scrolls."
+      },
+      {
+        "name": "density",
+        "type": "TableDensity",
+        "description": "Row height and text size. Defaults to \"sm\" when `dense` is set."
+      },
+      {
+        "name": "radius",
+        "type": "Radius | number",
+        "defaultValue": "'lg'",
+        "description": "Corner rounding of the frame: a token name or a number of pixels."
+      },
+      {
+        "name": "columnVisibility",
+        "type": "Record<string, boolean>",
+        "description": "Which columns are visible, keyed by `column.key`. Missing means visible."
+      },
+      {
+        "name": "defaultColumnVisibility",
+        "type": "Record<string, boolean>",
+        "description": "Initial visibility when the table owns the state."
+      },
+      {
+        "name": "onColumnVisibilityChange",
+        "type": "(next: Record<string, boolean>) => void",
+        "description": "Called with the next visibility map."
+      },
+      {
+        "name": "showColumnControl",
+        "type": "boolean",
+        "defaultValue": "false",
+        "description": "Shows the Columns button that toggles columns on and off."
+      },
+      {
+        "name": "sortable",
+        "type": "boolean",
+        "defaultValue": "false",
         "description": "Enables click-to-sort on columns marked sortable."
+      },
+      {
+        "name": "defaultSort",
+        "type": "{ key: string; direction: 'asc' | 'desc' }",
+        "description": "Sort applied on first render."
       },
       {
         "name": "pageSize",
         "type": "number",
-        "description": "Client-side paging with a \"showing x–y of n\" footer."
-      },
-      {
-        "name": "loading / loadingRows / empty",
-        "type": "boolean / number / ReactNode",
-        "description": "Skeleton rows, and what to show when there are no records."
-      },
-      {
-        "name": "striped / dense / hoverable / stickyHeader",
-        "type": "boolean",
-        "description": "Density and emphasis options."
+        "description": "Client-side pagination. Omit to render every row."
       },
       {
         "name": "onRowClick",
@@ -4704,18 +5340,26 @@ export const components: ComponentMeta[] = [
         "description": "Makes the whole row clickable."
       },
       {
-        "name": "caption / footer",
-        "type": "string / ReactNode",
-        "description": "Table caption and a line under the table."
+        "name": "footer",
+        "type": "React.ReactNode",
+        "description": "A line under the table."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "description": "Merged onto the outer wrapper."
       }
     ],
     "accessibility": [
       "Real table semantics: <th scope=\"col\">, aria-sort on the sorted column, and a caption.",
       "Sorting is a real button inside the header cell, so it is keyboard operable.",
-      "Loading rows are skeletons marked aria-hidden, so a screen reader is not read a table of empty cells."
+      "Loading rows are skeletons marked aria-hidden, so a screen reader is not read a table of empty cells.",
+      "A clickable row is focusable and answers Enter and Space, but only when the row itself has focus — Enter on an inner button belongs to that button.",
+      "The column-visibility panel is a labelled group that closes on Escape or a click outside."
     ],
     "notes": [
-      "Paging and sorting are client-side — correct for a few thousand rows. For larger datasets, sort and page on the server and pass the page of rows in."
+      "Paging and sorting are client-side — correct for a few thousand rows. For larger datasets, sort and page on the server and pass the page of rows in.",
+      "Column visibility keeps at least one column on screen; the last visible column's checkbox is disabled."
     ]
   },
   {

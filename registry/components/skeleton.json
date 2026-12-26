@@ -3,8 +3,8 @@
   "name": "Skeleton",
   "category": "Feedback",
   "status": "existing",
-  "summary": "Loading placeholder with block, text, circle and card shapes.",
-  "overview": "Match the skeleton to the shape of the content that is coming, so the layout does not jump when data arrives. Prefer a skeleton over a spinner when the final layout is known.",
+  "summary": "Loading placeholder with block, text, circle and card shapes, repeatable with count.",
+  "overview": "Match the skeleton to the shape of the content that is coming, so the layout does not jump when data arrives. Prefer a skeleton over a spinner when the final layout is known. `count` repeats the shape as a stack of lines, and the corner rounding comes from the CSS-variable bridge — each shape has its own default (block and text `md`, circle `full`, card `xl`).",
   "whenToUse": [
     "First load of a card, table or profile block.",
     "Anywhere layout shift would be visible."
@@ -19,17 +19,34 @@
       "name": "variant",
       "type": "'block' | 'text' | 'circle' | 'card'",
       "defaultValue": "'block'",
-      "description": "Preset shape."
+      "description": "Prebuilt shapes for common layouts."
     },
     {
-      "name": "lines",
+      "name": "radius",
+      "type": "Radius | number",
+      "description": "Corner rounding: a token name or a number of pixels. Defaults per shape — block and text `md`, circle `full`, card `xl`."
+    },
+    {
+      "name": "count",
       "type": "number",
-      "description": "SkeletonText: number of text lines."
+      "defaultValue": "1",
+      "description": "Renders this many repeated lines. 1 is a single shape."
     },
     {
       "name": "className",
       "type": "string",
       "description": "Override width and height."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Passed to the placeholder — id, aria-* and data attributes."
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "defaultValue": "3",
+      "description": "SkeletonText: number of text lines."
     }
   ],
   "accessibility": [

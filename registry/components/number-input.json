@@ -4,7 +4,7 @@
   "category": "Forms",
   "status": "existing",
   "summary": "Integer or float field with min/max clamping, decimals, steppers and grouped thousands.",
-  "overview": "Keeps the raw string while you type — so \"12.\", \"-\" and \"0.5\" are all typeable — then normalises on blur: clamps to min/max, rounds to the number of decimals you asked for, and re-groups thousands. `decimals={0}` is an integer field, `decimals={2}` a float field. Arrow keys and the optional stepper buttons move by `step`.",
+  "overview": "Keeps the raw string while you type — so \"12.\", \"-\" and \"0.5\" are all typeable — then normalises on blur: clamps to min/max, rounds to the number of decimals you asked for, and re-groups thousands. `decimals={0}` is an integer field, `decimals={2}` a float field. Arrow keys and the optional stepper buttons move by `step`. Rounding and the corner radius go through the `--ni-radius` bridge, and `grouping` picks Indian (1,24,000) or Western (124,000) grouping.",
   "whenToUse": [
     "Quantities and counts: decimals={0}, min={0}, stepper.",
     "Rates, weights and measurements: decimals={2} or {3}.",
@@ -17,21 +17,63 @@
   ],
   "props": [
     {
-      "name": "decimals",
-      "type": "number",
-      "defaultValue": "0",
-      "description": "Digits after the point. 0 makes it an integer field."
+      "name": "label",
+      "type": "string",
+      "description": "Label above the control, tied to the input with a generated id."
     },
     {
-      "name": "min / max",
+      "name": "hint",
+      "type": "string",
+      "description": "Muted helper line under the control; hidden while an error is shown."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "description": "Error message; also switches the control to its invalid style."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the error styling and sets aria-invalid without a message."
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | null",
+      "defaultValue": "null",
+      "description": "Initial value for the uncontrolled field."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null) => void",
+      "description": "Fires with a number, or null when the field is empty."
+    },
+    {
+      "name": "min",
       "type": "number",
-      "description": "Bounds applied on blur and to the stepper."
+      "description": "Lower bound, applied on blur and to the stepper."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": "Upper bound, applied on blur and to the stepper."
     },
     {
       "name": "step",
       "type": "number",
       "defaultValue": "1",
-      "description": "Amount added by the stepper buttons and arrow keys."
+      "description": "Amount added or removed by the stepper buttons and arrow keys."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Digits after the decimal point. 0 makes it an integer field."
     },
     {
       "name": "allowNegative",
@@ -40,10 +82,21 @@
       "description": "Allows a leading minus."
     },
     {
-      "name": "thousandSeparator / indianGrouping",
-      "type": "boolean / boolean",
-      "defaultValue": "false / true",
-      "description": "Groups digits while the field is not focused."
+      "name": "thousandSeparator",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Groups thousands while the field is not focused: 1,24,000."
+    },
+    {
+      "name": "indianGrouping",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Indian grouping (1,24,000) instead of Western (124,000)."
+    },
+    {
+      "name": "grouping",
+      "type": "'indian' | 'western'",
+      "description": "Grouping rule; takes precedence over `indianGrouping`."
     },
     {
       "name": "stepper",
@@ -52,22 +105,74 @@
       "description": "Shows − and + buttons."
     },
     {
-      "name": "prefix / suffix",
+      "name": "prefix",
       "type": "string",
-      "description": "Unit shown inside the field, e.g. \"kg\" or \"%\"."
+      "description": "Unit shown inside the left edge, e.g. \"₹\" or \"kg\"."
     },
     {
-      "name": "onValueChange",
-      "type": "(value: number | null) => void",
-      "description": "Receives a number, or null when the field is empty."
+      "name": "suffix",
+      "type": "string",
+      "description": "Unit shown inside the right edge, e.g. \"%\"."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": "Placeholder text for the empty field."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Control padding and text size (FieldSize)."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'xl'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Native disabled state, dimmed to 60%."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Id of the input; generated when omitted."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Extra classes appended to the input."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Name for native form posts; the plain number travels in a hidden input."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Marks the field required and shows the asterisk on the label."
+    },
+    {
+      "name": "onBlur",
+      "type": "() => void",
+      "description": "Called when the field loses focus, after the value is normalised."
     }
   ],
   "accessibility": [
-    "inputMode=\"numeric\" or \"decimal\" opens the right keypad on mobile.",
+    "inputMode is \"numeric\" for integer fields and \"decimal\" when decimals > 0, so the right keypad opens on mobile.",
     "Arrow Up and Arrow Down step the value, matching native number inputs.",
-    "Stepper buttons are tabindex=\"-1\" so they do not add two stops to the tab order."
+    "Stepper buttons are tabindex=\"-1\" so they do not add two stops to the tab order.",
+    "The grouped display is only visual: a hidden input posts the plain number under `name`."
   ],
   "notes": [
-    "The value is only clamped on blur, so typing \"150\" into a max-100 field is not fought keystroke by keystroke."
+    "The value is only clamped on blur, so typing \"150\" into a max-100 field is not fought keystroke by keystroke.",
+    "While the field is focused the raw text is shown, so the caret never jumps as thousands are re-grouped."
   ]
 }
