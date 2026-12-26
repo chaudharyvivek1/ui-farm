@@ -33,6 +33,12 @@
   ],
   "accessibility": [
     "Always point htmlFor at the field id.",
-    "The asterisk is aria-hidden — also set `required` on the input so assistive tech knows."
-  ]
+    "The asterisk is aria-hidden \u2014 also set `required` on the input so assistive tech knows."
+  ],
+  "childrenLabel": "Work email",
+  "presets": {
+    "required": {
+      "required": true
+    }
+  }
 }

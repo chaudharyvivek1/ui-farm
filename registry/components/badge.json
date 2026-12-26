@@ -4,7 +4,7 @@
   "category": "Foundation",
   "status": "existing",
   "summary": "Small status label with seven tones and an optional dot.",
-  "overview": "Use a badge for state that belongs to an item — plan, status, category, count. It is not a button and should never be the only way to see important information.",
+  "overview": "Use a badge for state that belongs to an item \u2014 plan, status, category, count. It is not a button and should never be the only way to see important information.",
   "whenToUse": [
     "Status next to a heading: \"Active\", \"Draft\", \"Paid\".",
     "Category or plan labels on cards and table rows."
@@ -29,6 +29,17 @@
   ],
   "accessibility": [
     "Text carries the meaning; colour is decorative reinforcement only.",
-    "Do not rely on the dot alone — pair it with a word."
-  ]
+    "Do not rely on the dot alone \u2014 pair it with a word."
+  ],
+  "childrenLabel": "Active",
+  "presets": {
+    "success": {
+      "variant": "success",
+      "dot": true
+    },
+    "outline": {
+      "variant": "outline",
+      "dot": false
+    }
+  }
 }

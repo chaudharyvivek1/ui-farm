@@ -15,14 +15,28 @@ import meta from './generated/meta.json';
 
 import { CodeBlock, CopyButton, Markdown, SectionHeading, Tabs } from './ui';
 
-const CATEGORIES = ['Foundation', 'Forms', 'Feedback', 'Navigation', 'Data'] as const;
+const CATEGORIES = [
+  'Foundation',
+  'Layout',
+  'Forms',
+  'Feedback',
+  'Navigation',
+  'Data',
+  'Media',
+  'Chat',
+  'Marketing',
+] as const;
 
 const CATEGORY_TONE: Record<string, string> = {
   Foundation: 'primary',
+  Layout: 'outline',
   Forms: 'accent',
   Feedback: 'warning',
   Navigation: 'success',
-  Data: 'outline',
+  Data: 'primary',
+  Media: 'accent',
+  Chat: 'success',
+  Marketing: 'warning',
 };
 
 function bySlug(slug: string): ComponentMeta | undefined {
@@ -88,7 +102,7 @@ export function Landing() {
     {
       title: 'Docs with live previews',
       body:
-        'Each of the 26 pages has a live preview, the three code variants with a copy button, a props table, when-to-use guidance and the accessibility behaviour.',
+        `Each of the ${components.length} pages has a live preview, the three code variants with a copy button, a props table, when-to-use guidance and the accessibility behaviour.`,
     },
     {
       title: 'Server-rendered templates',
@@ -816,6 +830,12 @@ npm run dev        # 3. open http://localhost:3000`}
     title: 'Architecture (docs/ARCHITECTURE.md)',
     group: 'Repository docs',
     body: <Markdown source={(docs as Record<string, string>).architecture} />,
+  },
+  {
+    slug: 'studio',
+    title: 'Studio (docs/STUDIO.md)',
+    group: 'Repository docs',
+    body: <Markdown source={(docs as Record<string, string>).studio} />,
   },
   {
     slug: 'adding',

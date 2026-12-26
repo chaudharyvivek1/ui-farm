@@ -53,12 +53,15 @@ log(`ui-farm @ ${commit || 'unknown'}`);
 /* ------------------------------------------------------------------ */
 const uiDir = path.join(UIFARM, 'components', 'ui');
 // the registry is the list of components (components/ui also holds helpers like field.tsx)
-const registrySource = read(path.join(UIFARM, 'lib', 'registry.ts'));
-const slugs = [...new Set([...registrySource.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]))];
+// one JSON file per component in registry/components; lib/registry.ts is built from them
+const registryDir = path.join(UIFARM, 'registry', 'components');
+const registryFiles = fs.readdirSync(registryDir).filter((f) => f.endsWith('.json'));
+const slugs = registryFiles.map((f) => f.replace(/\.json$/, ''));
 // each registry entry names its Angular file (tooltip ships a directive, not a component)
 const angularFileOf = {};
-for (const m of registrySource.matchAll(/slug:\s*'([a-z0-9-]+)'[\s\S]*?angularFile:\s*'([^']+)'/g)) {
-  angularFileOf[m[1]] = m[2];
+for (const f of registryFiles) {
+  const meta = JSON.parse(read(path.join(registryDir, f)));
+  angularFileOf[meta.slug] = meta.angularFile || `${meta.slug}.component.ts`;
 }
 
 const snippets = {};
@@ -86,6 +89,7 @@ const mdFiles = {
   architecture: 'docs/ARCHITECTURE.md',
   adding: 'docs/ADDING-A-COMPONENT.md',
   theming: 'docs/THEMING.md',
+  studio: 'docs/STUDIO.md',
   ejs: 'registry/ejs/README.md',
   changelog: 'CHANGELOG.md',
 };

@@ -25,19 +25,31 @@ With Tailwind v3, add the same import to your existing entry stylesheet, after
 | `--foreground` | `#f8fafc` | `#0f172a` | Primary text |
 | `--surface` | `#0f172a` | `#f8fafc` | Cards, panels, fields |
 | `--surface-muted` | `#1e293b` | `#f1f5f9` | Hover states, chips, table headers |
+| `--surface-raised` | `#1e293b` | `#ffffff` | Popovers, menus, dropdowns — the third surface |
 | `--border` | `rgba(148,163,184,.15)` | `rgba(15,23,42,.1)` | Every hairline |
-| `--primary` | `#3b82f6` | `#2563eb` | Primary actions, links, focus rings |
-| `--primary-foreground` | `#ffffff` | `#ffffff` | Text on primary |
-| `--secondary` | `#0ea5e9` | `#0284c7` | Secondary actions |
-| `--accent` | `#14b8a6` | `#0d9488` | Highlights, confirmations |
+| `--border-strong` | `rgba(148,163,184,.3)` | `rgba(15,23,42,.2)` | Input borders at rest |
+| `--primary` | `#3b82f6` | `#2563eb` | Primary actions, links |
+| `--primary-foreground` | `#020817` | `#ffffff` | Text on primary |
+| `--secondary` | `#0ea5e9` | `#0369a1` | Secondary actions |
+| `--accent` | `#14b8a6` | `#0f766e` | Highlights, confirmations |
 | `--muted` | `#94a3b8` | `#64748b` | Secondary text, icons |
 | `--muted-foreground` | `#cbd5e1` | `#475569` | Body copy on a surface |
 | `--danger` | `#ef4444` | `#dc2626` | Errors, destructive actions |
-| `--success` | `#22c55e` | `#16a34a` | Success states |
-| `--warning` | `#f59e0b` | `#d97706` | Cautions |
+| `--success` | `#22c55e` | `#15803d` | Success states |
+| `--warning` | `#f59e0b` | `#b45309` | Cautions |
+| `--ring` | `#3b82f6` | `#2563eb` | Focus rings — separate from `--primary`, so a danger button rings in red |
+| `--overlay` | `rgba(2,8,23,.7)` | `rgba(15,23,42,.4)` | Modal and drawer scrim |
+| `--chart-1` … `--chart-5` | blue, teal, amber, violet, rose | same family, darker | Data-series colours |
+| `--density` | `1` | `1` | Multiplies padding and row height; set it to `0.875` for a compact table |
+| `--motion-fast` / `--motion-base` | `120ms` / `200ms` | same | Transition durations; reduced-motion overrides them in one place |
 
-Radii: `--radius-sm` 0.5rem, `--radius-md` 0.75rem, `--radius-lg` 1rem,
-`--radius-xl` 1.5rem. Shadows: `--shadow-sm`, `--shadow-md`, `--shadow-lg`.
+Radii: `--radius-xs` 0.375rem, `--radius-sm` 0.5rem, `--radius-md` 0.75rem,
+`--radius-lg` 1rem, `--radius-xl` 1.5rem. Shadows: `--shadow-sm`, `--shadow-md`,
+`--shadow-lg`, `--shadow-glow`.
+
+Contrast is checked per pair, not per token: `npm run check` fails if any text/background
+pair drops below 4.5:1 in either theme. Opacity modifiers are allowed on tokens
+(`bg-[var(--primary)]/10`), never on raw colours.
 
 ## Dark and light
 

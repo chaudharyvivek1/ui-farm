@@ -113,7 +113,26 @@ export const components: ComponentMeta[] = [
       "Renders a real <button>, so Enter and Space work by default.",
       "focus-visible ring is 2px with an offset, visible on both themes.",
       "aria-busy is set while loading; the spinner is aria-hidden so it is not announced."
-    ]
+    ],
+    "childrenLabel": "Save changes",
+    "presets": {
+      "primary": {
+        "variant": "primary",
+        "size": "md",
+        "radius": "full"
+      },
+      "danger": {
+        "variant": "danger",
+        "size": "md",
+        "radius": "full",
+        "tone": "danger"
+      },
+      "ghost-sm": {
+        "variant": "ghost",
+        "size": "sm",
+        "radius": "md"
+      }
+    }
   },
   {
     "slug": "badge",
@@ -147,7 +166,18 @@ export const components: ComponentMeta[] = [
     "accessibility": [
       "Text carries the meaning; colour is decorative reinforcement only.",
       "Do not rely on the dot alone — pair it with a word."
-    ]
+    ],
+    "childrenLabel": "Active",
+    "presets": {
+      "success": {
+        "variant": "success",
+        "dot": true
+      },
+      "outline": {
+        "variant": "outline",
+        "dot": false
+      }
+    }
   },
   {
     "slug": "card",
@@ -185,7 +215,21 @@ export const components: ComponentMeta[] = [
     "accessibility": [
       "Card is a plain div — keep the heading inside it a real heading (h2/h3) to preserve the outline.",
       "If the whole card is a link, wrap the title in the anchor rather than making the div clickable."
-    ]
+    ],
+    "presets": {
+      "featured": {
+        "radius": "lg",
+        "padding": "lg",
+        "elevation": "md",
+        "tone": "surface"
+      },
+      "compact": {
+        "radius": "md",
+        "padding": "sm",
+        "elevation": "none",
+        "tone": "surface-muted"
+      }
+    }
   },
   {
     "slug": "avatar",
@@ -317,7 +361,22 @@ export const components: ComponentMeta[] = [
       "Always connect a <Label htmlFor> and, for errors, a line with aria-describedby.",
       "aria-invalid is set automatically when `invalid` is true.",
       "The focus ring is 2px and never removed."
-    ]
+    ],
+    "presets": {
+      "default": {
+        "size": "md",
+        "radius": "md"
+      },
+      "compact": {
+        "size": "sm",
+        "radius": "sm"
+      },
+      "invalid": {
+        "size": "md",
+        "radius": "md",
+        "invalid": true
+      }
+    }
   },
   {
     "slug": "textarea",
@@ -537,7 +596,13 @@ export const components: ComponentMeta[] = [
     "accessibility": [
       "Always point htmlFor at the field id.",
       "The asterisk is aria-hidden — also set `required` on the input so assistive tech knows."
-    ]
+    ],
+    "childrenLabel": "Work email",
+    "presets": {
+      "required": {
+        "required": true
+      }
+    }
   },
   {
     "slug": "text-input",

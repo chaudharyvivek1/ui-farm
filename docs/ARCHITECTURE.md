@@ -51,20 +51,51 @@ WebAssembly one, so `next build` stays inside roughly 1 GB of memory.
 
 ## Registry
 
-`lib/registry.ts` is a typed array of `ComponentMeta`. It is the single input for:
+Each component has one JSON file, `registry/components/<slug>.json`. `npm run registry`
+(`scripts/build-registry.mjs`) turns them into `lib/registry.ts` — a typed array of
+`ComponentMeta` in catalog order. It is the single input for:
 
 - the sidebar groups (`getComponentsByCategory`)
 - the component index page
-- `generateStaticParams` for `/docs/components/[slug]`
+- `generateStaticParams` for `/docs/components/[slug]` and `/studio/[slug]`
 - the props table, accessibility list and previous/next navigation
+- the Studio's presets and the static site's category filters
 
-Adding a component to the library without adding it here means it will not be
+Adding a component to the library without adding its JSON file means it will not be
 reachable from the docs.
+
+## The props contract
+
+`lib/ui/tokens.ts` holds the shared scales (`radiusMap`, `heightMap`, `padMap`, `gapMap`,
+`elevationMap`, `toneMap`). `lib/ui/props.ts` re-exports them beside `cx()` and `vars()`.
+
+A style, scale or shape prop writes a CSS custom property onto the root element and the
+class string reads it (`rounded-[var(--x-radius)]`), so the class string is the same for
+every combination of props. Numeric props become pixels, string props become token names.
+Nested instances do not collide because the variables are prefixed per component.
+
+## The Studio
+
+`lib/studio/schema.ts` defines `Control`. `scripts/gen-controls.mjs` reads each
+component's props type with the TypeScript compiler API, applies `lib/studio/overrides.ts`
+and writes `lib/studio/controls.generated.ts`. `lib/studio/codegen.ts` turns the
+effective props into a usage snippet, a source file with baked defaults, or a preset
+JSON. `components/studio/*` is the client shell; `components/studio/previews.tsx` maps a
+slug to the render function the canvas uses. See `docs/STUDIO.md`.
+
+## Checks
+
+`npm run check` (`scripts/check.mjs`) runs three gates: the token contrast pairs are at
+least 4.5:1 in both themes, no component file contains a raw hex colour, and every
+registry entry has its source file, Angular file, demo, usage snippet, Studio controls
+and Studio preview. `npm test` covers the Studio's pure functions.
 
 ## Rendering model
 
-- Pages under `app/docs/**` are Server Components.
-- `components/site/demos.tsx` is a Client Component — it holds interactive demos.
+- Pages under `app/docs/**` and `app/studio/**` are Server Components.
+- `components/site/demos.tsx` and `components/site/demos/<slug>.tsx` are Client
+  Components — they hold interactive demos and the Studio previews.
+- `components/studio/**` is client-side: prop state, the canvas, the code output.
 - `components/site/code-tabs.tsx` is a Client Component — tab state and clipboard.
 - `components/ui/**` is mostly framework-agnostic function components; the six
   interactive ones declare `'use client'` themselves.

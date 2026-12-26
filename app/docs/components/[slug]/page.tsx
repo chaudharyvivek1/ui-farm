@@ -63,6 +63,13 @@ export default async function ComponentPage({
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{meta.name}</h1>
         <Badge variant="outline">{meta.category}</Badge>
         {meta.client ? <Badge variant="warning">&apos;use client&apos;</Badge> : null}
+        {meta.status === 'new' ? <Badge variant="success">new</Badge> : null}
+        <Link
+          href={`/studio/${meta.slug}`}
+          className="ml-auto rounded-full border border-[var(--border)] px-3 py-1 text-xs text-[var(--muted)] transition-colors hover:border-[var(--primary)]/40 hover:text-[var(--foreground)]"
+        >
+          Configure in the Studio →
+        </Link>
       </header>
 
       <p className="mt-3 max-w-2xl text-[var(--muted-foreground)]">{meta.summary}</p>
@@ -101,6 +108,15 @@ export default async function ComponentPage({
           ))}
         </ul>
       </section>
+
+      {meta.dataShape ? (
+        <section className="mt-10">
+          <h2 className="text-xl font-bold tracking-tight">Data shape</h2>
+          <pre className="mt-4 overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 font-mono text-xs leading-relaxed text-[var(--foreground)]">
+            <code>{meta.dataShape}</code>
+          </pre>
+        </section>
+      ) : null}
 
       {usageHtml ? (
         <section className="mt-10">

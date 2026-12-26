@@ -6,6 +6,33 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **63 components** (26 existing + 37 new): Layout (Sidebar, Navbar, Footer, Container,
+  Page Header, Breadcrumbs), Forms (Slider, Range Slider, Combobox, Radio Group, File Upload,
+  OTP Input, Date Picker, Tag Input, Rating), Feedback (Toast, Popover, Drawer, Empty State,
+  Spinner), Navigation (Pagination, Stepper, Timeline, Command Palette), Data (Stat Card, List,
+  Description List, Tree View), Media (Carousel, Lightbox), Chat (Chat Box, Message Bubble,
+  Chat Widget) and Marketing (Hero, Pricing Card, Feature Grid, Testimonial).
+- **The Studio** — `/studio` and `/studio/<slug>`: every prop as a control, a live preview with
+  width, theme, RTL and background switches, and three outputs — usage JSX, source TSX with
+  your values baked into the defaults, and a preset JSON. Configuration lives in the URL hash;
+  named presets are saved to localStorage. See `docs/STUDIO.md`.
+- **The props contract** — `lib/ui/tokens.ts` (radius, height, padding, gap, elevation and tone
+  scales) and `lib/ui/props.ts` (`cx`, `vars`). Style, scale and shape props are bridged through
+  CSS variables (`--<prefix>-*`), so the class string does not grow with the number of props.
+- **New tokens** in `app/globals.css` and `registry/theme.css`: `--ring`, `--overlay`,
+  `--surface-raised`, `--border-strong`, `--chart-1..5`, `--radius-xs`, `--density`,
+  `--motion-fast`, `--motion-base`.
+- **Registry entries as JSON** — `registry/components/<slug>.json`, built into `lib/registry.ts`
+  by `npm run registry`. New fields: `status`, `since`, `dataShape`, `presets`, `childrenLabel`.
+- **Studio control schema** — `scripts/gen-controls.mjs` derives a control per prop from the
+  component's props type; corrections live in `lib/studio/overrides.ts`.
+- **Checks** — `npm run check` (token contrast pairs, raw hex values, registry completeness)
+  and `npm test` (Studio codegen and preset unit tests).
+- Components added by the plan: the phase-1 props on the existing 26 (radius, size, tone,
+  elevation, padding, density …), plus `docs/STUDIO.md` and the Studio guide page.
+
 ### Fixed
 
 - Dialog: the panel no longer re-grabs focus on every parent render, which made a

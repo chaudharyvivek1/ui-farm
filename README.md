@@ -9,10 +9,10 @@ project. From that moment the code is yours — edit it, extend it, delete the p
 do not use. There is no runtime dependency, no version to keep in sync, and no breaking
 release that can break your layout.
 
-**26 components · 78 source files · 0 dependencies.**
+**63 components · 189 source files · 0 dependencies · a Studio that configures every one of them.**
 
 **Live site:** <https://chaudharyvivek1.github.io/ui-farm/> — the landing page, a live showcase of all
-26 components and the documentation, as one static site. It is built from this repository by `docs/`
+63 components and the documentation, as one static site. It is built from this repository by `docs/`
 (see [The static site](#the-static-site)).
 
 The Next.js docs site runs locally with `npm run dev` and
@@ -64,13 +64,26 @@ reference and `registry/ejs/example/` for a runnable Express app.
 | Category | Components |
 | --- | --- |
 | Foundation | Button, Badge, Card, Avatar, Separator |
-| Forms | Input, Text Input, Number Input, Currency Input, Phone Input, Password Input, Textarea, Select, Switch, Checkbox, Label |
-| Feedback | Alert, Dialog, Tooltip, Progress, Skeleton |
-| Navigation | Accordion, Tabs, Dropdown Menu |
-| Data | Table, Data Table |
+| Layout | Sidebar, Navbar, Footer, Container, Page Header, Breadcrumbs |
+| Forms | Input, Text Input, Number Input, Currency Input, Phone Input, Password Input, Textarea, Select, Switch, Checkbox, Label, Slider, Range Slider, Combobox, Radio Group, File Upload, OTP Input, Date Picker, Tag Input, Rating |
+| Feedback | Alert, Dialog, Tooltip, Progress, Skeleton, Toast, Popover, Drawer, Empty State, Spinner |
+| Navigation | Accordion, Tabs, Dropdown Menu, Pagination, Stepper, Timeline, Command Palette |
+| Data | Table, Data Table, Stat Card, List, Description List, Tree View |
+| Media | Carousel, Lightbox |
+| Chat | Chat Box, Message Bubble, Chat Widget |
+| Marketing | Hero, Pricing Card, Feature Grid, Testimonial |
 
 Each documentation page contains a live preview, the three code variants with a copy
 button, a props table, "when to use it" guidance and the accessibility behaviour.
+
+## The Studio
+
+Every component is also configurable from a control panel: `/studio` lists them all,
+`/studio/<slug>` shows the props as sliders, switches, selects and JSON boxes beside a
+live preview. Copy the usage snippet, or copy the whole source file with your values
+baked into its defaults; the configuration travels in the URL hash and named presets are
+saved in localStorage. The controls are derived from each component's props type by
+`scripts/gen-controls.mjs`. See [`docs/STUDIO.md`](docs/STUDIO.md).
 
 ---
 
@@ -130,12 +143,25 @@ components/
   ui/                            the library — TypeScript source of truth
   site/                          documentation chrome (header, sidebar, demos, code tabs)
 lib/
-  registry.ts                    metadata for every component: props, a11y, guidance
+  registry.ts                    GENERATED from registry/components/*.json — do not edit
   snippets.ts                    loads and highlights the three code variants
   highlight.ts                   Shiki, dual light/dark theme
   usage.ts                       short usage example per component
   generated/js/                  JavaScript variants (generated — do not edit)
+  ui/
+    tokens.ts                    the shared scales (radius, height, padding, gap, elevation, tone)
+    props.ts                     cx(), vars() and the tokens — the props contract helpers
+  studio/
+    schema.ts                    Control and StudioSchema types
+    controls.generated.ts        one Control[] per component (generated — do not edit)
+    overrides.ts                 corrections to the generated controls, keyed slug.prop
+    codegen.ts                   serializeProps, buildUsage, bakeDefaults
+    presets.ts                   URL hash codec + localStorage presets
+    samples.ts                   starting data for every json control
+components/
+  studio/                        the Studio shell: panel, canvas, code output, previews
 registry/
+  components/<slug>.json         the registry entry for one component (props, a11y, presets)
   angular/                       Angular standalone components
   ejs/                           Express + EJS partials, layout and example app
   css/ui-farm.css                plain-CSS build (semantic uif-* classes)
@@ -144,6 +170,10 @@ registry/
   theme.css                      the token file consumers copy
 scripts/
   build-snippets.mjs             TSX → JSX via esbuild
+  build-registry.mjs             registry/components/*.json → lib/registry.ts
+  gen-controls.mjs               props types → lib/studio/controls.generated.ts
+  check.mjs                      contrast, raw hex, registry completeness
+tests/                           unit tests for the Studio codegen and presets
 docs/
   index.html, assets/            the static site (GitHub Pages) — see "The static site"
   site-src/, scripts/, package.json   its source and build
@@ -196,12 +226,13 @@ See [`docs/THEMING.md`](docs/THEMING.md) for the full token table.
 ## Adding a component
 
 1. Create `components/ui/<name>.tsx` — plain function components, Tailwind classes,
-   `...props` spread onto the root element.
-2. Add an entry to `lib/registry.ts` (summary, props, accessibility notes, Angular
-   file name).
+   `...props` spread onto the root element, the CSS-variable bridge for style/scale/shape props.
+2. Add `registry/components/<name>.json` (summary, props, accessibility notes, Angular
+   file name) and run `npm run registry`.
 3. Add the Angular version at `registry/angular/<name>.component.ts`.
-4. Add a preview to `components/site/demos.tsx` and a short example to `lib/usage.ts`.
-5. Run `npm run sync && npm run dev` and check both themes.
+4. Add `components/site/demos/<name>.tsx` (a default `Demo` and a named `Preview` for the
+   Studio) and a short example to `lib/usage.ts`.
+5. Run `npm run studio:controls`, then `npm run sync && npm run check && npm run dev`.
 
 See [`docs/ADDING-A-COMPONENT.md`](docs/ADDING-A-COMPONENT.md) for the conventions
 these files follow.
@@ -231,6 +262,10 @@ limitations.
 | `npm run sync` | Regenerate the JavaScript variants from the TypeScript source |
 | `npm run build` | `sync`, then a production build of the docs site |
 | `npm start` | Serve the production build |
+| `npm run registry` | Rebuild `lib/registry.ts` from `registry/components/*.json` |
+| `npm run studio:controls` | Rebuild the Studio's control schema from the props types |
+| `npm run check` | Contrast pairs, raw hex values, registry completeness |
+| `npm test` | Unit tests for the Studio codegen and preset codec |
 
 ---
 
@@ -251,7 +286,7 @@ limitations.
 | Page | What it is |
 | --- | --- |
 | `#/` | landing: live previews, the numbers, why copy-paste, a live gallery, how it works |
-| `#/components` | all 26 components, each card a live preview of the real component, with search and category filters |
+| `#/components` | all 63 components, each card a live preview of the real component, with search and category filters |
 | `#/component/<slug>` | live demo, the three code variants with copy buttons, props table, when-to-use, accessibility notes |
 | `#/docs/<slug>` | getting started, styling systems, design tokens (parsed from `globals.css`), EJS partials, and `THEMING.md` / `ARCHITECTURE.md` / `ADDING-A-COMPONENT.md` / `README.md` / `CHANGELOG.md` rendered as pages |
 

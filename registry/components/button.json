@@ -42,12 +42,31 @@
     {
       "name": "...props",
       "type": "ButtonHTMLAttributes",
-      "description": "Everything else goes to the underlying <button> — onClick, type, aria-*."
+      "description": "Everything else goes to the underlying <button> \u2014 onClick, type, aria-*."
     }
   ],
   "accessibility": [
     "Renders a real <button>, so Enter and Space work by default.",
     "focus-visible ring is 2px with an offset, visible on both themes.",
     "aria-busy is set while loading; the spinner is aria-hidden so it is not announced."
-  ]
+  ],
+  "childrenLabel": "Save changes",
+  "presets": {
+    "primary": {
+      "variant": "primary",
+      "size": "md",
+      "radius": "full"
+    },
+    "danger": {
+      "variant": "danger",
+      "size": "md",
+      "radius": "full",
+      "tone": "danger"
+    },
+    "ghost-sm": {
+      "variant": "ghost",
+      "size": "sm",
+      "radius": "md"
+    }
+  }
 }

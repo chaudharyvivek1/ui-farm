@@ -32,7 +32,21 @@
     }
   ],
   "accessibility": [
-    "Card is a plain div — keep the heading inside it a real heading (h2/h3) to preserve the outline.",
+    "Card is a plain div \u2014 keep the heading inside it a real heading (h2/h3) to preserve the outline.",
     "If the whole card is a link, wrap the title in the anchor rather than making the div clickable."
-  ]
+  ],
+  "presets": {
+    "featured": {
+      "radius": "lg",
+      "padding": "lg",
+      "elevation": "md",
+      "tone": "surface"
+    },
+    "compact": {
+      "radius": "md",
+      "padding": "sm",
+      "elevation": "none",
+      "tone": "surface-muted"
+    }
+  }
 }

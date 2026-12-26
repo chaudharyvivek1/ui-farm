@@ -4,10 +4,10 @@
   "category": "Forms",
   "status": "existing",
   "summary": "Text field with focus ring, error state and optional inline icons.",
-  "overview": "A styled native input — no wrapper state, no custom keyboard handling. Pair it with Label and a helper line, and use `invalid` to paint the error state and set aria-invalid together.",
+  "overview": "A styled native input \u2014 no wrapper state, no custom keyboard handling. Pair it with Label and a helper line, and use `invalid` to paint the error state and set aria-invalid together.",
   "whenToUse": [
     "Single-line text, email, password, search and tel fields.",
-    "Anywhere a native input is enough — which is most of the time."
+    "Anywhere a native input is enough \u2014 which is most of the time."
   ],
   "angularFile": "input.component.ts",
   "exports": [
@@ -40,5 +40,20 @@
     "Always connect a <Label htmlFor> and, for errors, a line with aria-describedby.",
     "aria-invalid is set automatically when `invalid` is true.",
     "The focus ring is 2px and never removed."
-  ]
+  ],
+  "presets": {
+    "default": {
+      "size": "md",
+      "radius": "md"
+    },
+    "compact": {
+      "size": "sm",
+      "radius": "sm"
+    },
+    "invalid": {
+      "size": "md",
+      "radius": "md",
+      "invalid": true
+    }
+  }
 }
