@@ -91,7 +91,7 @@ Create `registry/angular/<name>.component.ts`:
   ```
 
 - `lib/usage.ts` — a short, realistic example (10–15 lines) shown under **Usage**.
-- `lib/studio/samples.ts` — starting data for any `json` control the component has.
+- `lib/studio/samples.json` — starting data for any `json` control the component has.
 
 ## 5. Regenerate and check
 

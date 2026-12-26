@@ -2,16 +2,17 @@
   "name": "ui-farm",
   "version": "0.3.0",
   "private": true,
-  "description": "Copy-paste UI components for UI Farm products - React, Next.js and Angular.",
+  "description": "Copy-paste UI components for React, Next.js and Angular: 63 single-file components, design tokens and a Studio that configures every prop.",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run sync && next build",
+    "build": "npm run registry && npm run studio:controls && npm run sync && next build",
     "start": "next start",
     "sync": "node scripts/build-snippets.mjs",
     "studio:controls": "node scripts/gen-controls.mjs",
     "check": "node scripts/check.mjs",
     "test": "node --test tests/",
-    "registry": "node scripts/build-registry.mjs"
+    "registry": "node scripts/build-registry.mjs",
+    "verify": "npm run check && npm test"
   },
   "dependencies": {
     "next": "16.4.5",

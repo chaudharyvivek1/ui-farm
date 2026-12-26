@@ -45,7 +45,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-lg bg-[var(--primary)] text-[13px] font-bold text-white shadow-md shadow-[var(--primary)]/30">
+          <span className="grid size-8 place-items-center rounded-lg bg-[var(--primary)] text-[13px] font-bold text-[var(--primary-foreground)] shadow-md shadow-[var(--primary)]/30">
             V
           </span>
           <span className="text-base font-bold tracking-tight">UI Farm</span>

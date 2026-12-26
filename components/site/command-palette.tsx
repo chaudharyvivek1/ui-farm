@@ -7,6 +7,14 @@ import { components } from '@/lib/registry';
 
 const EVENT = 'ui-farm:search';
 
+type PaletteItem = { key: string; name: string; summary: string; tag: string; href: string };
+
+const PAGES: PaletteItem[] = [
+  { key: 'page-studio', name: 'Studio', summary: 'Configure any component from its props and copy the code', tag: 'Page', href: '/studio' },
+  { key: 'page-docs', name: 'Documentation', summary: 'Introduction, installation and guides', tag: 'Page', href: '/docs' },
+  { key: 'page-theming', name: 'Theming', summary: 'Every token, and how dark mode is wired', tag: 'Page', href: '/docs/theming' },
+];
+
 /** Opens the palette from anywhere — header, hero, or your own button. */
 export function openSearch() {
   window.dispatchEvent(new Event(EVENT));
@@ -44,16 +52,18 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
-  const results = useMemo(() => {
+  const results = useMemo<PaletteItem[]>(() => {
     const term = query.trim().toLowerCase();
-    if (!term) return components.slice(0, 8);
-    return components
-      .filter((component) =>
-        [component.name, component.category, component.summary, ...component.exports]
-          .join(' ')
-          .toLowerCase()
-          .includes(term),
-      )
+    const items: PaletteItem[] = components.map((component) => ({
+      key: component.slug,
+      name: component.name,
+      summary: component.summary,
+      tag: component.category,
+      href: `/docs/components/${component.slug}`,
+    }));
+    if (!term) return items.slice(0, 8);
+    return [...items, ...PAGES]
+      .filter((item) => [item.name, item.tag, item.summary].join(' ').toLowerCase().includes(term))
       .slice(0, 8);
   }, [query]);
 
@@ -89,7 +99,7 @@ export function CommandPalette() {
       if (event.key === 'Enter' && results[active]) {
         event.preventDefault();
         setOpen(false);
-        router.push(`/docs/components/${results[active].slug}`);
+        router.push(results[active].href);
       }
     }
 
@@ -120,7 +130,7 @@ export function CommandPalette() {
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center p-4 pt-[12vh]">
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-[var(--overlay)] backdrop-blur-sm"
         aria-hidden="true"
         onClick={() => setOpen(false)}
       />
@@ -156,8 +166,8 @@ export function CommandPalette() {
             </li>
           ) : null}
 
-          {results.map((component, index) => (
-            <li key={component.slug}>
+          {results.map((item, index) => (
+            <li key={item.key}>
               <button
                 type="button"
                 role="option"
@@ -165,7 +175,7 @@ export function CommandPalette() {
                 onMouseEnter={() => setActive(index)}
                 onClick={() => {
                   setOpen(false);
-                  router.push(`/docs/components/${component.slug}`);
+                  router.push(item.href);
                 }}
                 className={[
                   'flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors',
@@ -174,12 +184,12 @@ export function CommandPalette() {
               >
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-medium text-[var(--foreground)]">
-                    {component.name}
+                    {item.name}
                   </span>
-                  <span className="block truncate text-xs text-[var(--muted)]">{component.summary}</span>
+                  <span className="block truncate text-xs text-[var(--muted)]">{item.summary}</span>
                 </span>
                 <span className="shrink-0 rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--muted)]">
-                  {component.category}
+                  {item.tag}
                 </span>
               </button>
             </li>

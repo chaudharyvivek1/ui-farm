@@ -57,7 +57,7 @@ function SiteHeader({ route }: { route: Route }) {
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/85 backdrop-blur-lg">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6">
         <a href="#/" className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-lg bg-[var(--primary)] text-[13px] font-bold text-white shadow-md shadow-[var(--primary)]/30">
+          <span className="grid size-8 place-items-center rounded-lg bg-[var(--primary)] text-[13px] font-bold text-[var(--primary-foreground)] shadow-md shadow-[var(--primary)]/30">
             V
           </span>
           <span className="text-base font-bold tracking-tight">UI Farm</span>
@@ -139,7 +139,7 @@ function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="grid size-7 place-items-center rounded-lg bg-[var(--primary)] text-[12px] font-bold text-white">V</span>
+            <span className="grid size-7 place-items-center rounded-lg bg-[var(--primary)] text-[12px] font-bold text-[var(--primary-foreground)]">V</span>
             <span className="font-bold tracking-tight">UI Farm</span>
           </div>
           <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-[var(--muted)]">

@@ -159,7 +159,7 @@ lib/
     overrides.ts                 corrections to the generated controls, keyed slug.prop
     codegen.ts                   serializeProps, buildUsage, bakeDefaults
     presets.ts                   URL hash codec + localStorage presets
-    samples.ts                   starting data for every json control
+    samples.json                 starting data for every json control (samples.ts types it)
 components/
   studio/                        the Studio shell: panel, canvas, code output, previews
 registry/

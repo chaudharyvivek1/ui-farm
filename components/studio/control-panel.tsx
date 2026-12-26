@@ -110,7 +110,7 @@ function ControlRow({
             <span
               aria-hidden="true"
               className={[
-                'absolute top-0.5 size-4 rounded-full bg-white shadow transition-transform',
+                'absolute top-0.5 size-4 rounded-full bg-[var(--primary-foreground)] shadow transition-transform',
                 value ? 'translate-x-4' : 'translate-x-0.5',
               ].join(' ')}
             />

@@ -32,7 +32,7 @@ Open `/studio` for the index (every component, grouped by category, with a searc
 | `lib/studio/overrides.ts` | Corrections to the generated controls, keyed `slug.prop`. |
 | `lib/studio/codegen.ts` | `serializeProps`, `buildUsage`, `bakeDefaults` — pure functions, unit tested. |
 | `lib/studio/presets.ts` | URL-hash encode/decode and the localStorage preset list. |
-| `lib/studio/samples.ts` | Starting data for every `json` control. |
+| `lib/studio/samples.json` | Starting data for every `json` control (`samples.ts` types it). |
 
 ## The control schema
 
@@ -86,5 +86,5 @@ Three outputs, one source of truth — all pure functions of the effective props
 1. Write the component with a typed props type (`<Pascal>Props`).
 2. Add `registry/components/<slug>.json` (the registry entry).
 3. Add the demo file `components/site/demos/<slug>.tsx` with a named `Preview` export.
-4. Add sample data to `lib/studio/samples.ts` if the component has collection props.
+4. Add sample data to `lib/studio/samples.json` if the component has collection props.
 5. Run `npm run studio:controls`, then `npm run check`.
