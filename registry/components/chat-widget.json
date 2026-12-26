@@ -1,0 +1,133 @@
+{
+  "slug": "chat-widget",
+  "name": "Chat Widget",
+  "category": "Chat",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Floating launcher bubble that opens a chat panel in the corner of the page.",
+  "overview": "The support bubble in the corner: a button that opens a panel containing a Chat Box, with an unread count, a teaser message, a position prop and a bubble or pill launcher. It owns placement and open state; the conversation is whatever you pass as children. Focus moves into the panel on open and back to the launcher on close, and below 640 px the panel goes full screen.",
+  "whenToUse": [
+    "Support or sales chat on a marketing site.",
+    "An AI assistant available on every page.",
+    "Not inside an app that already has a chat panel.",
+    "Not two widgets on one page."
+  ],
+  "client": true,
+  "angularFile": "chat-widget.component.ts",
+  "exports": [
+    "ChatWidget"
+  ],
+  "childrenLabel": "Chat Box",
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "description": "Panel content, usually a Chat Box."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "'Chat with us'",
+      "description": "Panel header, also the dialog's aria-label."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "description": "Header second line."
+    },
+    {
+      "name": "position",
+      "type": "'bottom-right' | 'bottom-left'",
+      "defaultValue": "'bottom-right'",
+      "description": "Which corner the launcher and panel sit in."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled open state. Leave undefined to let the component hold it."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Open on first render."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called on toggle."
+    },
+    {
+      "name": "unread",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Badge count on the launcher; caps at '9+'."
+    },
+    {
+      "name": "teaser",
+      "type": "string",
+      "description": "Message card text, shown after a delay while the panel is closed."
+    },
+    {
+      "name": "teaserDelay",
+      "type": "number",
+      "defaultValue": "4000",
+      "description": "Milliseconds before the teaser shows."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Panel width: 340, 380 or 420 px."
+    },
+    {
+      "name": "variant",
+      "type": "'bubble' | 'pill'",
+      "defaultValue": "'bubble'",
+      "description": "Round launcher, or a wide launcher with a 'Chat with us' label."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    }
+  ],
+  "accessibility": [
+    "The launcher is a button with aria-expanded and aria-controls pointing at the panel, and its label states the unread count ('Open chat, 3 unread messages').",
+    "The panel is role='dialog' labelled by the title and receives focus on open; closing returns focus to the launcher.",
+    "Escape closes the panel.",
+    "The teaser card offers explicit 'Open chat' and 'Dismiss' buttons rather than a timed-only prompt.",
+    "The unread badge is aria-hidden, because the launcher's label already carries the count."
+  ],
+  "notes": [
+    "The root is position: fixed at bottom-4 with z-50, so render it once at the layout level, not per page section.",
+    "It has no ...props spread: the component owns the fixed positioning and only takes the props above.",
+    "The panel is 520 px tall and capped at 100dvh minus 2rem; below the sm breakpoint it becomes fixed full screen.",
+    "The teaser appears once after teaserDelay and is dismissed as soon as the panel is opened.",
+    "variant='pill' adds the 'Chat with us' label beside the icon."
+  ],
+  "presets": {
+    "bubble": {
+      "position": "bottom-right",
+      "size": "md",
+      "variant": "bubble",
+      "unread": 0,
+      "teaserDelay": 4000
+    },
+    "pill": {
+      "position": "bottom-right",
+      "size": "md",
+      "variant": "pill",
+      "unread": 0,
+      "teaserDelay": 4000
+    },
+    "teaser": {
+      "position": "bottom-right",
+      "size": "md",
+      "variant": "bubble",
+      "unread": 3,
+      "teaserDelay": 4000
+    }
+  }
+}

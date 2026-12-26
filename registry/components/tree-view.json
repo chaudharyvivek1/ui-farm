@@ -1,0 +1,113 @@
+{
+  "slug": "tree-view",
+  "name": "Tree View",
+  "category": "Data",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Hierarchical tree with roving tabindex, arrow-key navigation, type-ahead and indentation guides.",
+  "overview": "File trees, category trees and org charts. The ARIA tree pattern is fussy — one tab stop, arrows to move, Right to open, Left to close, type-ahead to jump — so this component implements the pattern once, and every tree in the product behaves the same. Expansion is controlled through `expandedIds` or left to the component through `defaultExpandedIds`; rows carry aria-level, aria-expanded and aria-selected.",
+  "whenToUse": [
+    "Hierarchies the user navigates, such as folders or categories.",
+    "When several branches must be open at once.",
+    "Not for two levels — use an Accordion.",
+    "Not for choosing one item from a flat list — use a List or Select."
+  ],
+  "client": true,
+  "angularFile": "tree-view.component.ts",
+  "exports": [
+    "TreeView",
+    "TreeNode"
+  ],
+  "props": [
+    {
+      "name": "nodes",
+      "type": "TreeNode[]",
+      "defaultValue": "[]",
+      "description": "The hierarchy. Shape below."
+    },
+    {
+      "name": "selectedId",
+      "type": "string",
+      "description": "Selected node; it gets a primary tint and aria-selected."
+    },
+    {
+      "name": "onSelect",
+      "type": "(node: TreeNode) => void",
+      "description": "Called on selection, from a click, Enter or Space."
+    },
+    {
+      "name": "expandedIds",
+      "type": "string[]",
+      "description": "Controlled expanded set. Leave undefined to let the component hold it."
+    },
+    {
+      "name": "defaultExpandedIds",
+      "type": "string[]",
+      "defaultValue": "[]",
+      "description": "Expanded on first render."
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(ids: string[]) => void",
+      "description": "Called when a branch opens or closes."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "defaultValue": "'md'",
+      "description": "Row height: 1.75rem or 2.25rem."
+    },
+    {
+      "name": "guides",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Indentation guide lines for each ancestor level."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Tree'",
+      "description": "Accessible name of the tree."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<HTMLAttributes<HTMLUListElement>, 'onSelect'>",
+      "description": "Everything else goes to the root <ul role=\"tree\"> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "role='tree' with an aria-label; every row is a role='treeitem' carrying aria-level, aria-expanded (parents only), aria-selected and aria-disabled.",
+    "One tab stop for the whole tree (roving tabindex): the focused row, or the first row.",
+    "ArrowDown/ArrowUp/Home/End move between visible rows, ArrowRight opens a branch or steps into it, ArrowLeft closes it or goes to the parent, Enter or Space selects and toggles.",
+    "Type-ahead: typing a letter within 700 ms of the last key jumps to the next label that starts with it; disabled rows are skipped.",
+    "The chevron is decorative; the expanded state is carried by aria-expanded, not by rotation alone."
+  ],
+  "notes": [
+    "Children of an open branch live in a role='group' <ul> inside their parent item.",
+    "Indentation is 16 px per level with a padding-inline-start, so it works in RTL.",
+    "An empty nodes array renders one muted row reading 'Nothing to show'.",
+    "Clicking a parent both selects it and toggles the branch; a disabled node ignores both.",
+    "Cap visible nesting at about four levels on mobile, or labels run out of room."
+  ],
+  "dataShape": "export type TreeNode = {\n  id: string;\n  label: string;\n  icon?: React.ReactNode;\n  children?: TreeNode[];\n  disabled?: boolean;\n};",
+  "presets": {
+    "default": {
+      "size": "md",
+      "guides": true
+    },
+    "compact": {
+      "size": "sm",
+      "guides": true
+    },
+    "no-guides": {
+      "size": "md",
+      "guides": false
+    }
+  }
+}

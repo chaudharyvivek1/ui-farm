@@ -275,5 +275,230 @@
         ]
       }
     ]
+  },
+  "carousel": {
+    "slides": [
+      {
+        "id": "store-1",
+        "label": "Meridian Retail flagship, Indiranagar",
+        "content": "Meridian Retail \u2014 flagship store, Indiranagar, Bengaluru"
+      },
+      {
+        "id": "store-2",
+        "label": "Sharma Supermart, Baner",
+        "content": "Sharma Supermart \u2014 Baner, Pune (\u20b92.8L this month)"
+      },
+      {
+        "id": "store-3",
+        "label": "Iyer Textiles, T. Nagar",
+        "content": "Iyer Textiles \u2014 T. Nagar, Chennai (\u20b91.9L this month)"
+      },
+      {
+        "id": "store-4",
+        "label": "Kohli Electronics, Karol Bagh",
+        "content": "Kohli Electronics \u2014 Karol Bagh, Delhi (\u20b93.4L this month)"
+      }
+    ]
+  },
+  "chat-box": {
+    "messages": [
+      {
+        "id": "m-1",
+        "authorId": "priya",
+        "authorName": "Priya Nair",
+        "content": "Rohit, the Meridian Retail invoice INV-2041 is ready for review \u2014 \u20b91,24,500 with GST.",
+        "time": "10:42"
+      },
+      {
+        "id": "m-2",
+        "authorId": "me",
+        "content": "Perfect. Send it across and I will clear it before the 18th.",
+        "time": "10:43",
+        "status": "sent"
+      },
+      {
+        "id": "m-3",
+        "authorId": "priya",
+        "authorName": "Priya Nair",
+        "content": "Sent, with the signed PO attached.",
+        "time": "10:44",
+        "status": "sent",
+        "attachments": [
+          {
+            "name": "PO-2041-meridian.pdf",
+            "url": "/files/po-2041-meridian.pdf",
+            "size": 248320
+          }
+        ]
+      },
+      {
+        "id": "m-4",
+        "authorId": "me",
+        "content": "Received. I will confirm before 25/12/2026.",
+        "time": "10:46",
+        "status": "sending"
+      }
+    ]
+  },
+  "description-list": {
+    "items": [
+      {
+        "term": "Invoice number",
+        "value": "INV-2041",
+        "copyValue": "INV-2041"
+      },
+      {
+        "term": "Client",
+        "value": "Meridian Retail"
+      },
+      {
+        "term": "GSTIN",
+        "value": "29ABCDE1234F1Z5",
+        "copyValue": "29ABCDE1234F1Z5"
+      },
+      {
+        "term": "Issued",
+        "value": "18/11/2026"
+      },
+      {
+        "term": "Amount",
+        "value": "\u20b91,24,500.00"
+      }
+    ]
+  },
+  "lightbox": {
+    "images": [
+      {
+        "id": "store-1",
+        "src": "/stores/meridian-indiranagar.jpg",
+        "alt": "Meridian Retail flagship store front, Indiranagar",
+        "caption": "Meridian Retail \u2014 flagship store, Indiranagar, Bengaluru",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "id": "store-2",
+        "src": "/stores/sharma-baner.jpg",
+        "alt": "Sharma Supermart aisle end cap, Baner",
+        "caption": "Sharma Supermart \u2014 Baner, Pune (\u20b92.8L this month)",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "id": "store-3",
+        "src": "/stores/iyer-t-nagar.jpg",
+        "alt": "Iyer Textiles saree display, T. Nagar",
+        "caption": "Iyer Textiles \u2014 T. Nagar, Chennai (\u20b91.9L this month)",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "id": "store-4",
+        "src": "/stores/kohli-karol-bagh.jpg",
+        "alt": "Kohli Electronics counter, Karol Bagh",
+        "caption": "Kohli Electronics \u2014 Karol Bagh, Delhi (\u20b93.4L this month)",
+        "width": 1200,
+        "height": 800
+      }
+    ]
+  },
+  "list": {
+    "items": [
+      {
+        "id": "c-2041",
+        "title": "Priya Nair",
+        "subtitle": "Invoice INV-2041 is ready for review",
+        "trailing": "10:42"
+      },
+      {
+        "id": "c-2040",
+        "title": "Rohit Sharma",
+        "subtitle": "Meridian Retail \u2014 14 stores pending dispatch",
+        "trailing": "09:15"
+      },
+      {
+        "id": "c-2039",
+        "title": "Ananya Iyer",
+        "subtitle": "GST filing for November is done",
+        "trailing": "25/12/2026"
+      },
+      {
+        "id": "c-2038",
+        "title": "Kabir Malhotra",
+        "subtitle": "Archived thread",
+        "trailing": "24/11/2026",
+        "disabled": true
+      }
+    ]
+  },
+  "message-bubble": {
+    "attachments": [
+      {
+        "name": "PO-2041-meridian.pdf",
+        "url": "/files/po-2041-meridian.pdf",
+        "size": 248320
+      },
+      {
+        "name": "GST-return-nov-2026.pdf",
+        "url": "/files/gst-return-nov-2026.pdf",
+        "size": 91136
+      },
+      {
+        "name": "Invoice-INV-2041.pdf",
+        "url": "/files/invoice-inv-2041.pdf",
+        "size": 1248000
+      }
+    ]
+  },
+  "tree-view": {
+    "nodes": [
+      {
+        "id": "apparel",
+        "label": "Apparel",
+        "children": [
+          {
+            "id": "apparel-women",
+            "label": "Women",
+            "children": [
+              {
+                "id": "apparel-women-saree",
+                "label": "Sarees"
+              },
+              {
+                "id": "apparel-women-kurti",
+                "label": "Kurtis"
+              }
+            ]
+          },
+          {
+            "id": "apparel-men",
+            "label": "Men"
+          }
+        ]
+      },
+      {
+        "id": "home-kitchen",
+        "label": "Home and kitchen",
+        "children": [
+          {
+            "id": "home-cookware",
+            "label": "Cookware"
+          },
+          {
+            "id": "home-storage",
+            "label": "Storage"
+          }
+        ]
+      },
+      {
+        "id": "electronics",
+        "label": "Electronics"
+      },
+      {
+        "id": "archive",
+        "label": "Archive (read only)",
+        "disabled": true
+      }
+    ]
   }
 }

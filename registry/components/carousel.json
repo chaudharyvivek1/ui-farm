@@ -1,0 +1,155 @@
+{
+  "slug": "carousel",
+  "name": "Carousel",
+  "category": "Media",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Slide viewer on CSS scroll-snap, with arrows, dots, autoplay, a counter and a peek at the next slide.",
+  "overview": "Built on CSS scroll-snap, not on a transform and a timer. The browser does the smooth scrolling, touch swiping and momentum for free; the component only adds arrows, dots, autoplay, a fraction counter and the slide sizing. `slidesPerView` is written to a CSS variable, so a fraction such as 1.5 lets the next slide peek in. Autoplay stops on hover, on focus and when the operating system asks for reduced motion.",
+  "whenToUse": [
+    "Image galleries and product shots.",
+    "Testimonials and logo strips on a marketing page.",
+    "A few cards that must stay one row on mobile.",
+    "Not for critical content users must see — carousels get skipped.",
+    "Not for more than about ten slides without a way to jump."
+  ],
+  "client": true,
+  "angularFile": "carousel.component.ts",
+  "exports": [
+    "Carousel",
+    "Slide",
+    "CarouselAspect"
+  ],
+  "props": [
+    {
+      "name": "slides",
+      "type": "Slide[]",
+      "defaultValue": "[]",
+      "description": "Slides: id, content, label. Shape below."
+    },
+    {
+      "name": "slidesPerView",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Slides visible at once. A fraction gives a peek at the next one."
+    },
+    {
+      "name": "gap",
+      "type": "Gap",
+      "defaultValue": "'md'",
+      "description": "Space between slides: 'none' | 'xs' | 'sm' | 'md' | 'lg'."
+    },
+    {
+      "name": "arrows",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Prev and next buttons; hidden when there is nothing to scroll."
+    },
+    {
+      "name": "dots",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Dot navigation under the track."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Advance on a timer, paused on hover, focus and reduced motion."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "defaultValue": "5000",
+      "description": "Autoplay interval in milliseconds."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Wrap from the last slide to the first."
+    },
+    {
+      "name": "radius",
+      "type": "Radius",
+      "defaultValue": "'lg'",
+      "description": "Slide corner rounding: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'."
+    },
+    {
+      "name": "aspect",
+      "type": "CarouselAspect",
+      "defaultValue": "'auto'",
+      "description": "Slide aspect ratio: 'auto' | 'square' | 'video' | 'wide'."
+    },
+    {
+      "name": "showCounter",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Prints '2 / 6' in a polite live region."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "'Carousel'",
+      "description": "Accessible name of the region."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLElement>",
+      "description": "Everything else goes to the root <section> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "aria-roledescription='carousel' on the region and 'slide' on each slide, each slide labelled by its own label or 'n of m'.",
+    "The arrows are buttons with names ('Previous slide', 'Next slide') and are disabled at the ends unless loop is on.",
+    "Autoplay pauses on hover, on focus and under prefers-reduced-motion, and never advances a single-slide carousel.",
+    "The track is a focusable native scroll container, so it is keyboard-scrollable without pointer maths.",
+    "The counter is aria-live='polite' and the dots carry aria-current."
+  ],
+  "notes": [
+    "An empty slides array renders a dashed placeholder reading 'No slides yet.'",
+    "Arrows and dots only render when there is more than one slide.",
+    "slidesPerView and gap are CSS variables (--cr-per, --cr-gap), so fractional peek layouts work without a hard-coded gap.",
+    "Dots are hidden while the track is being dragged by the browser's own scrolling; index follows the nearest slide on scroll.",
+    "The scrollbar is hidden with [scrollbar-width:none]."
+  ],
+  "dataShape": "export type Slide = {\n  id: string;\n  content: React.ReactNode;\n  /** Alt text or a caption for the slide. */\n  label?: string;\n};",
+  "presets": {
+    "default": {
+      "slidesPerView": 1,
+      "gap": "md",
+      "arrows": true,
+      "dots": true,
+      "autoplay": false,
+      "loop": false,
+      "aspect": "auto",
+      "showCounter": false
+    },
+    "multi": {
+      "slidesPerView": 2,
+      "gap": "md",
+      "arrows": true,
+      "dots": true,
+      "autoplay": false,
+      "loop": false,
+      "aspect": "video",
+      "showCounter": false
+    },
+    "peek": {
+      "slidesPerView": 1.5,
+      "gap": "sm",
+      "arrows": false,
+      "dots": true,
+      "autoplay": false,
+      "loop": false,
+      "aspect": "video",
+      "showCounter": true
+    }
+  }
+}

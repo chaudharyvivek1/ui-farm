@@ -1,0 +1,111 @@
+{
+  "slug": "message-bubble",
+  "name": "Message Bubble",
+  "category": "Chat",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "A single chat message with author, avatar, tail, timestamp and delivery status.",
+  "overview": "The atom inside Chat Box and Chat Widget, exported separately because comment threads, activity notes and AI answers all need the same bubble. It is a pure function of its props, so it renders on the server. `side` decides alignment and colour, `status` prints a word rather than a tick, and a `system` side renders a centred pill with no bubble at all.",
+  "whenToUse": [
+    "Anywhere a single message is rendered outside a full chat surface.",
+    "Comment threads and review notes.",
+    "Not for whole conversations — use Chat Box, which owns the list, scroll and composer."
+  ],
+  "client": false,
+  "angularFile": "message-bubble.component.ts",
+  "exports": [
+    "MessageBubble",
+    "Attachment",
+    "MessageBubbleSide",
+    "MessageBubbleStatus"
+  ],
+  "props": [
+    {
+      "name": "content",
+      "type": "string",
+      "description": "Message text. Rendered as text, never as HTML. Required."
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "description": "Sender name, shown in group threads when showAuthor is on."
+    },
+    {
+      "name": "avatar",
+      "type": "string",
+      "description": "Avatar image URL; drawn only on incoming bubbles and marked decorative."
+    },
+    {
+      "name": "side",
+      "type": "'incoming' | 'outgoing' | 'system'",
+      "defaultValue": "'incoming'",
+      "description": "Which side and colour; 'system' renders a centred pill instead of a bubble."
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "description": "Pre-formatted timestamp, e.g. '10:42'."
+    },
+    {
+      "name": "status",
+      "type": "'sending' | 'sent' | 'failed'",
+      "description": "Delivery state, printed as a word under the bubble."
+    },
+    {
+      "name": "attachments",
+      "type": "Attachment[]",
+      "description": "Files sent with the message, as links with their size. Shape below."
+    },
+    {
+      "name": "showAuthor",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Prints the author name above the bubble."
+    },
+    {
+      "name": "tail",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Rounded corner on the sender's side."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "Side is visual; the meaning comes from the author name and the log's live region, not from colour.",
+    "The bubble is text, so a screen reader reads it in order — do not split a sentence across bubbles.",
+    "Status is a word ('sending', 'sent', 'failed, retry'), not a coloured tick alone.",
+    "Avatar images have empty alt and aria-hidden, because the author name is already in the text."
+  ],
+  "notes": [
+    "Attachment sizes are humanised to B, KB or MB.",
+    "A system message ignores side styling, time and status and renders a centred pill.",
+    "Long unbroken strings wrap because the bubble uses break-words; the bubble is capped at 78% of its container.",
+    "Do not render HTML from the content; sanitise at the call site if markdown is needed."
+  ],
+  "dataShape": "export type Attachment = {\n  name: string;\n  url: string;\n  size?: number;\n};",
+  "presets": {
+    "incoming": {
+      "side": "incoming",
+      "tail": true,
+      "showAuthor": true
+    },
+    "outgoing": {
+      "side": "outgoing",
+      "tail": true,
+      "status": "sent"
+    },
+    "system": {
+      "side": "system"
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "chat-box",
+  "name": "Chat Box",
+  "category": "Chat",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Full conversation surface: message list, composer, typing indicator and scroll rules.",
+  "overview": "The chat surface: a scrollable message list, a composer that grows with the text, a typing row and the scroll rules that make chat feel right — pinned to the bottom when the user is at the bottom, a jump-to-latest button when they are not. Messages are data; the component renders sides, statuses and attachments through MessageBubble, and groups consecutive messages from the same author.",
+  "whenToUse": [
+    "Support chat, an AI assistant panel or a team thread.",
+    "Any two-party conversation inside a product.",
+    "Not for a comment thread on a document — use a List of Message Bubbles.",
+    "Not for full messaging with read receipts across many people; that needs its own data layer."
+  ],
+  "client": true,
+  "angularFile": "chat-box.component.ts",
+  "exports": [
+    "ChatBox",
+    "ChatMessage"
+  ],
+  "props": [
+    {
+      "name": "messages",
+      "type": "ChatMessage[]",
+      "defaultValue": "[]",
+      "description": "The conversation. Shape below."
+    },
+    {
+      "name": "onSend",
+      "type": "(text: string) => void",
+      "description": "Called with the trimmed composer text; the draft is cleared afterwards."
+    },
+    {
+      "name": "onAttach",
+      "type": "(files: File[]) => void",
+      "description": "Called with the chosen files; the attach button renders only when this is passed."
+    },
+    {
+      "name": "me",
+      "type": "string",
+      "defaultValue": "'me'",
+      "description": "Author id treated as the current user; those messages go out on the right."
+    },
+    {
+      "name": "typing",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the typing indicator."
+    },
+    {
+      "name": "typingLabel",
+      "type": "string",
+      "defaultValue": "'Typing...'",
+      "description": "Indicator text."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "'Write a message...'",
+      "description": "Composer placeholder, also used as the textarea's aria-label."
+    },
+    {
+      "name": "header",
+      "type": "React.ReactNode",
+      "description": "Slot above the list: avatar, name, status."
+    },
+    {
+      "name": "height",
+      "type": "number | string",
+      "defaultValue": "480",
+      "description": "Panel height. A number is pixels."
+    },
+    {
+      "name": "radius",
+      "type": "Radius",
+      "defaultValue": "'lg'",
+      "description": "Panel corner rounding."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "defaultValue": "2000",
+      "description": "Composer character cap, with a counter past 80% of the cap."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Read-only view of the thread: the composer is replaced by a line saying so."
+    },
+    {
+      "name": "emptyState",
+      "type": "React.ReactNode",
+      "description": "Shown when there are no messages; defaults to 'No messages yet. Say hello.'"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>",
+      "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "The message list is role='log' with aria-live='polite' and aria-label='Conversation', so new messages are announced and old ones are not re-read.",
+    "Enter sends and Shift+Enter adds a line; the send button is a named button that is disabled while the draft is empty.",
+    "The typing indicator is a polite live region and stops when the other side stops typing.",
+    "The attach control is a labelled file input with an sr-only 'Attach files'; attachments are links with names, not icon-only buttons."
+  ],
+  "notes": [
+    "Auto-scroll only while the user is pinned to the bottom (within 48 px); scrolling up reveals the jump-to-latest button instead of yanking them down.",
+    "Consecutive messages from the same author are grouped: the author name shows on the first, the avatar on the last, and only the last bubble gets a tail.",
+    "The composer grows to 128 px and then scrolls; the counter appears once the draft passes 80% of maxLength.",
+    "The component renders message text only — sanitise at the call site if markdown is needed.",
+    "height and radius go through the --cb-* CSS variables."
+  ],
+  "dataShape": "export type ChatMessage = {\n  id: string;\n  authorId: string;\n  authorName?: string;\n  avatar?: string;\n  content: string;\n  /** Already formatted, e.g. '10:42'. */\n  time?: string;\n  status?: 'sending' | 'sent' | 'failed';\n  attachments?: { name: string; url: string; size?: number }[];\n};",
+  "presets": {
+    "default": {
+      "height": 480,
+      "radius": "lg",
+      "maxLength": 2000,
+      "typing": false,
+      "disabled": false
+    },
+    "compact": {
+      "height": 360,
+      "radius": "md",
+      "maxLength": 500,
+      "typing": false,
+      "disabled": false
+    },
+    "panel": {
+      "height": 600,
+      "radius": "lg",
+      "maxLength": 2000,
+      "typing": true,
+      "disabled": false
+    }
+  }
+}

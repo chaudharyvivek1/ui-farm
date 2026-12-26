@@ -1,0 +1,143 @@
+{
+  "slug": "stat-card",
+  "name": "Stat Card",
+  "category": "Data",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "A single metric with a label, delta, trend sparkline slot and a comparison line.",
+  "overview": "The dashboard unit: one number, what it means, whether it is up or down, and against what. Deltas are coloured by direction and by whether up is good, which is a prop — a fall in churn is good news, and a flat delta gets the neutral chip. The sparkline and icon are slots, so the component carries no chart library. Radius, elevation and tone go through the `--sc-*` CSS variable bridge.",
+  "whenToUse": [
+    "Dashboards and overview pages.",
+    "Anywhere a number needs a trend next to it.",
+    "Not more than six on one screen — the eye stops reading.",
+    "Not for numbers that need no comparison; a plain figure is enough."
+  ],
+  "client": false,
+  "angularFile": "stat-card.component.ts",
+  "exports": [
+    "StatCard",
+    "StatCardSize"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "What the number is. Required."
+    },
+    {
+      "name": "value",
+      "type": "string | number",
+      "description": "The metric. Strings allow '12.4k' and '₹18.4L'. Required."
+    },
+    {
+      "name": "delta",
+      "type": "number",
+      "description": "Percentage change, positive or negative. A flat 0 renders the neutral 'no change' chip."
+    },
+    {
+      "name": "deltaLabel",
+      "type": "string",
+      "description": "Comparison text, e.g. 'vs last month'."
+    },
+    {
+      "name": "upIsGood",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Flips the colour rule for churn-style metrics: when false a fall is green and a rise is red."
+    },
+    {
+      "name": "icon",
+      "type": "React.ReactNode",
+      "description": "Icon tile in the top-right corner, decorative and hidden from the accessibility tree."
+    },
+    {
+      "name": "chart",
+      "type": "React.ReactNode",
+      "description": "Sparkline slot, rendered in a 40 px strip under the delta."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Tooltip text on the label, also exposed to screen readers as sr-only text."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Padding and value size: 1rem / text-xl, 1.25rem / text-2xl, 1.5rem / text-3xl."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Renders skeleton bars instead of the metric, with aria-busy and a 'Loading <label>' announcement."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding: a token name or a number of pixels."
+    },
+    {
+      "name": "elevation",
+      "type": "Elevation",
+      "defaultValue": "'sm'",
+      "description": "Shadow depth: 'none' | 'sm' | 'md' | 'lg' | 'glow'."
+    },
+    {
+      "name": "tone",
+      "type": "Tone",
+      "defaultValue": "'neutral'",
+      "description": "Background from the token set: 'neutral' | 'muted' | 'primary' | 'secondary' | 'accent' | 'danger' | 'success' | 'warning'."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "The delta is not colour-only: it carries an up/down/flat arrow and a signed word ('up 12.4%', 'no change').",
+    "Numbers use tabular-nums so a column of cards aligns.",
+    "The hint is exposed as text, not just a title attribute — a title is invisible to touch and keyboard users.",
+    "While loading the card sets aria-busy and renders 'Loading <label>' for screen readers; when the value updates live, wrap it in a polite live region at the dashboard level, not per card."
+  ],
+  "notes": [
+    "A delta with no comparison period is meaningless: always pass deltaLabel.",
+    "Down is not always bad — set upIsGood={false} for churn, bounce rate and cost per lead.",
+    "Long values truncate and carry a title instead of wrapping, which would break the grid.",
+    "The loading state keeps the same shell, so a card does not jump when the data arrives."
+  ],
+  "presets": {
+    "default": {
+      "size": "md",
+      "radius": "lg",
+      "elevation": "sm",
+      "tone": "neutral",
+      "upIsGood": true,
+      "loading": false
+    },
+    "compact": {
+      "size": "sm",
+      "radius": "md",
+      "elevation": "none",
+      "tone": "neutral",
+      "upIsGood": true,
+      "loading": false
+    },
+    "churn": {
+      "size": "md",
+      "radius": "lg",
+      "elevation": "sm",
+      "tone": "neutral",
+      "upIsGood": false,
+      "loading": false
+    }
+  }
+}

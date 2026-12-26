@@ -1,0 +1,116 @@
+{
+  "slug": "lightbox",
+  "name": "Lightbox",
+  "category": "Media",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Full-screen image viewer with zoom, pan, arrows, captions and a thumbnail strip.",
+  "overview": "Click a thumbnail, get the image full screen. A native `<dialog>` supplies the top layer, the focus trap and Escape; the image is contained with a zoom transform, the wheel or the buttons zoom, pointer drag pans, and the arrows or the arrow keys move through the set. The component takes an array of images and an index and never owns the data — `open` is required and controlled.",
+  "whenToUse": [
+    "Galleries where detail matters: property photos, product shots and documents.",
+    "Any image grid where clicking should not navigate away.",
+    "Not for a single image — just link to it.",
+    "Not when images are decorative and small."
+  ],
+  "client": true,
+  "angularFile": "lightbox.component.ts",
+  "exports": [
+    "Lightbox",
+    "LightboxImage"
+  ],
+  "props": [
+    {
+      "name": "images",
+      "type": "LightboxImage[]",
+      "defaultValue": "[]",
+      "description": "The set. Shape below."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Current image, clamped to the set."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlled visibility. Required — the component opens and closes a native dialog."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "description": "Called on close: Escape, the close button, or a click on the backdrop."
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "description": "Called when the image changes, wrapping at the ends."
+    },
+    {
+      "name": "zoom",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enables zoom and pan: wheel, the + and − buttons, and the +, -, 0 keys."
+    },
+    {
+      "name": "maxZoom",
+      "type": "number",
+      "defaultValue": "4",
+      "description": "Upper zoom limit, in multiples of 100%."
+    },
+    {
+      "name": "thumbnails",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the thumbnail strip; only rendered when there is more than one image."
+    },
+    {
+      "name": "caption",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Shows the current image's caption when it has one."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    }
+  ],
+  "accessibility": [
+    "A native <dialog> opened with showModal(): it traps focus, sits in the top layer and closes on Escape (routed through onOpenChange).",
+    "The image has real alt text; the counter is a polite live region and the arrow keys change the image.",
+    "The zoom controls are named buttons with a readable percentage, and a zoomed image can be panned with the pointer.",
+    "The close button is the first focusable element, so Escape and Enter both get the user out; the backdrop is clickable too.",
+    "Thumbnails are labelled 'Show image 3' and the current one is marked with aria-current."
+  ],
+  "notes": [
+    "Returns null when there is no current image, so an empty images array renders nothing.",
+    "While open the component sets body overflow hidden and restores the previous value on close.",
+    "Wheel zoom is skipped below 768 px, where pinch zoom already exists.",
+    "Zoom resets to 100% and the pan offset resets whenever the image or the open state changes.",
+    "A failed image shows 'This image could not be loaded.' with the alt text instead of a broken frame; a spinner shows until load."
+  ],
+  "dataShape": "export type LightboxImage = {\n  id: string;\n  src: string;\n  alt: string;\n  caption?: string;\n  width?: number;\n  height?: number;\n};",
+  "presets": {
+    "default": {
+      "zoom": false,
+      "thumbnails": false,
+      "caption": true,
+      "index": 0
+    },
+    "thumbnails": {
+      "zoom": false,
+      "thumbnails": true,
+      "caption": true,
+      "index": 0
+    },
+    "zoom": {
+      "zoom": true,
+      "maxZoom": 4,
+      "thumbnails": false,
+      "caption": true,
+      "index": 0
+    }
+  }
+}

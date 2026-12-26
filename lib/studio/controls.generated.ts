@@ -432,6 +432,266 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
+  "carousel": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Slide corner rounding.",
+      "group": "Shape"
+    },
+    {
+      "prop": "gap",
+      "label": "Gap",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Space between slides.",
+      "group": "Layout"
+    },
+    {
+      "prop": "slides",
+      "label": "Slides",
+      "kind": "json",
+      "hint": "Slides: id, content, label.",
+      "group": "Content"
+    },
+    {
+      "prop": "slidesPerView",
+      "label": "Slides Per View",
+      "kind": "number",
+      "hint": "Slides visible at once. A fraction gives a peek at the next one.",
+      "group": "Content"
+    },
+    {
+      "prop": "arrows",
+      "label": "Arrows",
+      "kind": "switch",
+      "hint": "Prev and next buttons.",
+      "group": "Content"
+    },
+    {
+      "prop": "dots",
+      "label": "Dots",
+      "kind": "switch",
+      "hint": "Dot navigation.",
+      "group": "Content"
+    },
+    {
+      "prop": "autoplay",
+      "label": "Autoplay",
+      "kind": "switch",
+      "hint": "Advance on a timer, paused on hover, focus and reduced motion.",
+      "group": "Content"
+    },
+    {
+      "prop": "interval",
+      "label": "Interval",
+      "kind": "number",
+      "hint": "Autoplay interval in milliseconds.",
+      "group": "Content"
+    },
+    {
+      "prop": "loop",
+      "label": "Loop",
+      "kind": "switch",
+      "hint": "Wrap from the last slide to the first.",
+      "group": "Content"
+    },
+    {
+      "prop": "aspect",
+      "label": "Aspect",
+      "kind": "segmented",
+      "options": [
+        "auto",
+        "square",
+        "video",
+        "wide"
+      ],
+      "hint": "Slide aspect ratio.",
+      "group": "Content"
+    },
+    {
+      "prop": "showCounter",
+      "label": "Show Counter",
+      "kind": "switch",
+      "hint": "Prints '2 / 6'.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible name of the region.",
+      "group": "Content"
+    }
+  ],
+  "chat-box": [
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Panel corner rounding.",
+      "group": "Shape"
+    },
+    {
+      "prop": "messages",
+      "label": "Messages",
+      "kind": "json",
+      "hint": "The conversation.",
+      "group": "Content"
+    },
+    {
+      "prop": "me",
+      "label": "Me",
+      "kind": "text",
+      "hint": "Author id treated as the current user.",
+      "group": "Content"
+    },
+    {
+      "prop": "typing",
+      "label": "Typing",
+      "kind": "switch",
+      "hint": "Shows the typing indicator.",
+      "group": "Content"
+    },
+    {
+      "prop": "typingLabel",
+      "label": "Typing Label",
+      "kind": "text",
+      "hint": "Indicator text.",
+      "group": "Content"
+    },
+    {
+      "prop": "placeholder",
+      "label": "Placeholder",
+      "kind": "text",
+      "hint": "Composer placeholder.",
+      "group": "Content"
+    },
+    {
+      "prop": "maxLength",
+      "label": "Max Length",
+      "kind": "number",
+      "hint": "Composer character cap, with a counter.",
+      "group": "Content"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "hint": "Read-only view of the thread.",
+      "group": "State"
+    }
+  ],
+  "chat-widget": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "bubble",
+        "pill"
+      ],
+      "hint": "Round launcher, or a wide launcher with a label.",
+      "group": "Style"
+    },
+    {
+      "prop": "position",
+      "label": "Position",
+      "kind": "segmented",
+      "options": [
+        "bottom-right",
+        "bottom-left"
+      ],
+      "hint": "Which corner.",
+      "group": "Layout"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Panel size: 340, 380 or 420 px wide.",
+      "group": "Layout"
+    },
+    {
+      "prop": "title",
+      "label": "Title",
+      "kind": "text",
+      "hint": "Panel header.",
+      "group": "Content"
+    },
+    {
+      "prop": "subtitle",
+      "label": "Subtitle",
+      "kind": "text",
+      "hint": "Header second line.",
+      "group": "Content"
+    },
+    {
+      "prop": "unread",
+      "label": "Unread",
+      "kind": "number",
+      "hint": "Badge count on the launcher.",
+      "group": "Content"
+    },
+    {
+      "prop": "teaser",
+      "label": "Teaser",
+      "kind": "text",
+      "hint": "Message card text, shown after a delay.",
+      "group": "Content"
+    },
+    {
+      "prop": "teaserDelay",
+      "label": "Teaser Delay",
+      "kind": "number",
+      "hint": "Milliseconds before the teaser shows.",
+      "group": "Content"
+    },
+    {
+      "prop": "open",
+      "label": "Open",
+      "kind": "switch",
+      "hint": "Controlled open state.",
+      "group": "State"
+    },
+    {
+      "prop": "defaultOpen",
+      "label": "Default Open",
+      "kind": "switch",
+      "hint": "Open on first render.",
+      "group": "State"
+    }
+  ],
   "checkbox": [
     {
       "prop": "tone",
@@ -487,10 +747,10 @@ export const controls: Record<string, Control[]> = {
       "kind": "select",
       "options": [
         "full",
+        "wide",
         "content",
         "prose",
-        "page",
-        "wide"
+        "page"
       ],
       "hint": "Max width from the scale.",
       "group": "Layout"
@@ -638,8 +898,8 @@ export const controls: Record<string, Control[]> = {
       "label": "Actions Variant",
       "kind": "segmented",
       "options": [
-        "menu",
         "auto",
+        "menu",
         "inline"
       ],
       "hint": "\"auto\" shows buttons for 1–2 actions and a menu beyond that.",
@@ -715,6 +975,58 @@ export const controls: Record<string, Control[]> = {
       "label": "Loading",
       "kind": "switch",
       "group": "State"
+    }
+  ],
+  "description-list": [
+    {
+      "prop": "items",
+      "label": "Items",
+      "kind": "json",
+      "hint": "Key and value pairs.",
+      "group": "Content"
+    },
+    {
+      "prop": "columns",
+      "label": "Columns",
+      "kind": "segmented",
+      "options": [
+        1,
+        2
+      ],
+      "hint": "Pairs per row on desktop.",
+      "group": "Content"
+    },
+    {
+      "prop": "dividers",
+      "label": "Dividers",
+      "kind": "switch",
+      "hint": "Hairline between rows.",
+      "group": "Content"
+    },
+    {
+      "prop": "layout",
+      "label": "Layout",
+      "kind": "segmented",
+      "options": [
+        "inline",
+        "stacked"
+      ],
+      "hint": "Term beside or above the value.",
+      "group": "Content"
+    },
+    {
+      "prop": "labelWidth",
+      "label": "Label Width",
+      "kind": "text",
+      "hint": "Fixed term width in inline layout.",
+      "group": "Content"
+    },
+    {
+      "prop": "copyable",
+      "label": "Copyable",
+      "kind": "switch",
+      "hint": "Adds a copy button per row.",
+      "group": "Content"
     }
   ],
   "dialog": [
@@ -1062,6 +1374,211 @@ export const controls: Record<string, Control[]> = {
       "kind": "switch",
       "hint": "Appends an asterisk for required fields.",
       "group": "State"
+    }
+  ],
+  "lightbox": [
+    {
+      "prop": "images",
+      "label": "Images",
+      "kind": "json",
+      "hint": "The set.",
+      "group": "Content"
+    },
+    {
+      "prop": "index",
+      "label": "Index",
+      "kind": "number",
+      "hint": "Current image.",
+      "group": "Content"
+    },
+    {
+      "prop": "zoom",
+      "label": "Zoom",
+      "kind": "switch",
+      "hint": "Enables zoom and pan.",
+      "group": "Content"
+    },
+    {
+      "prop": "maxZoom",
+      "label": "Max Zoom",
+      "kind": "number",
+      "hint": "Upper zoom limit.",
+      "group": "Content"
+    },
+    {
+      "prop": "thumbnails",
+      "label": "Thumbnails",
+      "kind": "switch",
+      "hint": "Shows the thumbnail strip.",
+      "group": "Content"
+    },
+    {
+      "prop": "caption",
+      "label": "Caption",
+      "kind": "switch",
+      "hint": "Shows the image caption.",
+      "group": "Content"
+    },
+    {
+      "prop": "open",
+      "label": "Open",
+      "kind": "switch",
+      "hint": "Controlled visibility.",
+      "group": "State"
+    }
+  ],
+  "list": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "plain",
+        "cards",
+        "dense"
+      ],
+      "hint": "Row treatment: divided rows, cards with a gap, or tighter rows.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding of card rows: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "gap",
+      "label": "Gap",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Gap between the row slots: a token name or a number of pixels.",
+      "group": "Layout"
+    },
+    {
+      "prop": "items",
+      "label": "Items",
+      "kind": "json",
+      "hint": "Rows.",
+      "group": "Content"
+    },
+    {
+      "prop": "dividers",
+      "label": "Dividers",
+      "kind": "switch",
+      "hint": "Hairline between rows.",
+      "group": "Content"
+    },
+    {
+      "prop": "selectable",
+      "label": "Selectable",
+      "kind": "switch",
+      "hint": "Rows become buttons with a selected state.",
+      "group": "Content"
+    },
+    {
+      "prop": "selectedId",
+      "label": "Selected Id",
+      "kind": "text",
+      "hint": "Currently selected row.",
+      "group": "Content"
+    },
+    {
+      "prop": "loading",
+      "label": "Loading",
+      "kind": "switch",
+      "hint": "Skeleton rows instead of the items.",
+      "group": "State"
+    }
+  ],
+  "message-bubble": [
+    {
+      "prop": "side",
+      "label": "Side",
+      "kind": "segmented",
+      "options": [
+        "incoming",
+        "outgoing",
+        "system"
+      ],
+      "hint": "Which side and colour.",
+      "group": "Layout"
+    },
+    {
+      "prop": "content",
+      "label": "Content",
+      "kind": "text",
+      "hint": "Message text. Rendered as text, never as HTML.",
+      "group": "Content"
+    },
+    {
+      "prop": "author",
+      "label": "Author",
+      "kind": "text",
+      "hint": "Sender name, shown in group threads.",
+      "group": "Content"
+    },
+    {
+      "prop": "avatar",
+      "label": "Avatar",
+      "kind": "text",
+      "hint": "Avatar image URL.",
+      "group": "Content"
+    },
+    {
+      "prop": "time",
+      "label": "Time",
+      "kind": "text",
+      "hint": "Pre-formatted timestamp, e.g. '10:42'.",
+      "group": "Content"
+    },
+    {
+      "prop": "status",
+      "label": "Status",
+      "kind": "segmented",
+      "options": [
+        "sending",
+        "sent",
+        "failed"
+      ],
+      "hint": "Delivery state.",
+      "group": "Content"
+    },
+    {
+      "prop": "attachments",
+      "label": "Attachments",
+      "kind": "json",
+      "hint": "Files sent with the message.",
+      "group": "Content"
+    },
+    {
+      "prop": "showAuthor",
+      "label": "Show Author",
+      "kind": "switch",
+      "hint": "Prints the author name above the bubble.",
+      "group": "Content"
+    },
+    {
+      "prop": "tail",
+      "label": "Tail",
+      "kind": "switch",
+      "hint": "Rounded corner on the sender's side.",
+      "group": "Content"
     }
   ],
   "navbar": [
@@ -2034,6 +2551,109 @@ export const controls: Record<string, Control[]> = {
       "group": "Content"
     }
   ],
+  "stat-card": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "success",
+        "warning",
+        "danger",
+        "neutral",
+        "muted",
+        "primary",
+        "secondary",
+        "accent"
+      ],
+      "hint": "Background from the token set.",
+      "group": "Style"
+    },
+    {
+      "prop": "radius",
+      "label": "Radius",
+      "kind": "select",
+      "options": [
+        "none",
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl",
+        "full"
+      ],
+      "hint": "Corner rounding: a token name or a number of pixels.",
+      "group": "Shape"
+    },
+    {
+      "prop": "elevation",
+      "label": "Elevation",
+      "kind": "select",
+      "options": [
+        "none",
+        "sm",
+        "md",
+        "lg",
+        "glow"
+      ],
+      "hint": "Shadow depth.",
+      "group": "Shape"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "hint": "Padding and value size.",
+      "group": "Layout"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "What the number is.",
+      "group": "Content"
+    },
+    {
+      "prop": "delta",
+      "label": "Delta",
+      "kind": "number",
+      "hint": "Percentage change, positive or negative.",
+      "group": "Content"
+    },
+    {
+      "prop": "deltaLabel",
+      "label": "Delta Label",
+      "kind": "text",
+      "hint": "Comparison text, e.g. 'vs last month'.",
+      "group": "Content"
+    },
+    {
+      "prop": "upIsGood",
+      "label": "Up Is Good",
+      "kind": "switch",
+      "hint": "Flips the colour rule for churn-style metrics.",
+      "group": "Content"
+    },
+    {
+      "prop": "hint",
+      "label": "Hint",
+      "kind": "text",
+      "hint": "Tooltip text on the label.",
+      "group": "Content"
+    },
+    {
+      "prop": "loading",
+      "label": "Loading",
+      "kind": "switch",
+      "hint": "Renders skeleton bars instead of the metric.",
+      "group": "State"
+    }
+  ],
   "switch": [
     {
       "prop": "tone",
@@ -2138,8 +2758,8 @@ export const controls: Record<string, Control[]> = {
       "label": "Variant",
       "kind": "segmented",
       "options": [
-        "underline",
         "pill",
+        "underline",
         "enclosed"
       ],
       "hint": "Tab shape.",
@@ -2386,6 +3006,61 @@ export const controls: Record<string, Control[]> = {
       "label": "Label",
       "kind": "text",
       "hint": "Tooltip text. Keep it short — one line.",
+      "group": "Content"
+    }
+  ],
+  "tree-view": [
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md"
+      ],
+      "hint": "Row height.",
+      "group": "Layout"
+    },
+    {
+      "prop": "nodes",
+      "label": "Nodes",
+      "kind": "json",
+      "hint": "The hierarchy.",
+      "group": "Content"
+    },
+    {
+      "prop": "selectedId",
+      "label": "Selected Id",
+      "kind": "text",
+      "hint": "Selected node.",
+      "group": "Content"
+    },
+    {
+      "prop": "expandedIds",
+      "label": "Expanded Ids",
+      "kind": "json",
+      "hint": "Controlled expanded set.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultExpandedIds",
+      "label": "Default Expanded Ids",
+      "kind": "json",
+      "hint": "Expanded on first render.",
+      "group": "Content"
+    },
+    {
+      "prop": "guides",
+      "label": "Guides",
+      "kind": "switch",
+      "hint": "Indentation guide lines.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible name of the tree.",
       "group": "Content"
     }
   ]

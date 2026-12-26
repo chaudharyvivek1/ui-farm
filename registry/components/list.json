@@ -1,0 +1,135 @@
+{
+  "slug": "list",
+  "name": "List",
+  "category": "Data",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Generic vertical list with avatars, trailing metadata, dividers, loading rows and selectable rows.",
+  "overview": "Between a table and a set of cards sits the list: one row per item, an avatar or icon on the left, a title and a subtitle, trailing text or an action. It handles dividers, dense rows, hover, skeleton rows while loading, an empty state and a selected state, and it accepts a render function so the row body can be anything. Rows become buttons when `selectable` is on, links when they carry an `href`, and plain divs otherwise.",
+  "whenToUse": [
+    "Inboxes, activity feeds, search results and settings lists.",
+    "When rows have one or two lines and no columns.",
+    "Not for more than three aligned columns — use a Data Table.",
+    "Not for rich cards with images and actions — use a Card grid."
+  ],
+  "client": true,
+  "angularFile": "list.component.ts",
+  "exports": [
+    "List",
+    "ListItem",
+    "ListVariant"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "ListItem[]",
+      "defaultValue": "[]",
+      "description": "Rows. Shape below."
+    },
+    {
+      "name": "variant",
+      "type": "'plain' | 'cards' | 'dense'",
+      "defaultValue": "'plain'",
+      "description": "Row treatment: divided rows, cards with a gap, or tighter rows."
+    },
+    {
+      "name": "dividers",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Hairline between rows in the plain and dense variants."
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Rows become buttons with a selected state."
+    },
+    {
+      "name": "selectedId",
+      "type": "string",
+      "description": "Currently selected row; it gets a primary tint and aria-current."
+    },
+    {
+      "name": "onSelect",
+      "type": "(item: ListItem) => void",
+      "description": "Called when a row is chosen."
+    },
+    {
+      "name": "renderItem",
+      "type": "(item: ListItem) => React.ReactNode",
+      "description": "Replaces the default row body."
+    },
+    {
+      "name": "header",
+      "type": "React.ReactNode",
+      "description": "Slot above the rows."
+    },
+    {
+      "name": "empty",
+      "type": "React.ReactNode",
+      "description": "Shown when items is empty; defaults to a dashed panel reading 'Nothing to show'."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Three skeleton rows instead of the items, marked aria-hidden."
+    },
+    {
+      "name": "radius",
+      "type": "Radius | number",
+      "defaultValue": "'lg'",
+      "description": "Corner rounding of card rows: a token name or a number of pixels."
+    },
+    {
+      "name": "gap",
+      "type": "Gap | number",
+      "defaultValue": "'sm'",
+      "description": "Gap between the row slots: a token name or a number of pixels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'>",
+      "description": "Everything else goes to the root <div> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "Selectable rows are real <button> elements, and a row with an href is a real <a>, so Enter and Space work.",
+    "The selected row carries aria-current, not colour alone.",
+    "Disabled rows set aria-disabled and dim to 50% with pointer-events off.",
+    "The loading skeleton rows are aria-hidden, so a screen reader is not read three empty rows.",
+    "Selectable rows show a 2 px focus-visible ring."
+  ],
+  "notes": [
+    "The root is a <div> and the rows sit in a <ul>, so the header and empty slots are outside the list element.",
+    "variant='cards' ignores dividers and uses a gap plus a border and shadow per row instead.",
+    "radius and gap go through the --ls-* CSS variables, so a numeric value is pixels.",
+    "An empty items array renders the empty slot instead of an empty <ul>."
+  ],
+  "dataShape": "export type ListItem = {\n  id: string;\n  title: string;\n  subtitle?: string;\n  href?: string;\n  leading?: React.ReactNode;\n  trailing?: React.ReactNode;\n  disabled?: boolean;\n};",
+  "presets": {
+    "plain": {
+      "variant": "plain",
+      "dividers": true,
+      "selectable": false
+    },
+    "cards": {
+      "variant": "cards",
+      "dividers": false,
+      "selectable": false,
+      "radius": "lg",
+      "gap": "sm"
+    },
+    "selectable-dense": {
+      "variant": "dense",
+      "dividers": true,
+      "selectable": true
+    }
+  }
+}

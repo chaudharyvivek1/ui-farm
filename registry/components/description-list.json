@@ -1,0 +1,108 @@
+{
+  "slug": "description-list",
+  "name": "Description List",
+  "category": "Data",
+  "status": "new",
+  "since": "0.2.0",
+  "summary": "Key and value pairs in one or two columns, for detail panels and receipts.",
+  "overview": "Every detail page needs label-value pairs, and every team hand-rolls them with a grid and misaligned baselines. This is a real `<dl>`, `<dt>`, `<dd>` with a column layout prop, a divider option, a stacked variant for narrow cards and a copy-to-clipboard action per row for ids and keys. Empty values render an em dash with a screen-reader-only 'Not set'.",
+  "whenToUse": [
+    "Order details, account settings and invoice summaries.",
+    "Any read-only pair list.",
+    "Not for editable values — use a form with Field.",
+    "Not for more than about twelve rows; group them with headings."
+  ],
+  "client": true,
+  "angularFile": "description-list.component.ts",
+  "exports": [
+    "DescriptionList",
+    "DescriptionItem"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "DescriptionItem[]",
+      "defaultValue": "[]",
+      "description": "Key and value pairs. Shape below."
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2",
+      "defaultValue": "1",
+      "description": "Pairs per row on desktop; two columns stack below the sm breakpoint."
+    },
+    {
+      "name": "dividers",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Hairline between rows."
+    },
+    {
+      "name": "layout",
+      "type": "'inline' | 'stacked'",
+      "defaultValue": "'inline'",
+      "description": "Term beside or above the value."
+    },
+    {
+      "name": "labelWidth",
+      "type": "string",
+      "defaultValue": "'10rem'",
+      "description": "Fixed term width in the inline layout, written to --dl-label."
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Adds a copy button per row; the button renders only when the item also has a copyValue."
+    },
+    {
+      "name": "empty",
+      "type": "React.ReactNode",
+      "description": "Shown when there are no pairs; defaults to 'No details yet.'"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "''",
+      "description": "Appended last so it wins."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDListElement>",
+      "description": "Everything else goes to the root <dl> — id, aria-*, data-*."
+    }
+  ],
+  "accessibility": [
+    "Real <dl>, <dt> and <dd> elements, so a screen reader announces each term with its value.",
+    "The copy button has a name: 'Copy <term>', switching to '<term> copied' for 1.5 s.",
+    "A role='status' sr-only region announces '<term> copied to clipboard'.",
+    "An empty value renders an em dash that is aria-hidden plus sr-only 'Not set', so it is not read as 'dash'."
+  ],
+  "notes": [
+    "The copy button only appears when copyable is true and the item has a copyValue.",
+    "Clipboard failures are swallowed: the check mark simply does not appear.",
+    "labelWidth applies in the inline layout only; in stacked layout the term sits above the value at full width.",
+    "With columns={2} and dividers, the divider is a bottom border that is dropped on the last row."
+  ],
+  "dataShape": "export type DescriptionItem = {\n  term: string;\n  value: React.ReactNode;\n  /** What the copy button puts on the clipboard. */\n  copyValue?: string;\n};",
+  "presets": {
+    "single": {
+      "columns": 1,
+      "layout": "inline",
+      "dividers": false,
+      "copyable": false
+    },
+    "two-column": {
+      "columns": 2,
+      "layout": "inline",
+      "dividers": true,
+      "copyable": false
+    },
+    "stacked": {
+      "columns": 1,
+      "layout": "stacked",
+      "dividers": false,
+      "copyable": false
+    }
+  }
+}
