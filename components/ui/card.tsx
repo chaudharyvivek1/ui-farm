@@ -1,25 +1,60 @@
 import * as React from 'react';
 
+import {
+  cx,
+  vars,
+  radiusOf,
+  padOf,
+  elevationOf,
+  type Radius,
+  type Padding,
+  type Elevation,
+} from '@/lib/ui/props';
+
+export type CardTone = 'surface' | 'surface-muted' | 'surface-raised' | 'background';
+
 const surface =
-  'rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm';
+  'rounded-[var(--card-radius)] border border-[var(--border)] bg-[var(--card-bg)] p-[var(--card-pad)] shadow-[var(--card-shadow)]';
 
 export type CardProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Adds a hover lift — use for cards that link somewhere. */
   interactive?: boolean;
+  /** Corner rounding: a token name or a number of pixels. */
+  radius?: Radius | number;
+  /** Inner spacing: a token name or a number of pixels. */
+  padding?: Padding | number;
+  /** Shadow depth. */
+  elevation?: Elevation;
+  /** Background from the token set. */
+  tone?: CardTone;
 };
 
-export function Card({ interactive = false, className = '', ...props }: CardProps) {
+export function Card({
+  interactive = false,
+  radius = 'lg',
+  padding = 'lg',
+  elevation = 'sm',
+  tone = 'surface',
+  className = '',
+  style,
+  ...props
+}: CardProps) {
   return (
     <div
-      className={[
+      className={cx(
         surface,
         interactive
-          ? 'transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:shadow-md'
+          ? 'transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:shadow-[var(--shadow-md)]'
           : '',
         className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      )}
+      style={vars({
+        '--card-radius': radiusOf(radius),
+        '--card-pad': padOf(padding),
+        '--card-bg': `var(--${tone})`,
+        '--card-shadow': elevationOf(elevation),
+        ...(style as Record<string, string>),
+      })}
       {...props}
     />
   );

@@ -13,6 +13,7 @@ const links = [
   { label: 'Install', href: '/docs/installation' },
   { label: 'Templates', href: '/docs/guides/ejs' },
   { label: 'Styling', href: '/docs/guides/styling' },
+  { label: 'Studio', href: '/studio' },
 ];
 
 export function SiteHeader() {

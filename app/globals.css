@@ -14,16 +14,18 @@
 
   --surface: #0f172a;
   --surface-muted: #1e293b;
+  --surface-raised: #1e293b;
   --border: rgba(148, 163, 184, 0.15);
+  --border-strong: rgba(148, 163, 184, 0.3);
 
   --primary: #3b82f6;
-  --primary-foreground: #ffffff;
+  --primary-foreground: #020817;
 
   --secondary: #0ea5e9;
-  --secondary-foreground: #ffffff;
+  --secondary-foreground: #020817;
 
   --accent: #14b8a6;
-  --accent-foreground: #ffffff;
+  --accent-foreground: #020817;
 
   --muted: #94a3b8;
   --muted-foreground: #cbd5e1;
@@ -32,6 +34,16 @@
   --success: #22c55e;
   --warning: #f59e0b;
 
+  /* Focus ring, modal scrim and the five data-series colours. */
+  --ring: #3b82f6;
+  --overlay: rgba(2, 8, 23, 0.7);
+  --chart-1: #3b82f6;
+  --chart-2: #14b8a6;
+  --chart-3: #f59e0b;
+  --chart-4: #a855f7;
+  --chart-5: #f43f5e;
+
+  --radius-xs: 0.375rem;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
@@ -41,6 +53,12 @@
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-glow: 0 4px 14px 0 rgb(59 130 246 / 0.39);
+
+  /* Density multiplies padding and row height; components read it, they
+     do not take a density prop of their own. */
+  --density: 1;
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
 }
 
 [data-theme="light"] {
@@ -51,23 +69,33 @@
 
   --surface: #f8fafc;
   --surface-muted: #f1f5f9;
+  --surface-raised: #ffffff;
   --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
 
   --primary: #2563eb;
   --primary-foreground: #ffffff;
 
-  --secondary: #0284c7;
+  --secondary: #0369a1;
   --secondary-foreground: #ffffff;
 
-  --accent: #0d9488;
+  --accent: #0f766e;
   --accent-foreground: #ffffff;
 
   --muted: #64748b;
   --muted-foreground: #475569;
 
   --danger: #dc2626;
-  --success: #16a34a;
-  --warning: #d97706;
+  --success: #15803d;
+  --warning: #b45309;
+
+  --ring: #2563eb;
+  --overlay: rgba(15, 23, 42, 0.4);
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #9333ea;
+  --chart-5: #e11d48;
 
   --shadow-glow: 0 4px 14px 0 rgb(37 99 235 / 0.28);
 }
@@ -79,7 +107,10 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
@@ -91,6 +122,11 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;

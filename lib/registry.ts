@@ -1,4 +1,16 @@
-export type Category = 'Foundation' | 'Forms' | 'Feedback' | 'Navigation' | 'Data';
+export type Category =
+  | 'Foundation'
+  | 'Layout'
+  | 'Forms'
+  | 'Feedback'
+  | 'Navigation'
+  | 'Data'
+  | 'Media'
+  | 'Chat'
+  | 'Marketing';
+
+/** 'new' marks a component added by the 63-component plan. */
+export type ComponentStatus = 'existing' | 'new';
 
 export type PropRow = {
   name: string;
@@ -26,6 +38,16 @@ export type ComponentMeta = {
   props: PropRow[];
   accessibility: string[];
   notes?: string[];
+  /** Where the component came from: the original 26, or the 63-component plan. */
+  status?: ComponentStatus;
+  /** Version the component first shipped in. */
+  since?: string;
+  /** TypeScript type of the collection a component renders, shown on its docs page. */
+  dataShape?: string;
+  /** Named prop bundles the Studio offers as one click. */
+  presets?: Record<string, Record<string, unknown>>;
+  /** Example children the Studio and the usage snippet show, when the component takes children. */
+  childrenLabel?: string;
 };
 
 export const components: ComponentMeta[] = [
@@ -698,10 +720,14 @@ export const components: ComponentMeta[] = [
 
 export const categories: Category[] = [
   'Foundation',
+  'Layout',
   'Forms',
   'Feedback',
   'Navigation',
   'Data',
+  'Media',
+  'Chat',
+  'Marketing',
 ];
 
 export function getComponent(slug: string) {
