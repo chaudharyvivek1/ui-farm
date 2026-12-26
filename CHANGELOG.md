@@ -8,6 +8,33 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.3.0] — 2026-12-26
 
+### Fixed
+
+- Rating: clicking a star set the value from the hover state, so every mouse click
+  cleared the rating; arrow keys now move focus with the value.
+- Popover: the flip-on-overflow effect fought itself and looped when the panel
+  overflowed the viewport.
+- TagInput: blur committed the half-typed text before a suggestion click landed; tags
+  now submit as hidden inputs.
+- Pagination: the backward ellipsis could not jump from the last page.
+- Combobox: ArrowDown from the closed state skipped the first option; options leave
+  the tab order; `aria-controls` only points at a rendered listbox; the value submits
+  as a hidden input.
+- List: a disabled link row still navigated; linked rows had no focus ring; the
+  loading state now sets `aria-busy`.
+- Hero and PageHeader: `headingLevel` prop instead of a hard-coded `<h1>`.
+- OtpInput: one hidden input carries the code; the demo no longer steals focus.
+- DatePicker: keyboard navigation skips disabled days and focus returns to the trigger.
+- Carousel: RTL scroll maths and the track's role.
+- FileUpload: dropped files are checked against `accept`.
+- RangeSlider: the clamp stays inside min/max; both sliders ring in `--ring`.
+- Toast: a new toast no longer restarts every visible timer.
+- TreeView: clicking a row moves focus to it.
+- RadioGroup: `aria-invalid` on the radios; DescriptionList gap and empty-state
+  markup; Timeline `<time>` only with a machine-readable value; Breadcrumbs
+  `maxItems` guard; PricingCard announces excluded features; MessageBubble failure
+  copy; Navbar `aria-haspopup`; CommandPalette combobox semantics and Home/End.
+
 ### Added
 
 - **63 components** (26 existing + 37 new): Layout (Sidebar, Navbar, Footer, Container,
