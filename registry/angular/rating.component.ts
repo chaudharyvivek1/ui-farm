@@ -202,7 +202,7 @@ export class RatingComponent implements ControlValueAccessor {
   }
 
   onStarClick(star: number): void {
-    this.commit(this.shown() === star && this.step() === 1 ? 0 : star);
+    this.commit(this.current() === star && this.step() === 1 ? 0 : star);
   }
 
   onKeyDown(event: KeyboardEvent, star: number): void {

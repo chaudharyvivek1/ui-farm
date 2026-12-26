@@ -255,6 +255,9 @@ export class PopoverComponent {
         this.offset();
         this.width();
         const current = this.placed();
+        /* Once flipped, leave it: re-measuring the flipped panel would flip it
+           back and the two states would fight each other forever. */
+        if (current !== side) return;
 
         const rect = panel.getBoundingClientRect();
         const room = {
