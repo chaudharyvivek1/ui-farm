@@ -1,0 +1,38 @@
+{
+  "slug": "textarea",
+  "name": "Textarea",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Multi-line field that resizes vertically but not horizontally.",
+  "overview": "Same visual language as Input, with `resize-y` so a long message cannot break the layout by dragging sideways.",
+  "whenToUse": [
+    "Messages, notes, descriptions, anything longer than one line."
+  ],
+  "angularFile": "textarea.component.ts",
+  "exports": [
+    "Textarea"
+  ],
+  "props": [
+    {
+      "name": "rows",
+      "type": "number",
+      "defaultValue": "4",
+      "description": "Initial visible height."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error border and ring."
+    },
+    {
+      "name": "...props",
+      "type": "TextareaHTMLAttributes",
+      "description": "Passed to the textarea."
+    }
+  ],
+  "accessibility": [
+    "Pair with a Label and describe limits in visible text, not only in maxlength.",
+    "aria-invalid is set when `invalid` is true."
+  ]
+}

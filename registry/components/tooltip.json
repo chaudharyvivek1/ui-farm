@@ -1,0 +1,39 @@
+{
+  "slug": "tooltip",
+  "name": "Tooltip",
+  "category": "Feedback",
+  "status": "existing",
+  "summary": "CSS-only hint on hover and keyboard focus — no JavaScript state.",
+  "overview": "A span with a group-hover and group-focus-within reveal. Because it is CSS only, it costs nothing at runtime and works inside server components. It is a hint, never the only place information exists.",
+  "whenToUse": [
+    "Naming an icon-only button.",
+    "Explaining a truncated value or a disabled action."
+  ],
+  "angularFile": "tooltip.directive.ts",
+  "exports": [
+    "Tooltip"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Tooltip text. Keep it to one line."
+    },
+    {
+      "name": "side",
+      "type": "'top' | 'bottom' | 'left' | 'right'",
+      "defaultValue": "'top'",
+      "description": "Placement relative to the child."
+    },
+    {
+      "name": "children",
+      "type": "ReactElement",
+      "description": "A single focusable element."
+    }
+  ],
+  "accessibility": [
+    "Shows on :focus-within, so keyboard users get it too.",
+    "role=\"tooltip\" on the bubble.",
+    "Never put essential information only in a tooltip — touch devices cannot hover."
+  ]
+}

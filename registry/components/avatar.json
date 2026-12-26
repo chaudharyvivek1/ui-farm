@@ -1,0 +1,56 @@
+{
+  "slug": "avatar",
+  "name": "Avatar",
+  "category": "Foundation",
+  "status": "existing",
+  "summary": "Image with an initials fallback and an optional status dot.",
+  "overview": "Falls back to initials when no image is set or the image fails to load, so a broken URL never leaves a hole in the layout. Sizes are fixed so rows of avatars stay aligned.",
+  "whenToUse": [
+    "Account menus, comments, assignee columns, team lists.",
+    "Anything where a person is identified repeatedly."
+  ],
+  "client": true,
+  "angularFile": "avatar.component.ts",
+  "exports": [
+    "Avatar"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "description": "Image URL. Falls back to initials when empty or on error."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Full name; the first two words become the initials."
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "description": "Alt text. Defaults to the name."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "32px, 40px or 56px."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'accent' | 'muted'",
+      "defaultValue": "'primary'",
+      "description": "Background tone of the initials fallback."
+    },
+    {
+      "name": "status",
+      "type": "'online' | 'away' | 'offline'",
+      "description": "Adds a status dot with a surface ring."
+    }
+  ],
+  "accessibility": [
+    "The image gets an alt attribute from `alt` or `name`.",
+    "The initials are hidden from screen readers when a name is provided, so the name is not read twice.",
+    "The status dot carries an aria-label — do not use it as the only status indicator."
+  ]
+}

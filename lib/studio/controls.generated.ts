@@ -8,18 +8,131 @@
 import type { Control } from './schema';
 
 export const controls: Record<string, Control[]> = {
+  "accordion": [
+    {
+      "prop": "type",
+      "label": "Type",
+      "kind": "segmented",
+      "options": [
+        "single",
+        "multiple"
+      ],
+      "hint": "\"single\" closes the open panel when another opens.",
+      "group": "Content"
+    }
+  ],
+  "alert": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "group": "Style"
+    },
+    {
+      "prop": "icon",
+      "label": "Icon",
+      "kind": "switch",
+      "hint": "Set to false to hide the leading status icon.",
+      "group": "Content"
+    }
+  ],
+  "avatar": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "segmented",
+      "options": [
+        "primary",
+        "accent",
+        "muted"
+      ],
+      "group": "Style"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "group": "Layout"
+    },
+    {
+      "prop": "src",
+      "label": "Src",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "alt",
+      "label": "Alt",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "hint": "Used for the initials fallback when the image is missing or fails.",
+      "group": "Content"
+    },
+    {
+      "prop": "status",
+      "label": "Status",
+      "kind": "segmented",
+      "options": [
+        "online",
+        "away",
+        "offline"
+      ],
+      "hint": "Shows a status ring around the avatar.",
+      "group": "Content"
+    }
+  ],
+  "badge": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "select",
+      "options": [
+        "success",
+        "warning",
+        "danger",
+        "primary",
+        "accent",
+        "default",
+        "outline"
+      ],
+      "group": "Style"
+    },
+    {
+      "prop": "dot",
+      "label": "Dot",
+      "kind": "switch",
+      "hint": "Renders a small dot before the label.",
+      "group": "Content"
+    }
+  ],
   "button": [
     {
       "prop": "variant",
       "label": "Variant",
       "kind": "select",
       "options": [
+        "danger",
         "primary",
-        "secondary",
-        "outline",
-        "ghost",
         "accent",
-        "danger"
+        "outline",
+        "secondary",
+        "ghost"
       ],
       "group": "Style"
     },
@@ -71,30 +184,6 @@ export const controls: Record<string, Control[]> = {
       "kind": "switch",
       "hint": "Shows a spinner and blocks interaction.",
       "group": "State"
-    }
-  ],
-  "badge": [
-    {
-      "prop": "variant",
-      "label": "Variant",
-      "kind": "select",
-      "options": [
-        "primary",
-        "outline",
-        "accent",
-        "danger",
-        "success",
-        "warning",
-        "default"
-      ],
-      "group": "Style"
-    },
-    {
-      "prop": "dot",
-      "label": "Dot",
-      "kind": "switch",
-      "hint": "Renders a small dot before the label.",
-      "group": "Content"
     }
   ],
   "card": [
@@ -163,98 +252,194 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
-  "alert": [
-    {
-      "prop": "variant",
-      "label": "Variant",
-      "kind": "segmented",
-      "options": [
-        "danger",
-        "success",
-        "warning",
-        "info"
-      ],
-      "group": "Style"
-    },
-    {
-      "prop": "icon",
-      "label": "Icon",
-      "kind": "switch",
-      "hint": "Set to false to hide the leading status icon.",
-      "group": "Content"
-    }
-  ],
-  "avatar": [
-    {
-      "prop": "tone",
-      "label": "Tone",
-      "kind": "segmented",
-      "options": [
-        "primary",
-        "accent",
-        "muted"
-      ],
-      "group": "Style"
-    },
-    {
-      "prop": "size",
-      "label": "Size",
-      "kind": "segmented",
-      "options": [
-        "sm",
-        "md",
-        "lg"
-      ],
-      "group": "Layout"
-    },
-    {
-      "prop": "src",
-      "label": "Src",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "alt",
-      "label": "Alt",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "name",
-      "label": "Name",
-      "kind": "text",
-      "hint": "Used for the initials fallback when the image is missing or fails.",
-      "group": "Content"
-    },
-    {
-      "prop": "status",
-      "label": "Status",
-      "kind": "segmented",
-      "options": [
-        "online",
-        "away",
-        "offline"
-      ],
-      "hint": "Shows a status ring around the avatar.",
-      "group": "Content"
-    }
-  ],
-  "separator": [
-    {
-      "prop": "orientation",
-      "label": "Orientation",
-      "kind": "segmented",
-      "options": [
-        "horizontal",
-        "vertical"
-      ],
-      "group": "Layout"
-    },
+  "checkbox": [
     {
       "prop": "label",
       "label": "Label",
       "kind": "text",
-      "hint": "Optional centred label, e.g. \"or\".",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "indeterminate",
+      "label": "Indeterminate",
+      "kind": "switch",
+      "hint": "Renders an indeterminate dash instead of a tick.",
+      "group": "State"
+    }
+  ],
+  "currency-input": [
+    {
+      "prop": "symbol",
+      "label": "Symbol",
+      "kind": "text",
+      "hint": "Symbol shown inside the field.",
+      "group": "Content"
+    },
+    {
+      "prop": "decimals",
+      "label": "Decimals",
+      "kind": "number",
+      "hint": "Digits after the decimal point.",
+      "group": "Content"
+    },
+    {
+      "prop": "allowNegative",
+      "label": "Allow Negative",
+      "kind": "switch",
+      "hint": "Allow a leading minus for refunds and adjustments.",
+      "group": "Content"
+    }
+  ],
+  "data-table": [
+    {
+      "prop": "dense",
+      "label": "Dense",
+      "kind": "switch",
+      "group": "Layout"
+    },
+    {
+      "prop": "stickyHeader",
+      "label": "Sticky Header",
+      "kind": "switch",
+      "group": "Layout"
+    },
+    {
+      "prop": "columns",
+      "label": "Columns",
+      "kind": "json",
+      "group": "Content"
+    },
+    {
+      "prop": "data",
+      "label": "Data",
+      "kind": "json",
+      "group": "Content"
+    },
+    {
+      "prop": "actions",
+      "label": "Actions",
+      "kind": "json",
+      "hint": "Row actions — rendered as buttons, or in a menu when there are more than two.",
+      "group": "Content"
+    },
+    {
+      "prop": "actionsHeader",
+      "label": "Actions Header",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "actionsVariant",
+      "label": "Actions Variant",
+      "kind": "segmented",
+      "options": [
+        "auto",
+        "inline",
+        "menu"
+      ],
+      "hint": "\"auto\" shows buttons for 1–2 actions and a menu beyond that.",
+      "group": "Content"
+    },
+    {
+      "prop": "caption",
+      "label": "Caption",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "loadingRows",
+      "label": "Loading Rows",
+      "kind": "number",
+      "group": "Content"
+    },
+    {
+      "prop": "striped",
+      "label": "Striped",
+      "kind": "switch",
+      "group": "Content"
+    },
+    {
+      "prop": "hoverable",
+      "label": "Hoverable",
+      "kind": "switch",
+      "group": "Content"
+    },
+    {
+      "prop": "sortable",
+      "label": "Sortable",
+      "kind": "switch",
+      "hint": "Enables click-to-sort on sortable columns.",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultSort",
+      "label": "Default Sort",
+      "kind": "json",
+      "group": "Content"
+    },
+    {
+      "prop": "pageSize",
+      "label": "Page Size",
+      "kind": "number",
+      "hint": "Client-side pagination. Omit to render every row.",
+      "group": "Content"
+    },
+    {
+      "prop": "loading",
+      "label": "Loading",
+      "kind": "switch",
+      "group": "State"
+    }
+  ],
+  "dialog": [
+    {
+      "prop": "open",
+      "label": "Open",
+      "kind": "switch",
+      "group": "State"
+    },
+    {
+      "prop": "defaultOpen",
+      "label": "Default Open",
+      "kind": "switch",
+      "group": "State"
+    }
+  ],
+  "dropdown-menu": [
+    {
+      "prop": "align",
+      "label": "Align",
+      "kind": "segmented",
+      "options": [
+        "start",
+        "end"
+      ],
+      "group": "Layout"
+    },
+    {
+      "prop": "width",
+      "label": "Width",
+      "kind": "text",
+      "hint": "Menu width, e.g. \"w-56\".",
+      "group": "Layout"
+    },
+    {
+      "prop": "items",
+      "label": "Items",
+      "kind": "json",
+      "hint": "A flat list, or grouped sections with headings.",
+      "group": "Content"
+    },
+    {
+      "prop": "sections",
+      "label": "Sections",
+      "kind": "json",
       "group": "Content"
     }
   ],
@@ -295,93 +480,6 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
-  "textarea": [
-    {
-      "prop": "invalid",
-      "label": "Invalid",
-      "kind": "switch",
-      "group": "State"
-    }
-  ],
-  "select": [
-    {
-      "prop": "options",
-      "label": "Options",
-      "kind": "json",
-      "group": "Content"
-    },
-    {
-      "prop": "placeholder",
-      "label": "Placeholder",
-      "kind": "text",
-      "hint": "Text shown for an empty value, e.g. \"Choose a plan\".",
-      "group": "Content"
-    },
-    {
-      "prop": "invalid",
-      "label": "Invalid",
-      "kind": "switch",
-      "group": "State"
-    }
-  ],
-  "switch": [
-    {
-      "prop": "size",
-      "label": "Size",
-      "kind": "segmented",
-      "options": [
-        "sm",
-        "md"
-      ],
-      "group": "Layout"
-    },
-    {
-      "prop": "label",
-      "label": "Label",
-      "kind": "text",
-      "hint": "Visible text next to the control; also becomes its accessible name.",
-      "group": "Content"
-    },
-    {
-      "prop": "description",
-      "label": "Description",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "checked",
-      "label": "Checked",
-      "kind": "switch",
-      "group": "State"
-    },
-    {
-      "prop": "defaultChecked",
-      "label": "Default Checked",
-      "kind": "switch",
-      "group": "State"
-    }
-  ],
-  "checkbox": [
-    {
-      "prop": "label",
-      "label": "Label",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "description",
-      "label": "Description",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "indeterminate",
-      "label": "Indeterminate",
-      "kind": "switch",
-      "hint": "Renders an indeterminate dash instead of a tick.",
-      "group": "State"
-    }
-  ],
   "label": [
     {
       "prop": "hint",
@@ -395,240 +493,6 @@ export const controls: Record<string, Control[]> = {
       "label": "Required",
       "kind": "switch",
       "hint": "Appends a red asterisk for required fields.",
-      "group": "State"
-    }
-  ],
-  "accordion": [
-    {
-      "prop": "type",
-      "label": "Type",
-      "kind": "segmented",
-      "options": [
-        "multiple",
-        "single"
-      ],
-      "hint": "\"single\" closes the open panel when another opens.",
-      "group": "Content"
-    }
-  ],
-  "tabs": [
-    {
-      "prop": "value",
-      "label": "Value",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "defaultValue",
-      "label": "Default Value",
-      "kind": "text",
-      "group": "State"
-    }
-  ],
-  "dialog": [
-    {
-      "prop": "open",
-      "label": "Open",
-      "kind": "switch",
-      "group": "State"
-    },
-    {
-      "prop": "defaultOpen",
-      "label": "Default Open",
-      "kind": "switch",
-      "group": "State"
-    }
-  ],
-  "tooltip": [
-    {
-      "prop": "side",
-      "label": "Side",
-      "kind": "segmented",
-      "options": [
-        "top",
-        "bottom",
-        "left",
-        "right"
-      ],
-      "group": "Layout"
-    },
-    {
-      "prop": "label",
-      "label": "Label",
-      "kind": "text",
-      "hint": "Tooltip text. Keep it short — one line.",
-      "group": "Content"
-    }
-  ],
-  "table": [],
-  "progress": [
-    {
-      "prop": "tone",
-      "label": "Tone",
-      "kind": "select",
-      "options": [
-        "primary",
-        "accent",
-        "danger",
-        "success",
-        "warning"
-      ],
-      "group": "Style"
-    },
-    {
-      "prop": "size",
-      "label": "Size",
-      "kind": "segmented",
-      "options": [
-        "sm",
-        "md"
-      ],
-      "group": "Layout"
-    },
-    {
-      "prop": "value",
-      "label": "Value",
-      "kind": "number",
-      "hint": "Current value, clamped between 0 and max.",
-      "group": "Content"
-    },
-    {
-      "prop": "max",
-      "label": "Max",
-      "kind": "number",
-      "group": "Content"
-    },
-    {
-      "prop": "showValue",
-      "label": "Show Value",
-      "kind": "switch",
-      "hint": "Shows \"value%\" on the right.",
-      "group": "Content"
-    },
-    {
-      "prop": "label",
-      "label": "Label",
-      "kind": "text",
-      "hint": "Accessible label; falls back to the value.",
-      "group": "Content"
-    }
-  ],
-  "skeleton": [
-    {
-      "prop": "variant",
-      "label": "Variant",
-      "kind": "segmented",
-      "options": [
-        "block",
-        "text",
-        "circle",
-        "card"
-      ],
-      "hint": "Prebuilt shapes for common layouts.",
-      "group": "Style"
-    }
-  ],
-  "text-input": [
-    {
-      "prop": "size",
-      "label": "Size",
-      "kind": "segmented",
-      "options": [
-        "sm",
-        "md",
-        "lg"
-      ],
-      "group": "Layout"
-    },
-    {
-      "prop": "label",
-      "label": "Label",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "hint",
-      "label": "Hint",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "value",
-      "label": "Value",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "allowed",
-      "label": "Allowed",
-      "kind": "segmented",
-      "options": [
-        "any",
-        "alpha",
-        "alphanumeric",
-        "digits"
-      ],
-      "hint": "Drops characters that are not allowed as the user types.",
-      "group": "Content"
-    },
-    {
-      "prop": "allowSpaces",
-      "label": "Allow Spaces",
-      "kind": "switch",
-      "hint": "Keeps spaces when `allowed` is \"alpha\" or \"alphanumeric\".",
-      "group": "Content"
-    },
-    {
-      "prop": "transform",
-      "label": "Transform",
-      "kind": "select",
-      "options": [
-        "none",
-        "upper",
-        "lower",
-        "capitalize-words",
-        "trim"
-      ],
-      "hint": "Casing applied on every keystroke, e.g. \"capitalize-words\" for names.",
-      "group": "Content"
-    },
-    {
-      "prop": "maxLength",
-      "label": "Max Length",
-      "kind": "number",
-      "group": "Content"
-    },
-    {
-      "prop": "showCount",
-      "label": "Show Count",
-      "kind": "switch",
-      "hint": "Shows \"12 / 60\" under the field when `maxLength` is set.",
-      "group": "Content"
-    },
-    {
-      "prop": "error",
-      "label": "Error",
-      "kind": "text",
-      "group": "State"
-    },
-    {
-      "prop": "invalid",
-      "label": "Invalid",
-      "kind": "switch",
-      "hint": "Shows the error styling and sets aria-invalid without a message.",
-      "group": "State"
-    },
-    {
-      "prop": "defaultValue",
-      "label": "Default Value",
-      "kind": "text",
-      "group": "State"
-    },
-    {
-      "prop": "clearable",
-      "label": "Clearable",
-      "kind": "switch",
-      "hint": "Adds a clear button once there is a value.",
       "group": "State"
     }
   ],
@@ -776,27 +640,96 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
-  "currency-input": [
+  "password-input": [
     {
-      "prop": "symbol",
-      "label": "Symbol",
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "group": "Layout"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
       "kind": "text",
-      "hint": "Symbol shown inside the field.",
       "group": "Content"
     },
     {
-      "prop": "decimals",
-      "label": "Decimals",
-      "kind": "number",
-      "hint": "Digits after the decimal point.",
+      "prop": "hint",
+      "label": "Hint",
+      "kind": "text",
       "group": "Content"
     },
     {
-      "prop": "allowNegative",
-      "label": "Allow Negative",
+      "prop": "value",
+      "label": "Value",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "showStrength",
+      "label": "Show Strength",
       "kind": "switch",
-      "hint": "Allow a leading minus for refunds and adjustments.",
+      "hint": "Shows the strength meter under the field.",
       "group": "Content"
+    },
+    {
+      "prop": "placeholder",
+      "label": "Placeholder",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "id",
+      "label": "Id",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "name",
+      "label": "Name",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "autoComplete",
+      "label": "Auto Complete",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "error",
+      "label": "Error",
+      "kind": "text",
+      "group": "State"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid",
+      "kind": "switch",
+      "group": "State"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "text",
+      "group": "State"
+    },
+    {
+      "prop": "disabled",
+      "label": "Disabled",
+      "kind": "switch",
+      "group": "State"
+    },
+    {
+      "prop": "required",
+      "label": "Required",
+      "kind": "switch",
+      "group": "State"
     }
   ],
   "phone-input": [
@@ -892,7 +825,166 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     }
   ],
-  "password-input": [
+  "progress": [
+    {
+      "prop": "tone",
+      "label": "Tone",
+      "kind": "select",
+      "options": [
+        "primary",
+        "accent",
+        "danger",
+        "success",
+        "warning"
+      ],
+      "group": "Style"
+    },
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md"
+      ],
+      "group": "Layout"
+    },
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "number",
+      "hint": "Current value, clamped between 0 and max.",
+      "group": "Content"
+    },
+    {
+      "prop": "max",
+      "label": "Max",
+      "kind": "number",
+      "group": "Content"
+    },
+    {
+      "prop": "showValue",
+      "label": "Show Value",
+      "kind": "switch",
+      "hint": "Shows \"value%\" on the right.",
+      "group": "Content"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Accessible label; falls back to the value.",
+      "group": "Content"
+    }
+  ],
+  "select": [
+    {
+      "prop": "options",
+      "label": "Options",
+      "kind": "json",
+      "group": "Content"
+    },
+    {
+      "prop": "placeholder",
+      "label": "Placeholder",
+      "kind": "text",
+      "hint": "Text shown for an empty value, e.g. \"Choose a plan\".",
+      "group": "Content"
+    },
+    {
+      "prop": "invalid",
+      "label": "Invalid",
+      "kind": "switch",
+      "group": "State"
+    }
+  ],
+  "separator": [
+    {
+      "prop": "orientation",
+      "label": "Orientation",
+      "kind": "segmented",
+      "options": [
+        "horizontal",
+        "vertical"
+      ],
+      "group": "Layout"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Optional centred label, e.g. \"or\".",
+      "group": "Content"
+    }
+  ],
+  "skeleton": [
+    {
+      "prop": "variant",
+      "label": "Variant",
+      "kind": "segmented",
+      "options": [
+        "block",
+        "text",
+        "circle",
+        "card"
+      ],
+      "hint": "Prebuilt shapes for common layouts.",
+      "group": "Style"
+    }
+  ],
+  "switch": [
+    {
+      "prop": "size",
+      "label": "Size",
+      "kind": "segmented",
+      "options": [
+        "sm",
+        "md"
+      ],
+      "group": "Layout"
+    },
+    {
+      "prop": "label",
+      "label": "Label",
+      "kind": "text",
+      "hint": "Visible text next to the control; also becomes its accessible name.",
+      "group": "Content"
+    },
+    {
+      "prop": "description",
+      "label": "Description",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "checked",
+      "label": "Checked",
+      "kind": "switch",
+      "group": "State"
+    },
+    {
+      "prop": "defaultChecked",
+      "label": "Default Checked",
+      "kind": "switch",
+      "group": "State"
+    }
+  ],
+  "table": [],
+  "tabs": [
+    {
+      "prop": "value",
+      "label": "Value",
+      "kind": "text",
+      "group": "Content"
+    },
+    {
+      "prop": "defaultValue",
+      "label": "Default Value",
+      "kind": "text",
+      "group": "State"
+    }
+  ],
+  "text-input": [
     {
       "prop": "size",
       "label": "Size",
@@ -923,34 +1015,50 @@ export const controls: Record<string, Control[]> = {
       "group": "Content"
     },
     {
-      "prop": "showStrength",
-      "label": "Show Strength",
+      "prop": "allowed",
+      "label": "Allowed",
+      "kind": "segmented",
+      "options": [
+        "any",
+        "alpha",
+        "alphanumeric",
+        "digits"
+      ],
+      "hint": "Drops characters that are not allowed as the user types.",
+      "group": "Content"
+    },
+    {
+      "prop": "allowSpaces",
+      "label": "Allow Spaces",
       "kind": "switch",
-      "hint": "Shows the strength meter under the field.",
+      "hint": "Keeps spaces when `allowed` is \"alpha\" or \"alphanumeric\".",
       "group": "Content"
     },
     {
-      "prop": "placeholder",
-      "label": "Placeholder",
-      "kind": "text",
+      "prop": "transform",
+      "label": "Transform",
+      "kind": "select",
+      "options": [
+        "none",
+        "upper",
+        "lower",
+        "capitalize-words",
+        "trim"
+      ],
+      "hint": "Casing applied on every keystroke, e.g. \"capitalize-words\" for names.",
       "group": "Content"
     },
     {
-      "prop": "id",
-      "label": "Id",
-      "kind": "text",
+      "prop": "maxLength",
+      "label": "Max Length",
+      "kind": "number",
       "group": "Content"
     },
     {
-      "prop": "name",
-      "label": "Name",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "autoComplete",
-      "label": "Auto Complete",
-      "kind": "text",
+      "prop": "showCount",
+      "label": "Show Count",
+      "kind": "switch",
+      "hint": "Shows \"12 / 60\" under the field when `maxLength` is set.",
       "group": "Content"
     },
     {
@@ -963,6 +1071,7 @@ export const controls: Record<string, Control[]> = {
       "prop": "invalid",
       "label": "Invalid",
       "kind": "switch",
+      "hint": "Shows the error styling and sets aria-invalid without a message.",
       "group": "State"
     },
     {
@@ -972,149 +1081,40 @@ export const controls: Record<string, Control[]> = {
       "group": "State"
     },
     {
-      "prop": "disabled",
-      "label": "Disabled",
+      "prop": "clearable",
+      "label": "Clearable",
       "kind": "switch",
+      "hint": "Adds a clear button once there is a value.",
       "group": "State"
-    },
+    }
+  ],
+  "textarea": [
     {
-      "prop": "required",
-      "label": "Required",
+      "prop": "invalid",
+      "label": "Invalid",
       "kind": "switch",
       "group": "State"
     }
   ],
-  "dropdown-menu": [
+  "tooltip": [
     {
-      "prop": "align",
-      "label": "Align",
+      "prop": "side",
+      "label": "Side",
       "kind": "segmented",
       "options": [
-        "start",
-        "end"
+        "top",
+        "bottom",
+        "left",
+        "right"
       ],
       "group": "Layout"
     },
     {
-      "prop": "width",
-      "label": "Width",
+      "prop": "label",
+      "label": "Label",
       "kind": "text",
-      "hint": "Menu width, e.g. \"w-56\".",
-      "group": "Layout"
-    },
-    {
-      "prop": "items",
-      "label": "Items",
-      "kind": "json",
-      "hint": "A flat list, or grouped sections with headings.",
+      "hint": "Tooltip text. Keep it short — one line.",
       "group": "Content"
-    },
-    {
-      "prop": "sections",
-      "label": "Sections",
-      "kind": "json",
-      "group": "Content"
-    }
-  ],
-  "data-table": [
-    {
-      "prop": "dense",
-      "label": "Dense",
-      "kind": "switch",
-      "group": "Layout"
-    },
-    {
-      "prop": "stickyHeader",
-      "label": "Sticky Header",
-      "kind": "switch",
-      "group": "Layout"
-    },
-    {
-      "prop": "columns",
-      "label": "Columns",
-      "kind": "json",
-      "group": "Content"
-    },
-    {
-      "prop": "data",
-      "label": "Data",
-      "kind": "json",
-      "group": "Content"
-    },
-    {
-      "prop": "actions",
-      "label": "Actions",
-      "kind": "json",
-      "hint": "Row actions — rendered as buttons, or in a menu when there are more than two.",
-      "group": "Content"
-    },
-    {
-      "prop": "actionsHeader",
-      "label": "Actions Header",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "actionsVariant",
-      "label": "Actions Variant",
-      "kind": "segmented",
-      "options": [
-        "auto",
-        "inline",
-        "menu"
-      ],
-      "hint": "\"auto\" shows buttons for 1–2 actions and a menu beyond that.",
-      "group": "Content"
-    },
-    {
-      "prop": "caption",
-      "label": "Caption",
-      "kind": "text",
-      "group": "Content"
-    },
-    {
-      "prop": "loadingRows",
-      "label": "Loading Rows",
-      "kind": "number",
-      "group": "Content"
-    },
-    {
-      "prop": "striped",
-      "label": "Striped",
-      "kind": "switch",
-      "group": "Content"
-    },
-    {
-      "prop": "hoverable",
-      "label": "Hoverable",
-      "kind": "switch",
-      "group": "Content"
-    },
-    {
-      "prop": "sortable",
-      "label": "Sortable",
-      "kind": "switch",
-      "hint": "Enables click-to-sort on sortable columns.",
-      "group": "Content"
-    },
-    {
-      "prop": "defaultSort",
-      "label": "Default Sort",
-      "kind": "json",
-      "group": "Content"
-    },
-    {
-      "prop": "pageSize",
-      "label": "Page Size",
-      "kind": "number",
-      "hint": "Client-side pagination. Omit to render every row.",
-      "group": "Content"
-    },
-    {
-      "prop": "loading",
-      "label": "Loading",
-      "kind": "switch",
-      "group": "State"
     }
   ]
 };

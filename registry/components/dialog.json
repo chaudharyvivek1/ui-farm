@@ -1,0 +1,50 @@
+{
+  "slug": "dialog",
+  "name": "Dialog",
+  "category": "Feedback",
+  "status": "existing",
+  "summary": "Modal with backdrop, Escape to close and scroll lock.",
+  "overview": "A focused interruption: confirmations, short forms, destructive actions. It locks body scroll while open, closes on Escape or backdrop click, and moves focus into the panel. For side panels use a Sheet pattern instead.",
+  "whenToUse": [
+    "Destructive confirmations.",
+    "Short forms that should not lose the page context."
+  ],
+  "client": true,
+  "angularFile": "dialog.component.ts",
+  "exports": [
+    "Dialog",
+    "DialogTrigger",
+    "DialogContent",
+    "DialogHeader",
+    "DialogTitle",
+    "DialogDescription",
+    "DialogFooter",
+    "DialogClose"
+  ],
+  "props": [
+    {
+      "name": "open / defaultOpen / onOpenChange",
+      "type": "boolean / boolean / (open: boolean) => void",
+      "description": "Controlled or uncontrolled visibility."
+    },
+    {
+      "name": "dismissOnBackdrop",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "DialogContent: close when the backdrop is clicked."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Width and padding of the panel."
+    }
+  ],
+  "notes": [
+    "This implementation focuses the panel but does not trap Tab inside it. If your dialog has many focusable elements, add a focus trap (or use <dialog> with showModal) before shipping."
+  ],
+  "accessibility": [
+    "role=\"dialog\" and aria-modal=\"true\", labelled by DialogTitle through a generated id.",
+    "Escape closes it; the close button has an aria-label.",
+    "Body scroll is restored on unmount."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "switch",
+  "name": "Switch",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "On/off toggle that applies immediately, with label and description.",
+  "overview": "Use a switch for settings that take effect as soon as they are flipped. If the change needs a Save button, use a checkbox instead — the control should match the behaviour.",
+  "whenToUse": [
+    "Preferences: notifications, dark mode, auto-renew.",
+    "Admin toggles where the change is applied instantly."
+  ],
+  "client": true,
+  "angularFile": "switch.component.ts",
+  "exports": [
+    "Switch"
+  ],
+  "props": [
+    {
+      "name": "checked",
+      "type": "boolean",
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "(checked: boolean) => void",
+      "description": "Fires with the next value."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible label next to the control."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": "Muted second line."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "defaultValue": "'md'",
+      "description": "Track and knob size."
+    }
+  ],
+  "accessibility": [
+    "role=\"switch\" with aria-checked, so screen readers announce on/off rather than pressed.",
+    "Reachable and operable with Space and Enter; the focus ring is visible.",
+    "The label is rendered outside the button — pass aria-label if you use the control without a visible label."
+  ]
+}

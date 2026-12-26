@@ -1,0 +1,43 @@
+{
+  "slug": "select",
+  "name": "Select",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Styled native select — mobile pickers and keyboard support included.",
+  "overview": "Deliberately a native <select>. It submits with forms, opens the OS picker on mobile and needs no focus trap. For filtering with search, use a command palette pattern instead.",
+  "whenToUse": [
+    "Five or more mutually exclusive options.",
+    "Country, plan, category, sort order."
+  ],
+  "angularFile": "select.component.ts",
+  "exports": [
+    "Select"
+  ],
+  "props": [
+    {
+      "name": "options",
+      "type": "SelectOption[]",
+      "description": "label / value / disabled objects."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": "Rendered as an empty first option."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error border and ring."
+    },
+    {
+      "name": "...props",
+      "type": "SelectHTMLAttributes",
+      "description": "value, onChange, name, required."
+    }
+  ],
+  "accessibility": [
+    "Native select: arrow keys, type-ahead and screen reader support come from the browser.",
+    "The chevron is aria-hidden and pointer-events-none so it never blocks the click."
+  ]
+}

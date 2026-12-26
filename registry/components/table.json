@@ -1,0 +1,39 @@
+{
+  "slug": "table",
+  "name": "Table",
+  "category": "Data",
+  "status": "existing",
+  "summary": "Semantic table with sticky-looking header, row hover and horizontal scroll.",
+  "overview": "Thin wrappers over the real table elements so headers, captions and row semantics survive. The outer div scrolls horizontally on small screens instead of squashing the columns.",
+  "whenToUse": [
+    "Comparable records: invoices, users, plans, runs.",
+    "Anything with more than three columns of the same type."
+  ],
+  "angularFile": "table.component.ts",
+  "exports": [
+    "Table",
+    "TableHeader",
+    "TableBody",
+    "TableRow",
+    "TableHead",
+    "TableCell",
+    "TableCaption"
+  ],
+  "props": [
+    {
+      "name": "className",
+      "type": "string",
+      "description": "Merged onto the element for column widths and alignment."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "description": "Standard table attributes."
+    }
+  ],
+  "accessibility": [
+    "Real <table>/<thead>/<th> structure — use TableHead for header cells, never styled divs.",
+    "Add TableCaption or an aria-label so the table has a name.",
+    "Horizontal scrolling keeps the DOM order intact for screen readers."
+  ]
+}

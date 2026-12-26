@@ -1,0 +1,56 @@
+{
+  "slug": "progress",
+  "name": "Progress",
+  "category": "Feedback",
+  "status": "existing",
+  "summary": "Determinate bar with five tones and an optional value label.",
+  "overview": "Shows how far along a known-length task is: uploads, onboarding, quota usage. For unknown duration, use Skeleton or a spinner instead.",
+  "whenToUse": [
+    "File uploads and multi-step wizards.",
+    "Quota and usage meters."
+  ],
+  "angularFile": "progress.component.ts",
+  "exports": [
+    "Progress"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "description": "Current value, clamped to 0…max."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "defaultValue": "100",
+      "description": "Upper bound."
+    },
+    {
+      "name": "tone",
+      "type": "'primary' | 'accent' | 'success' | 'warning' | 'danger'",
+      "defaultValue": "'primary'",
+      "description": "Bar colour."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows the percentage on the right."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Visible label and accessible name."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md'",
+      "defaultValue": "'md'",
+      "description": "Bar height."
+    }
+  ],
+  "accessibility": [
+    "role=\"progressbar\" with aria-valuenow / valuemin / valuemax.",
+    "Give it a label — a bare bar tells a screen reader user nothing."
+  ]
+}

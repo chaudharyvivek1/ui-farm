@@ -1,0 +1,53 @@
+{
+  "slug": "button",
+  "name": "Button",
+  "category": "Foundation",
+  "status": "existing",
+  "summary": "Six variants, three sizes, a loading state and a link-safe class helper.",
+  "overview": "The primary action element. Every variant is built from the design tokens, so it follows the theme without extra work. Use `buttonStyles()` when the action is a link and you want the same look on an <a> or Next.js <Link>.",
+  "whenToUse": [
+    "One primary action per view; everything else is outline or ghost.",
+    "Form submits, dialog confirmations and navigation that must look like a button."
+  ],
+  "angularFile": "button.component.ts",
+  "exports": [
+    "Button",
+    "buttonStyles"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'accent' | 'danger'",
+      "defaultValue": "'primary'",
+      "description": "Visual style."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Padding and text size."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows a spinner and blocks clicks."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Native disabled state, dimmed to 50%."
+    },
+    {
+      "name": "...props",
+      "type": "ButtonHTMLAttributes",
+      "description": "Everything else goes to the underlying <button> — onClick, type, aria-*."
+    }
+  ],
+  "accessibility": [
+    "Renders a real <button>, so Enter and Space work by default.",
+    "focus-visible ring is 2px with an offset, visible on both themes.",
+    "aria-busy is set while loading; the spinner is aria-hidden so it is not announced."
+  ]
+}

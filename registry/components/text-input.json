@@ -1,0 +1,64 @@
+{
+  "slug": "text-input",
+  "name": "Text Input",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Text field with character filtering, casing transforms, a counter and a clear button.",
+  "overview": "The field you reach for most often. `allowed` drops characters that should never reach your state (letters only for a name, digits only for a PIN), and `transform` fixes casing as the user types — so \"vivek chaudhary\" becomes \"Vivek Chaudhary\" without a separate cleanup pass. Everything else is the same visual language as Input, with label, hint and error built in.",
+  "whenToUse": [
+    "Names and places: allowed=\"alpha\" with transform=\"capitalize-words\".",
+    "Codes, PINs and OTPs: allowed=\"digits\" with maxLength and showCount.",
+    "Any text field that also needs a label, a helper line and an error message in one component."
+  ],
+  "client": true,
+  "angularFile": "text-input.component.ts",
+  "exports": [
+    "TextInput"
+  ],
+  "props": [
+    {
+      "name": "label / hint / error",
+      "type": "string",
+      "description": "Built-in field chrome. Error also switches the control to its invalid style."
+    },
+    {
+      "name": "allowed",
+      "type": "'any' | 'alpha' | 'alphanumeric' | 'digits'",
+      "defaultValue": "'any'",
+      "description": "Characters kept while typing."
+    },
+    {
+      "name": "transform",
+      "type": "'none' | 'upper' | 'lower' | 'capitalize-words' | 'trim'",
+      "defaultValue": "'none'",
+      "description": "Casing applied on every keystroke."
+    },
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "string / string / (value: string) => void",
+      "description": "Controlled or uncontrolled. The callback always receives the cleaned value."
+    },
+    {
+      "name": "maxLength / showCount",
+      "type": "number / boolean",
+      "description": "Hard limit, and an optional \"12 / 60\" counter."
+    },
+    {
+      "name": "clearable",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Adds a clear button once there is a value."
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg'",
+      "defaultValue": "'md'",
+      "description": "Control height and text size."
+    }
+  ],
+  "accessibility": [
+    "The label is tied to the input with a generated id; the error line is announced with role=\"alert\".",
+    "aria-invalid is set from `error` or `invalid` — no need to remember it separately.",
+    "Filtering happens on input, so the value never briefly contains characters you would have to reject later."
+  ]
+}

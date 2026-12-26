@@ -110,12 +110,13 @@ function checkHex() {
 /* 3 + 4. registry, demos, usage, controls, previews                   */
 /* ------------------------------------------------------------------ */
 function checkRegistry() {
-  const registry = read('lib/registry.ts');
-  const slugs = [...new Set([...registry.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]))];
-
+  const registryDir = path.join(root, 'registry', 'components');
+  const files = fs.readdirSync(registryDir).filter((file) => file.endsWith('.json'));
+  const slugs = files.map((file) => file.replace(/\.json$/, ''));
   const angularFileOf = {};
-  for (const m of registry.matchAll(/slug:\s*'([a-z0-9-]+)'[\s\S]*?angularFile:\s*'([^']+)'/g)) {
-    angularFileOf[m[1]] = m[2];
+  for (const file of files) {
+    const meta = JSON.parse(fs.readFileSync(path.join(registryDir, file), 'utf8'));
+    angularFileOf[meta.slug] = meta.angularFile ?? `${meta.slug}.component.ts`;
   }
 
   const demosSource = read('components/site/demos.tsx');

@@ -15,11 +15,13 @@ import ts from 'typescript';
 
 const root = process.cwd();
 const uiDir = path.join(root, 'components', 'ui');
-const registryPath = path.join(root, 'lib', 'registry.ts');
 const outPath = path.join(root, 'lib', 'studio', 'controls.generated.ts');
 
-const registrySource = fs.readFileSync(registryPath, 'utf8');
-const slugs = [...registrySource.matchAll(/slug:\s*'([a-z0-9-]+)'/g)].map((m) => m[1]);
+const registryDir = path.join(root, 'registry', 'components');
+const slugs = fs
+  .readdirSync(registryDir)
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => file.replace(/\.json$/, ''));
 
 /* ------------------------------------------------------------------ */
 /* overrides                                                           */

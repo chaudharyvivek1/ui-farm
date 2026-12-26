@@ -1,0 +1,89 @@
+{
+  "slug": "data-table",
+  "name": "Data Table",
+  "category": "Data",
+  "status": "existing",
+  "summary": "Table driven by columns and rows, with sorting, paging, loading rows and a row-action menu.",
+  "overview": "Pass `columns` and `data` and you get a table: headers, alignment, currency and date formatting, badges, click-to-sort, client-side paging, skeleton rows while loading and an empty state. Add `actions` and the last column is built for you — inline buttons for one or two actions, a dropdown menu for more. When you need markup the props cannot express, `render` per column or the plain Table primitives are still there.",
+  "whenToUse": [
+    "Any list of records with more than three comparable fields.",
+    "Admin screens where rows need edit, view and delete actions.",
+    "Screens that load data, where skeleton rows avoid a layout jump."
+  ],
+  "client": true,
+  "angularFile": "data-table.component.ts",
+  "exports": [
+    "DataTable"
+  ],
+  "props": [
+    {
+      "name": "columns",
+      "type": "DataTableColumn[]",
+      "description": "key, header, align, width, sortable, type (text | number | currency | date | badge), render, badgeTones, hideBelow."
+    },
+    {
+      "name": "data",
+      "type": "T[]",
+      "description": "Row objects. Keys in `columns` are read from these."
+    },
+    {
+      "name": "rowKey",
+      "type": "string | (row: T) => string | number",
+      "description": "Stable key per row; falls back to the index."
+    },
+    {
+      "name": "actions",
+      "type": "DataTableAction[]",
+      "description": "label, onClick(row), icon, danger, disabled(row), hidden(row)."
+    },
+    {
+      "name": "actionsVariant",
+      "type": "'auto' | 'inline' | 'menu'",
+      "defaultValue": "'auto'",
+      "description": "Buttons for 1–2 actions, a menu beyond that."
+    },
+    {
+      "name": "renderActions",
+      "type": "(row: T) => ReactNode",
+      "description": "Replaces the whole actions cell."
+    },
+    {
+      "name": "sortable / defaultSort",
+      "type": "boolean / { key, direction }",
+      "description": "Enables click-to-sort on columns marked sortable."
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "description": "Client-side paging with a \"showing x–y of n\" footer."
+    },
+    {
+      "name": "loading / loadingRows / empty",
+      "type": "boolean / number / ReactNode",
+      "description": "Skeleton rows, and what to show when there are no records."
+    },
+    {
+      "name": "striped / dense / hoverable / stickyHeader",
+      "type": "boolean",
+      "description": "Density and emphasis options."
+    },
+    {
+      "name": "onRowClick",
+      "type": "(row: T) => void",
+      "description": "Makes the whole row clickable."
+    },
+    {
+      "name": "caption / footer",
+      "type": "string / ReactNode",
+      "description": "Table caption and a line under the table."
+    }
+  ],
+  "accessibility": [
+    "Real table semantics: <th scope=\"col\">, aria-sort on the sorted column, and a caption.",
+    "Sorting is a real button inside the header cell, so it is keyboard operable.",
+    "Loading rows are skeletons marked aria-hidden, so a screen reader is not read a table of empty cells."
+  ],
+  "notes": [
+    "Paging and sorting are client-side — correct for a few thousand rows. For larger datasets, sort and page on the server and pass the page of rows in."
+  ]
+}

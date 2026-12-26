@@ -1,0 +1,57 @@
+{
+  "slug": "accordion",
+  "name": "Accordion",
+  "category": "Navigation",
+  "status": "existing",
+  "summary": "Collapsible panels, single or multiple open, with proper ARIA wiring.",
+  "overview": "Each trigger is a real button with aria-expanded and aria-controls pointing at the panel. Panels use the `hidden` attribute rather than max-height animation, so collapsed content is genuinely removed from the accessibility tree and from find-in-page.",
+  "whenToUse": [
+    "FAQ sections and long policy pages.",
+    "Progressive disclosure of secondary detail inside a form."
+  ],
+  "client": true,
+  "angularFile": "accordion.component.ts",
+  "exports": [
+    "Accordion",
+    "AccordionItem"
+  ],
+  "props": [
+    {
+      "name": "type",
+      "type": "'single' | 'multiple'",
+      "defaultValue": "'single'",
+      "description": "Whether several panels can stay open."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | string[]",
+      "description": "Panel value(s) open on first render."
+    },
+    {
+      "name": "value / onValueChange",
+      "type": "string | string[] / (value: string[]) => void",
+      "description": "Controlled mode."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "description": "AccordionItem: trigger text."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "description": "AccordionItem: muted second line in the trigger."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "AccordionItem: blocks the trigger."
+    }
+  ],
+  "accessibility": [
+    "Trigger is a <button> with aria-expanded; panel has role=\"region\" and a generated id.",
+    "Collapsed panels are hidden, so they are skipped by screen readers and page search.",
+    "The chevron rotates but is decorative — state is conveyed by aria-expanded."
+  ]
+}

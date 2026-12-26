@@ -10,7 +10,8 @@
     "sync": "node scripts/build-snippets.mjs",
     "studio:controls": "node scripts/gen-controls.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "registry": "node scripts/build-registry.mjs"
   },
   "dependencies": {
     "next": "16.4.5",

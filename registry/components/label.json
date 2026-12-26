@@ -1,0 +1,38 @@
+{
+  "slug": "label",
+  "name": "Label",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Form label with a required marker and an optional right-side hint.",
+  "overview": "A small component that keeps every field label consistent: same size, same weight, required asterisk in the danger colour, and a muted hint aligned to the right.",
+  "whenToUse": [
+    "Every form field.",
+    "Section labels inside long forms."
+  ],
+  "angularFile": "label.component.ts",
+  "exports": [
+    "Label"
+  ],
+  "props": [
+    {
+      "name": "required",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Appends a red asterisk."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "description": "Muted text aligned to the right."
+    },
+    {
+      "name": "htmlFor",
+      "type": "string",
+      "description": "Id of the field it labels."
+    }
+  ],
+  "accessibility": [
+    "Always point htmlFor at the field id.",
+    "The asterisk is aria-hidden — also set `required` on the input so assistive tech knows."
+  ]
+}

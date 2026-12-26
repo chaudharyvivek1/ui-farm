@@ -1,0 +1,32 @@
+{
+  "slug": "separator",
+  "name": "Separator",
+  "category": "Foundation",
+  "status": "existing",
+  "summary": "Horizontal or vertical rule, optionally with a centred label.",
+  "overview": "A hairline in the border colour. The labelled form is for splitting two groups of actions or two sign-in options (\"or\").",
+  "whenToUse": [
+    "Between groups of fields in a long form.",
+    "Between \"continue with email\" and OAuth buttons."
+  ],
+  "angularFile": "separator.component.ts",
+  "exports": [
+    "Separator"
+  ],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "defaultValue": "'horizontal'",
+      "description": "Direction of the rule."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "Centred label; only used for horizontal separators."
+    }
+  ],
+  "accessibility": [
+    "Renders role=\"separator\" with the matching aria-orientation."
+  ]
+}

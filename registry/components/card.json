@@ -1,0 +1,38 @@
+{
+  "slug": "card",
+  "name": "Card",
+  "category": "Foundation",
+  "status": "existing",
+  "summary": "Surface with header, title, description, content and footer parts.",
+  "overview": "The container used across the site for features, pricing and project tiles. `interactive` adds the hover lift for cards that link somewhere; leave it off for static content so the page does not suggest a click that does nothing.",
+  "whenToUse": [
+    "Grouping related content that can be scanned as one unit.",
+    "Grids of features, plans, products or projects."
+  ],
+  "angularFile": "card.component.ts",
+  "exports": [
+    "Card",
+    "CardHeader",
+    "CardTitle",
+    "CardDescription",
+    "CardContent",
+    "CardFooter"
+  ],
+  "props": [
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Hover lift and border highlight."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes<HTMLDivElement>",
+      "description": "Passed to the outer div."
+    }
+  ],
+  "accessibility": [
+    "Card is a plain div — keep the heading inside it a real heading (h2/h3) to preserve the outline.",
+    "If the whole card is a link, wrap the title in the anchor rather than making the div clickable."
+  ]
+}

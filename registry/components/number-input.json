@@ -1,0 +1,73 @@
+{
+  "slug": "number-input",
+  "name": "Number Input",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Integer or float field with min/max clamping, decimals, steppers and grouped thousands.",
+  "overview": "Keeps the raw string while you type — so \"12.\", \"-\" and \"0.5\" are all typeable — then normalises on blur: clamps to min/max, rounds to the number of decimals you asked for, and re-groups thousands. `decimals={0}` is an integer field, `decimals={2}` a float field. Arrow keys and the optional stepper buttons move by `step`.",
+  "whenToUse": [
+    "Quantities and counts: decimals={0}, min={0}, stepper.",
+    "Rates, weights and measurements: decimals={2} or {3}.",
+    "Large figures where grouping helps: thousandSeparator with Indian grouping."
+  ],
+  "client": true,
+  "angularFile": "number-input.component.ts",
+  "exports": [
+    "NumberInput"
+  ],
+  "props": [
+    {
+      "name": "decimals",
+      "type": "number",
+      "defaultValue": "0",
+      "description": "Digits after the point. 0 makes it an integer field."
+    },
+    {
+      "name": "min / max",
+      "type": "number",
+      "description": "Bounds applied on blur and to the stepper."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Amount added by the stepper buttons and arrow keys."
+    },
+    {
+      "name": "allowNegative",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Allows a leading minus."
+    },
+    {
+      "name": "thousandSeparator / indianGrouping",
+      "type": "boolean / boolean",
+      "defaultValue": "false / true",
+      "description": "Groups digits while the field is not focused."
+    },
+    {
+      "name": "stepper",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Shows − and + buttons."
+    },
+    {
+      "name": "prefix / suffix",
+      "type": "string",
+      "description": "Unit shown inside the field, e.g. \"kg\" or \"%\"."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null) => void",
+      "description": "Receives a number, or null when the field is empty."
+    }
+  ],
+  "accessibility": [
+    "inputMode=\"numeric\" or \"decimal\" opens the right keypad on mobile.",
+    "Arrow Up and Arrow Down step the value, matching native number inputs.",
+    "Stepper buttons are tabindex=\"-1\" so they do not add two stops to the tab order."
+  ],
+  "notes": [
+    "The value is only clamped on blur, so typing \"150\" into a max-100 field is not fought keystroke by keystroke."
+  ]
+}

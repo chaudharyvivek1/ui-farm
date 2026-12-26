@@ -1,0 +1,45 @@
+{
+  "slug": "phone-input",
+  "name": "Phone Input",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Ten-digit mobile field with a country code and live grouping.",
+  "overview": "Digits only, capped at ten, shown as 98765 43210 while typing, with the country code as a fixed prefix. The value handed back is the raw ten digits — what a backend usually stores — while the display stays readable.",
+  "whenToUse": [
+    "Sign-up, OTP and enquiry forms for Indian numbers.",
+    "Anywhere a phone number is captured and later used for SMS."
+  ],
+  "client": true,
+  "angularFile": "phone-input.component.ts",
+  "exports": [
+    "PhoneInput"
+  ],
+  "props": [
+    {
+      "name": "countryCode",
+      "type": "string",
+      "defaultValue": "'+91'",
+      "description": "Prefix shown on the left."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "defaultValue": "10",
+      "description": "Digits accepted after the prefix."
+    },
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "string / string / (digits: string) => void",
+      "description": "The callback receives ten raw digits."
+    },
+    {
+      "name": "label / hint / error",
+      "type": "string",
+      "description": "Built-in field chrome."
+    }
+  ],
+  "accessibility": [
+    "type=\"tel\" and inputMode=\"numeric\" give the phone keypad and the right autofill.",
+    "The country code is plain text next to the field, so screen readers read it once."
+  ]
+}

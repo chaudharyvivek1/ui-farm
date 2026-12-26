@@ -1,0 +1,44 @@
+{
+  "slug": "input",
+  "name": "Input",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Text field with focus ring, error state and optional inline icons.",
+  "overview": "A styled native input — no wrapper state, no custom keyboard handling. Pair it with Label and a helper line, and use `invalid` to paint the error state and set aria-invalid together.",
+  "whenToUse": [
+    "Single-line text, email, password, search and tel fields.",
+    "Anywhere a native input is enough — which is most of the time."
+  ],
+  "angularFile": "input.component.ts",
+  "exports": [
+    "Input"
+  ],
+  "props": [
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Error border and ring; sets aria-invalid."
+    },
+    {
+      "name": "startIcon",
+      "type": "ReactNode",
+      "description": "Rendered inside the field, left of the text."
+    },
+    {
+      "name": "endIcon",
+      "type": "ReactNode",
+      "description": "Rendered inside the field, right of the text."
+    },
+    {
+      "name": "...props",
+      "type": "InputHTMLAttributes",
+      "description": "type, placeholder, value, onChange and so on."
+    }
+  ],
+  "accessibility": [
+    "Always connect a <Label htmlFor> and, for errors, a line with aria-describedby.",
+    "aria-invalid is set automatically when `invalid` is true.",
+    "The focus ring is 2px and never removed."
+  ]
+}

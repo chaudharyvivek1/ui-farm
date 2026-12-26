@@ -1,0 +1,51 @@
+{
+  "slug": "currency-input",
+  "name": "Currency Input",
+  "category": "Forms",
+  "status": "existing",
+  "summary": "Money field — two decimals, grouped thousands and a currency symbol.",
+  "overview": "A NumberInput with the settings that are almost always right for money: two decimals, Indian grouping, no negatives, and the symbol rendered inside the field. Pass `symbol` for a different currency and `allowNegative` for refunds or adjustments.",
+  "whenToUse": [
+    "Invoice amounts, salaries, budgets and expense lines.",
+    "Anywhere a plain number field would let someone type three decimals or a stray letter."
+  ],
+  "client": true,
+  "angularFile": "currency-input.component.ts",
+  "exports": [
+    "CurrencyInput"
+  ],
+  "props": [
+    {
+      "name": "symbol",
+      "type": "string",
+      "defaultValue": "'₹'",
+      "description": "Currency symbol shown inside the field."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "defaultValue": "2",
+      "description": "Digits after the decimal point."
+    },
+    {
+      "name": "allowNegative",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Allows a minus for refunds and adjustments."
+    },
+    {
+      "name": "label / hint / error",
+      "type": "string",
+      "description": "Inherited from NumberInput."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null) => void",
+      "description": "Receives the parsed amount."
+    }
+  ],
+  "accessibility": [
+    "The symbol is decorative; the accessible name comes from the label.",
+    "Grouped thousands are only shown while the field is blurred, so the caret never jumps mid-typing."
+  ]
+}

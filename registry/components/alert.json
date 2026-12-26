@@ -1,0 +1,36 @@
+{
+  "slug": "alert",
+  "name": "Alert",
+  "category": "Feedback",
+  "status": "existing",
+  "summary": "Inline message with info, success, warning and danger tones.",
+  "overview": "For messages that belong in the flow of the page: form-level errors, billing warnings, empty-state explanations. For anything that interrupts, use Dialog instead.",
+  "whenToUse": [
+    "Validation summary at the top of a form.",
+    "A short, persistent note next to the thing it is about."
+  ],
+  "angularFile": "alert.component.ts",
+  "exports": [
+    "Alert",
+    "AlertTitle",
+    "AlertDescription"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "'info' | 'success' | 'warning' | 'danger'",
+      "defaultValue": "'info'",
+      "description": "Tone and icon."
+    },
+    {
+      "name": "icon",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Set to false to hide the leading icon."
+    }
+  ],
+  "accessibility": [
+    "Danger alerts get role=\"alert\" and are announced immediately; the other tones use role=\"status\" (polite).",
+    "The icon is aria-hidden — the title text must say what happened."
+  ]
+}

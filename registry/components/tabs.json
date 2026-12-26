@@ -1,0 +1,42 @@
+{
+  "slug": "tabs",
+  "name": "Tabs",
+  "category": "Navigation",
+  "status": "existing",
+  "summary": "Segmented control that swaps one panel of content for another.",
+  "overview": "Built on the tablist / tab / tabpanel pattern with roving tabindex: only the active tab is in the tab order, and inactive panels are not rendered at all.",
+  "whenToUse": [
+    "Two to five views of the same object (Overview, Billing, Team).",
+    "Switching code samples by language."
+  ],
+  "client": true,
+  "angularFile": "tabs.component.ts",
+  "exports": [
+    "Tabs",
+    "TabsList",
+    "TabsTrigger",
+    "TabsContent"
+  ],
+  "props": [
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": "Active tab on first render."
+    },
+    {
+      "name": "value / onValueChange",
+      "type": "string / (value: string) => void",
+      "description": "Controlled mode."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "TabsTrigger / TabsContent: the tab this element belongs to."
+    }
+  ],
+  "accessibility": [
+    "role=\"tablist\" / \"tab\" / \"tabpanel\" with aria-selected and aria-controls.",
+    "Roving tabindex keeps Tab moving between groups, not between tabs.",
+    "Add arrow-key handling if your tabs are the main navigation of a page."
+  ]
+}
